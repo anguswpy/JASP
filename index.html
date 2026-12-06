@@ -865,6 +865,9 @@
         <button type="button" data-section="REVIEW" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 border border-rose-200/80 text-rose-900 hover:bg-rose-100">
           復習問題
         </button>
+        <button type="button" data-section="EDITOR" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 border border-indigo-200/80 text-indigo-900 hover:bg-indigo-100">
+          ✏️ Editor
+        </button>
       </div>
 
     </div>
@@ -985,6 +988,9 @@
         </button>
         <button type="button" onclick="setOralSubMode('bank')" id="pill-oral-bank" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>📋 Full Question Bank (1–46)</span>
+        </button>
+        <button type="button" onclick="setOralSubMode('notes')" id="pill-oral-notes" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <span>📝 Complete Oral Notes</span>
         </button>
         <button type="button" onclick="setOralSubMode('rules')" id="pill-oral-rules" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>📖 Exam Rules (応答例 P8)</span>
@@ -2077,6 +2083,11 @@
       <div id="oral-rules-view" class="hidden max-w-3xl mx-auto space-y-4">
         <div id="oral-rules-content" class="space-y-4"></div>
       </div>
+
+      <!-- Subview 7D: Complete Personalized Oral Exam Notes (HTML Sheet) -->
+      <div id="oral-notes-view" class="hidden max-w-4xl mx-auto space-y-4">
+        <div id="oral-notes-content" class="space-y-4"></div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 8: 復習問題 (1–5 & 1–11 INTERACTIVE WORKSHEETS) ==================== -->
@@ -2121,6 +2132,84 @@
       </div>
 
       <div id="rev-questions-container" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ==================== VIEW 9: JAPANESE TEXT EDITOR & AUTO-FURIGANA STUDIO ==================== -->
+    <section id="view-editor" class="hidden max-w-4xl mx-auto space-y-4">
+      <div class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-extrabold">自由作文・ふりがなスタジオ</span>
+              <span class="text-xs font-semibold text-slate-400">Auto-convert Romaji • Auto-Furigana on Kanji &amp; Numbers</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Japanese Text Editor &amp; Pronunciation Lab</h3>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="speakEditorText()" class="px-3.5 py-2 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition flex items-center gap-1.5">
+              <span>🔊</span><span>Pronounce All</span>
+            </button>
+            <button type="button" onclick="stopAllJapaneseAudio()" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="Stop audio">
+              ⏹️
+            </button>
+            <button type="button" onclick="copyEditorText()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] text-xs font-bold transition">
+              📋 Copy
+            </button>
+            <button type="button" onclick="clearEditorText()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition">
+              🧹 Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Conversion Mode Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5" id="editor-mode-bar">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Auto-Convert EN:</span>
+            <button type="button" data-edmode="hira" onclick="setEditorInputMode('hira')" class="edmode-pill px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#4F46E5] text-white">あ Hiragana</button>
+            <button type="button" data-edmode="kata" onclick="setEditorInputMode('kata')" class="edmode-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">ア Katakana</button>
+            <button type="button" data-edmode="kanji" onclick="setEditorInputMode('kanji')" class="edmode-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">漢 Smart Kanji</button>
+            <button type="button" data-edmode="direct" onclick="setEditorInputMode('direct')" class="edmode-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">⌨️ Direct / IME</button>
+          </div>
+          <span id="editor-char-count" class="text-[11px] font-mono font-bold text-slate-400">0 chars</span>
+        </div>
+
+        <!-- Live Kanji Conversion Suggestions Bar -->
+        <div id="editor-kanji-suggestions" class="hidden flex flex-wrap items-center gap-1.5 p-2.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80"></div>
+
+        <!-- Textarea Input -->
+        <div class="space-y-1.5">
+          <textarea id="jp-editor-input" rows="5" oninput="handleEditorInput(event)" onkeydown="handleEditorKeydown(event)" placeholder="Type Japanese (ひらがな・カタカナ・漢字), numbers (11時, 2008年, 3本), or English/Romaji (e.g. watashi wa toshokan de benkyou shimasu)..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#4F46E5] focus:outline-none font-jp text-base sm:text-lg font-bold text-slate-900 bg-slate-50 focus:bg-white transition leading-relaxed"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 px-1">
+            <span>Tip: Type Romaji like <code class="font-mono text-slate-600">toshokan</code>, <code class="font-mono text-slate-600">nanjikan</code>, or <code class="font-mono text-slate-600">11ji</code> • Press <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono">Space</kbd> in Smart Kanji mode to convert!</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="loadEditorSample('oral')" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#4F46E5] font-bold transition">Sample: Self-Intro</button>
+              <button type="button" onclick="loadEditorSample('numbers')" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#4F46E5] font-bold transition">Sample: Numbers &amp; Time</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-Furigana & Pronunciation Preview Card -->
+      <div class="bg-white rounded-3xl border border-indigo-200/90 shadow-xs p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-extrabold">Auto-Furigana Preview</span>
+            <span class="text-xs text-slate-400">Hover any word for meaning • Click line 🔊 to listen</span>
+          </div>
+          <button type="button" onclick="speakEditorText()" class="px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-extrabold transition">
+            🔊 Listen Preview
+          </button>
+        </div>
+
+        <div id="jp-editor-preview" class="min-h-[120px] p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 font-jp text-lg sm:text-2xl font-bold text-slate-900 leading-[2.6] whitespace-pre-wrap break-words"></div>
+
+        <div id="jp-editor-romaji-box" class="hidden p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Full Kana &amp; Romaji Reading</span>
+          <p id="jp-editor-kana-out" class="font-jp text-xs sm:text-sm font-bold text-indigo-700 leading-relaxed"></p>
+          <p id="jp-editor-romaji-out" class="text-xs font-mono text-slate-500 leading-relaxed"></p>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -2577,6 +2666,11 @@
         badge: '復習問題',
         title: 'Midterm (第1–5課) & Final (第1–11課) Comprehensive Review Exercises',
         sub: 'Exam Practice Worksheets'
+      },
+      EDITOR: {
+        badge: '✏️ Editor',
+        title: 'Japanese Text Editor & Auto-Furigana Studio',
+        sub: 'Romaji → Kana/Kanji & Audio'
       }
     };
 
@@ -10314,7 +10408,7 @@
     // 10. CURRICULUM NAVIGATION & VIEW SWITCHING
     // =========================================================================
     function hideAllMainViews() {
-      ['view-srs', 'view-recall', 'view-cloze', 'view-pattern', 'view-translate', 'view-qa', 'view-notes', 'view-dialogue', 'view-deck', 'view-kanakanji', 'view-counters', 'view-categories', 'view-oral', 'view-review'].forEach(id => {
+      ['view-srs', 'view-recall', 'view-cloze', 'view-pattern', 'view-translate', 'view-qa', 'view-notes', 'view-dialogue', 'view-deck', 'view-kanakanji', 'view-counters', 'view-categories', 'view-oral', 'view-review', 'view-editor'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.classList.add('hidden');
@@ -10359,6 +10453,10 @@
             pill.className = isActive
               ? 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-600 text-white'
               : 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 border border-rose-200/80 text-rose-900 hover:bg-rose-100';
+          } else if (pSec === 'EDITOR') {
+            pill.className = isActive
+              ? 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#4F46E5] text-white'
+              : 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 border border-indigo-200/80 text-indigo-900 hover:bg-indigo-100';
           } else {
             pill.className = isActive
               ? 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-[#4F46E5] text-white'
@@ -10410,6 +10508,13 @@
           stopDialoguePlayback();
           if (subRev) subRev.classList.remove('hidden');
           setReviewSubMode(reviewSubMode || 'r15');
+        } else if (sec === 'EDITOR') {
+          stopTypingGameTimer();
+          stopCounterTypingTimer();
+          stopDialoguePlayback();
+          hideAllMainViews();
+          revealAnimatedView('view-editor');
+          initJapaneseEditor();
         } else {
           stopTypingGameTimer();
           stopCounterTypingTimer();
@@ -13428,7 +13533,7 @@
       '崇基学院': 'すうきがくいん', '新亜書院': 'しんあしょいん', '聯合書院': 'れんごうしょいん',
       '大学本部': 'だいがくほんぶ', '学生会館': 'がくせいかいかん', '学生食堂': 'がくせいしょくどう',
       '学生寮': 'がくせいりょう', '女子寮': 'じょしりょう', '男子寮': 'だんしりょう',
-      '研究室': 'けんきゅうしつ', '事務室': 'じむしつ', '図書室': 'としょしつ', '図書館': 'としょかん',
+      '研究室': 'けんきゅうしつ', '事務室': 'じむしつ', '図書室': 'としょしつ', '図書館': 'としょかん', '中央図書館': 'ちゅうおうとしょかん', '買い物': 'かいもの',
       '印刷室': 'いんさつしつ', '会議室': 'かいぎしつ', '教室': 'きょうしつ', '食堂': 'しょくどう',
       '郵便局': 'ゆうびんきょく', '映画館': 'えいがかん', '百貨店': 'ひゃっかてん', '美容院': 'びよういん',
       '住宅団地': 'じゅうたくだんち', '駅ビル': 'えきビル', '沙田駅': 'サーティンえき',
@@ -13477,6 +13582,9 @@
       'お兄さん': 'おにいさん', 'お姉さん': 'おねえさん', '彼女': 'かのじょ', '友達': 'ともだち', '家族': 'かぞく',
       '留学生': 'りゅうがくせい', '大学生': 'だいがくせい', '高校生': 'こうこうせい',
       '1年生': 'いちねんせい', '2年生': 'にねんせい', '3年生': 'さんねんせい', '何年生': 'なんねんせい',
+      '一年生': 'いちねんせい', '二年生': 'にねんせい', '三年生': 'さんねんせい', '四年生': 'よねんせい',
+      '何時間': 'なんじかん', '何週間': 'なんしゅうかん', '何か月': 'なんかげつ', '何分間': 'なんぷんかん', '何日間': 'なんにちかん', '何年間': 'なんねんかん',
+      '何度': 'なんど', '何円': 'なんえん', '医学': 'いがく', '二千八年': 'にせんはちねん',
       '何年生まれ': 'なんねんうまれ', '何月': 'なんがつ', '何日': 'なんにち', '何年': 'なんねん',
       '何時': 'なんじ', '何分': 'なんぷん', '何秒': 'なんびょう', '何回': 'なんかい',
       '何人': 'なんにん', '何本': 'なんぼん', '何冊': 'なんさつ', '何枚': 'なんまい', '何課': 'なんか',
@@ -13732,7 +13840,13 @@
       'アジア': { lesson: '6', pos: '固有名詞', kana: 'アジア', en: 'Asia', zh: '亞洲', mnemonic: 'Continent name (語彙を増やそう 4).' },
       'ヨーロッパ': { lesson: '6', pos: '固有名詞', kana: 'ヨーロッパ', en: 'Europe', zh: '歐洲', mnemonic: 'Continent name (語彙を増やそう 4).' },
       'オセアニア': { lesson: '6', pos: '固有名詞', kana: 'オセアニア', en: 'Oceania', zh: '大洋洲', mnemonic: 'Region name (語彙を増やそう 4).' },
-      '一年中': { lesson: '6', pos: '副詞', kana: 'いちねんじゅう', en: 'All year round', zh: '全年／一整年', mnemonic: 'シンガポールは一年中暑いです.' }
+      '一年中': { lesson: '6', pos: '副詞', kana: 'いちねんじゅう', en: 'All year round', zh: '全年／一整年', mnemonic: 'シンガポールは一年中暑いです.' },
+      '何時間': { lesson: '8', pos: '疑問詞', kana: 'なんじかん', en: 'How many hours? (duration)', zh: '多少小時（時長）', mnemonic: '何 (なん) + 時間 (じかん) = how many hours (distinct from 何時 なんじ = what o’clock).' },
+      '何週間': { lesson: '8', pos: '疑問詞', kana: 'なんしゅうかん', en: 'How many weeks? (duration)', zh: '多少個星期', mnemonic: '何 (なん) + 週間 (しゅうかん) = how many weeks.' },
+      '何か月': { lesson: '8', pos: '疑問詞', kana: 'なんかげつ', en: 'How many months? (duration)', zh: '多少個月', mnemonic: '何 (なん) + か月 (かげつ) = how many months.' },
+      '何度': { lesson: '11', pos: '疑問詞', kana: 'なんど', en: 'How many degrees? (temperature)', zh: '多少度（氣溫）', mnemonic: '何 (なん) + 度 (ど) = what temperature.' },
+      '医学': { lesson: '1', pos: '名詞', kana: 'いがく', en: 'Medicine / Medical Studies', zh: '醫學', mnemonic: '医 (medicine) + 学 (study) — Faculty of Medicine (医学部).' },
+      '一年生': { lesson: '1', pos: '名詞', kana: 'いちねんせい', en: 'First-year student', zh: '一年級學生', mnemonic: '一 (いち) + 年生 (ねんせい).' }
     };
 
     function applyKanjiFallbackRuby(text) {
@@ -14227,10 +14341,10 @@
     }
 
     function matchDynamicNumberCounter(text, startIdx) {
-      const sub = text.slice(startIdx);
+      const sub = text.slice(startIdx).replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
       const m = sub.match(/^(\d+)(つ|人|本|冊|枚|台|時間|週間|か月|時|分|回|月|日|年|年生|課|度|万円|万ドル|円|ドル|セント)/);
       if (!m) return null;
-      const surface = m[0];
+      const surface = text.slice(startIdx, startIdx + m[0].length);
       const num = parseInt(m[1], 10);
       const unit = m[2];
       const kana = numberToJapaneseKana(num, unit);
@@ -15481,7 +15595,7 @@
           const catNames = { list: 'Word List', srs: 'Cards', recall: 'Quiz', translate: 'Translate', cloze: 'Fill-in', qa: 'Q & A', typing: 'Typing Game' };
           pageName = catNames[categorySubMode] || 'Word List';
         } else if (activeSection === 'ORAL') {
-          const oralNames = { sim: 'Mock Simulator', bank: 'Question Bank', rules: 'Exam Rules' };
+          const oralNames = { sim: 'Mock Simulator', bank: 'Question Bank', notes: 'Complete Notes', rules: 'Exam Rules' };
           pageName = oralNames[oralSubMode] || 'Mock Simulator';
         } else if (activeSection === 'REVIEW') {
           pageName = reviewSubMode === 'r111' ? '第1〜11課 期末総復習' : '第1〜5課 復習題';
@@ -16187,12 +16301,7 @@
       hideAllMainViews();
       revealAnimatedView('view-oral');
 
-      ['oral-sim-view', 'oral-bank-view', 'oral-rules-view'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-      });
-
-      const map = { sim: 'pill-oral-sim', bank: 'pill-oral-bank', rules: 'pill-oral-rules' };
+      const map = { sim: 'pill-oral-sim', bank: 'pill-oral-bank', notes: 'pill-oral-notes', rules: 'pill-oral-rules' };
       Object.entries(map).forEach(([k, id]) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -16208,6 +16317,11 @@
         }
       });
 
+      ['oral-sim-view', 'oral-bank-view', 'oral-notes-view', 'oral-rules-view'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+
       if (oralSubMode === 'sim') {
         revealAnimatedView('oral-sim-view');
         if (!oralSimQueue.length) startOralSimQueue();
@@ -16215,6 +16329,9 @@
       } else if (oralSubMode === 'bank') {
         revealAnimatedView('oral-bank-view');
         renderOralBankView();
+      } else if (oralSubMode === 'notes') {
+        revealAnimatedView('oral-notes-view');
+        renderOralCompleteNotesView();
       } else {
         revealAnimatedView('oral-rules-view');
         renderOralRulesView();
@@ -16510,6 +16627,726 @@
           </div>
         </article>
       `;
+    }
+
+    // ==================== COMPLETE PERSONALIZED ORAL NOTES (HTML SHEET) ====================
+    const ORAL_PERSONAL_NOTES = {
+      '*1': 'おはようございます。／ こんにちは。',
+      '*2': 'わたしの名前はオです。',
+      '1': 'はい、わたしは中文大学の学生です。',
+      '2': '今一年生です。',
+      '3': '専攻は医学です。',
+      '4': 'チョウ先生です。',
+      '5': 'とても楽しいです。／ 面白いです。',
+      '7': 'いつも図書館で勉強をします。',
+      '11': '今日は11時ごろ来ました。',
+      '12': '今朝9時に起きました。',
+      '14': '今朝勉強をしました。',
+      '17': '新亜書院の食堂が一番おいしいです。',
+      '23': 'はい、あります。',
+      '27': 'いいえ、郵便局／映画館／果物屋はありません。',
+      '28': '中央図書館が一番大きいです。',
+      '29': 'はい、たくさんあります。',
+      '30': 'はい、日本語の本もあります。',
+      '31': 'はい、よくその図書館で勉強をします。',
+      '38': '2008年生まれです。',
+      '39': '8月26日です。'
+    };
+
+    const ORAL_PERSONAL_TRANS = {
+      '*1': ['Good morning. • 早上好。', 'Hello. • 你好。'],
+      '*2': ['My name is Wong. • 我的名字是王。'],
+      '1': ['Yes, I am a student at CUHK. • 是的，我是中文大學的學生。'],
+      '2': ['I am a 1st-year student now. • 現在是一年級學生。'],
+      '3': ['My major is Medicine. • 我的主修是醫學。'],
+      '4': ['It is Ms. Chou. • 是周老師。'],
+      '5': ['It is very fun. • 非常快樂。', 'It is interesting. • 很有趣。'],
+      '7': ['I always study in the library. • 我總是在圖書館溫習。'],
+      '11': ['Today I came around 11:00. • 今天大概11點來到這裡。'],
+      '12': ['I woke up at 9:00 this morning. • 今早9點起床。'],
+      '14': ['I studied this morning. • 今天早上溫習了。'],
+      '17': ['New Asia College canteen is the most delicious. • 新亞書院的食堂最好吃。'],
+      '23': ['Yes, there are. • 是的，有。'],
+      '27': ['No, there is no post office / cinema / fruit shop. • 不，沒有郵局／電影院／水果店。'],
+      '28': ['The Central Library is the largest. • 中央圖書館最大。'],
+      '29': ['Yes, there are many. • 是的，有很多。'],
+      '30': ['Yes, there are Japanese books too. • 是的，也有日語書。'],
+      '31': ['Yes, I often study in that library. • 是的，我經常在那間圖書館溫習。'],
+      '38': ['I was born in 2008. • 我是2008年出生的。'],
+      '39': ['It is August 26th. • 是8月26日。']
+    };
+
+    const ORAL_BRANCH_TRANS = {
+      '6_0': 'Yes, I do every day. • 是的，每天都溫習。',
+      '6_1': 'No, I don’t study every day. • 不，不是每天都溫習。',
+      '8_0': 'Yes, I studied yesterday too. • 是的，昨天也溫習了。',
+      '8_1': 'No, I didn’t study yesterday. • 不，昨天沒有溫習。',
+      '9_0': 'Yes, I went to bed early last night. • 是的，昨晚早睡了。',
+      '9_1': 'No, I didn’t go to bed early last night. • 不，昨晚沒有早睡。',
+      '10_0': 'I slept for about ~ hours. • 睡了大概〜小時。',
+      '13_0': 'Yes, I ate breakfast. • 是的，吃了早飯。',
+      '13_1': 'No, I didn’t eat breakfast. • 不，沒有吃早飯。',
+      '15_0': 'Yes, I read it. • 是的，看了報紙。',
+      '15_1': 'No, I didn’t read it. • 不，沒有看報紙。',
+      '16_0': 'Yes, I often go. • 是的，經常去。',
+      '16_1': 'No, I don’t go very often. • 不，不大去。',
+      '18_0': 'Yes, it is cheap / expensive / delicious. • 是的，便宜／貴／好吃。',
+      '18_1': 'No, it is not cheap / expensive / delicious. • 不，不便宜／不貴／不好吃。',
+      '19_0': 'It is in ~ / It is located in ~. • 在〜。',
+      '20_0': 'There are X, O, etc. • 有X和○等等。',
+      '21_0': 'Yes, it is cheap / expensive. • 是的，便宜／貴。',
+      '21_1': 'No, it is not cheap / expensive. • 不，不便宜／不貴。',
+      '22_0': 'Yes, there is also a post office / cinema / fruit shop. • 是的，也有郵局／電影院／水果店。',
+      '22_1': 'No, there is no post office / cinema / fruit shop. • 不，沒有郵局／電影院／水果店。',
+      '24_0': 'There are X, O, etc. (e.g. bookstore, supermarket, bank). • 有X和○等等（例：書店、超市、銀行）。',
+      '25_0': 'Yes, it is near the station. • 是的，在車站附近。',
+      '25_1': 'No, it is not near the station. • 不，不在車站附近。',
+      '26_0': 'Yes, it is big / small. • 是的，很大／很小。',
+      '26_1': 'No, it is not big (small) / not small (big). • 不，不大（小）／不小（大）。',
+      '32_0': 'Yes, I watch it every day. • 是的，每天都看。',
+      '32_1': 'No, I don’t watch it every day. • 不，不是每天都看。',
+      '33_0': 'Yes, it is cold / cool / warm / hot. • 是的，很冷／涼快／暖和／熱。',
+      '33_1': 'No, it is not cold / cool / warm / hot. • 不，不冷／不涼快／不暖和／不熱。',
+      '35_0': 'Tomorrow will probably be cold / cool / warm / hot (or not). • 明天大概會（不會）冷／涼快／暖和／熱吧。',
+      '36_0': 'Today is Saturday / Monday. • 今天是星期六／星期一。',
+      '37_0': 'It is/was the ~th. / It is/was ~day. • 是〜號／是星期〜。',
+      '40_0': 'Yes, there was. • 是的，有。',
+      '40_1': 'No, there wasn’t. • 不，沒有。',
+      '41_0': 'Yes, there were. • 是的，有課。',
+      '41_1': 'No, there weren’t. • 不，沒有課。',
+      '42_0': 'Yes, it was fun. • 是的，很快樂。',
+      '42_1': 'No, it wasn’t very fun. • 不，不大快樂。',
+      '43_0': 'Yes, I have classes today. • 是的，今天有課。',
+      '43_1': 'No, I don’t have classes today. • 不，今天沒有課。',
+      '44_0': 'Yes, I went out yesterday. • 是的，昨天外出了。',
+      '44_1': 'No, I didn’t go out yesterday. • 不，昨天沒有外出。',
+      '45_0': 'Yes, I sometimes come on Sundays too. • 是的，有時星期日也來。',
+      '45_1': 'No, I don’t come on Sundays. • 不，星期日不來。',
+      '46_0': 'Yes, I also have an exam in my major. • 是的，也有主修科目的考試。',
+      '46_1': 'No, I don’t have an exam in my major. • 不，沒有主修科目的考試。'
+    };
+
+    function parseOralBranchLabel(label) {
+      if (!label || label === 'Reply') return { badge: '', suffix: '' };
+      const m = label.match(/^(A\d+)\s*\((.+)\)$/);
+      if (m) return { badge: m[1], suffix: m[2].trim() };
+      const r = label.match(/^Reply\s*\((.+)\)$/);
+      if (r) return { badge: '', suffix: r[1].trim() };
+      return { badge: label, suffix: '' };
+    }
+
+    function splitOralAnswerLines(text) {
+      if (!text) return [];
+      const parts = text.split(/。\s*／\s*/);
+      if (parts.length <= 1) return [text.trim()];
+      return parts.map((p, idx) => {
+        const clean = p.trim();
+        if (!clean) return '';
+        return idx < parts.length - 1 ? `${clean}。` : clean;
+      }).filter(Boolean);
+    }
+
+    const ORAL_CORE_VOCAB_GROUPS = [
+      {
+        title: 'My Setup (自分の基本・習慣)',
+        items: [
+          ['図書館', 'Library'],
+          ['新亜書院の食堂', 'New Asia College canteen'],
+          ['うち', 'Home / House'],
+          ['中文大学', 'CUHK'],
+          ['今朝9時に起きました', 'Woke up at 9:00'],
+          ['11時ごろ来ました', 'Came around 11:00'],
+          ['勉強をします', 'Study'],
+          ['一年生・医学', 'Year 1 • Medicine']
+        ]
+      },
+      {
+        title: 'Places & Shops (場所・店)',
+        items: [
+          ['中央図書館', 'Central Library'],
+          ['学生食堂 ／ 学生会館', 'Student canteen / center'],
+          ['レストラン ／ スーパー', 'Restaurant / Supermarket'],
+          ['コンビニ ／ 駅', 'Convenience store / Station'],
+          ['郵便局 ／ 銀行', 'Post office / Bank'],
+          ['映画館 ／ 果物屋', 'Cinema / Fruit shop'],
+          ['公園 ／ 本屋', 'Park / Bookstore']
+        ]
+      },
+      {
+        title: 'Verbs & Activities (動詞・活動)',
+        items: [
+          ['朝御飯を食べます', 'Eat breakfast'],
+          ['新聞を読みます', 'Read newspaper'],
+          ['ニュースを見ます', 'Watch the news'],
+          ['音楽を聞きます', 'Listen to music'],
+          ['買い物をします', 'Go shopping'],
+          ['早く寝ます', 'Go to bed early'],
+          ['うちへ帰ります', 'Return home'],
+          ['出掛けます', 'Go out']
+        ]
+      },
+      {
+        title: 'Time & Frequency (時間・頻度)',
+        items: [
+          ['毎日 ／ 毎朝', 'Every day / Every morning'],
+          ['今朝 ／ 昨日 ／ おととい', 'This morning / Yesterday / 2 days ago'],
+          ['先週 ／ 今週', 'Last week / This week'],
+          ['いつも ／ よく', 'Always / Often'],
+          ['時々 ／ あまり〜ません', 'Sometimes / Not very often'],
+          ['朝から晩まで', 'From morning till night'],
+          ['〜時間ぐらい', 'For about ~ hours'],
+          ['週に〜回ぐらい', 'About ~ times a week']
+        ]
+      },
+      {
+        title: 'Adjectives (形容詞)',
+        items: [
+          ['楽しい ／ 面白い ／ 忙しい', 'Fun / Interesting / Busy'],
+          ['高い ／ 安い', 'Expensive / Cheap'],
+          ['大きい ／ 小さい', 'Big / Small'],
+          ['おいしい ／ 甘い ／ 辛い', 'Delicious / Sweet / Spicy'],
+          ['寒い ／ 涼しい ／ 暖かい ／ 暑い', 'Cold / Cool / Warm / Hot (weather)'],
+          ['熱い ／ 冷たい', 'Hot / Cold (drink & touch)'],
+          ['白い ／ 黒い', 'White / Black']
+        ]
+      },
+      {
+        title: 'Exam Phrases & Fillers (口試常用表現)',
+        items: [
+          ['ええと… ／ そうですね…', 'Um... / Let me see... (buying time)'],
+          ['もう一度言ってください', 'Please say it one more time'],
+          ['多分〜でしょう', 'Probably ~ (tomorrow weather)'],
+          ['〜や〜などがあります', 'There are ~, ~, etc.'],
+          ['おおぜいいます ／ たくさんあります', 'Many (people) / Many (things)'],
+          ['すぐうちへ帰ります', 'Go straight home'],
+          ['〜はしません', 'Do not do ~ (contrastive)']
+        ]
+      }
+    ];
+
+    let oralVocabBankOpen = true;
+
+    function toggleOralVocabBank() {
+      oralVocabBankOpen = !oralVocabBankOpen;
+      const body = document.getElementById('oral-vocab-bank-body');
+      const btn = document.getElementById('oral-vocab-bank-toggle');
+      if (body) body.classList.toggle('hidden', !oralVocabBankOpen);
+      if (btn) btn.textContent = oralVocabBankOpen ? 'Hide' : 'Show';
+    }
+
+    function renderOralCompleteNotesView() {
+      const box = document.getElementById('oral-notes-content');
+      if (!box) return;
+
+      const topicGroups = [
+        { key: 'INTRO', title: 'Part 1 — Self-Introduction & Study Routine (★1–★2, Q1–Q8)' },
+        { key: 'ROUTINE', title: 'Part 2 — Daily Schedule, Meals & Canteen (Q9–Q16)' },
+        { key: 'CAMPUS', title: 'Part 3 — Home, Neighborhood Shops & CUHK Campus (Q17–Q31)' },
+        { key: 'TIME', title: 'Part 4 — News, Weather, Dates & Birthday (Q32–Q43)' },
+        { key: 'EXAM', title: 'Part 5 — Weekend & Post-Exam Plans (Q44–Q46)' }
+      ];
+
+      const renderFollowUpsHtml = (followUps) => {
+        if (!followUps || !followUps.length) return '';
+        return `
+          <div class="pl-3 border-l-2 border-indigo-200 space-y-2 text-xs pt-1.5">
+            ${followUps.map(f => {
+              const fSpeakQ = f.q.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+              const fAnsLines = splitOralAnswerLines(f.a);
+              return `
+                <div class="space-y-0.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                      <p class="font-jp text-indigo-800 font-bold leading-relaxed">→ Q: ${annotateEditorText(f.q)}</p>
+                      ${f.en ? `<p class="text-[11px] text-slate-400 pl-5">${f.en}</p>` : ''}
+                    </div>
+                    <button type="button" onclick="speakJapanese('${fSpeakQ}')" class="shrink-0 px-1.5 py-0.5 rounded bg-indigo-50 text-[#4F46E5] text-[10px]">🔊</button>
+                  </div>
+                  <div class="pl-3 space-y-0.5">
+                    ${fAnsLines.map((line, lIdx) => `
+                      <p class="font-jp text-slate-600 font-semibold leading-relaxed">${lIdx === 0 ? 'A: ' : '　 '}${annotateEditorText(line)}</p>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      };
+
+      const vocabBankHtml = `
+        <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Core Vocabulary &amp; Oral Exam Phrases (基本単語・口試常用表現)</h4>
+            <button type="button" id="oral-vocab-bank-toggle" onclick="toggleOralVocabBank()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition">
+              ${oralVocabBankOpen ? 'Hide' : 'Show'}
+            </button>
+          </div>
+          <div id="oral-vocab-bank-body" class="${oralVocabBankOpen ? '' : 'hidden'} grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${ORAL_CORE_VOCAB_GROUPS.map(grp => `
+              <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-2">
+                <h5 class="text-[11px] font-extrabold text-sky-800 border-b border-slate-200/70 pb-1.5">${grp.title}</h5>
+                <div class="divide-y divide-slate-200/60">
+                  ${grp.items.map(([jp, mean]) => {
+                    const speakTarget = jp.split('／')[0].replace(/〜|…/g, '').trim().replace(/'/g, "\\'");
+                    return `
+                      <button type="button" onclick="speakJapanese('${speakTarget}')" class="w-full py-1.5 px-1.5 rounded-lg hover:bg-white transition flex items-baseline justify-between gap-2 text-left">
+                        <span class="font-jp text-xs font-extrabold text-slate-900 leading-relaxed">${annotateEditorText(jp)}</span>
+                        <span class="text-[11px] text-slate-500 text-right shrink-0 max-w-[48%]">${mean}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `;
+
+      box.innerHTML = `
+        ${vocabBankHtml}
+
+        ${topicGroups.map(grp => {
+          const items = ORAL_EXAM_QUESTIONS.filter(q => q.topic === grp.key);
+          return `
+            <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
+              <h4 class="text-xs sm:text-sm font-extrabold text-sky-800 border-b border-slate-100 pb-2">${grp.title}</h4>
+              <div class="space-y-2.5">
+                ${items.map(item => {
+                  let personalQ = item.q.replace(/〜さん/g, 'オさん');
+                  if (item.id === '18') personalQ = personalQ.replace(/^Xは/, '新亜書院の食堂は');
+                  const myAns = (ORAL_PERSONAL_NOTES[item.id] || '').trim();
+                  const hasPersonal = myAns.length > 0;
+                  const speakQ = personalQ.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+                  const branches = item.branches || [];
+
+                  let answerBlockHtml = '';
+                  if (hasPersonal) {
+                    const ansLines = splitOralAnswerLines(myAns);
+                    const transArr = ORAL_PERSONAL_TRANS[item.id] || [];
+                    const matchedBranch = branches.find(b =>
+                      (myAns.startsWith('はい') || myAns.startsWith('ええ')) ? /A1|Yes/i.test(b.label)
+                      : myAns.startsWith('いいえ') ? /A2|No/i.test(b.label)
+                      : false
+                    ) || (branches.length === 1 ? branches[0] : null);
+                    const personalFollowUps = matchedBranch?.followUps || [];
+
+                    answerBlockHtml = `
+                      <div class="p-3 rounded-xl bg-white border border-slate-200/80 space-y-2">
+                        <div class="space-y-1.5">
+                          ${ansLines.map((line, lIdx) => {
+                            const speakLine = line.replace(/〜/g, '').replace(/'/g, "\\'");
+                            const dimTrans = transArr[lIdx] || (lIdx === 0 ? transArr[0] : '');
+                            return `
+                              <div class="flex items-start justify-between gap-2 ${lIdx > 0 ? 'pt-1.5 border-t border-slate-100' : ''}">
+                                <div class="min-w-0 flex-1 space-y-0.5">
+                                  <p class="font-jp text-sm sm:text-base font-extrabold text-slate-900 leading-loose">${annotateEditorText(line)}</p>
+                                  ${dimTrans ? `<p class="text-[11px] text-slate-400">${dimTrans}</p>` : ''}
+                                </div>
+                                <button type="button" onclick="speakJapanese('${speakLine}')" class="shrink-0 p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs" title="Listen">🔊</button>
+                              </div>
+                            `;
+                          }).join('')}
+                        </div>
+                        ${renderFollowUpsHtml(personalFollowUps)}
+                      </div>
+                    `;
+                  } else {
+                    answerBlockHtml = `
+                      <div class="space-y-2">
+                        ${branches.map((b, bIdx) => {
+                          const { badge, suffix } = parseOralBranchLabel(b.label);
+                          const ansLines = splitOralAnswerLines(b.a);
+                          const dimTrans = ORAL_BRANCH_TRANS[`${item.id}_${bIdx}`] || '';
+                          const fUps = b.followUps || [];
+                          return `
+                            <div class="p-3 rounded-xl bg-white border border-slate-200/80 space-y-2">
+                              <div class="space-y-1.5">
+                                ${ansLines.map((line, lIdx) => {
+                                  const speakLine = line.replace(/〜/g, '').replace(/'/g, "\\'");
+                                  const isLast = lIdx === ansLines.length - 1;
+                                  return `
+                                    <div class="flex items-start justify-between gap-2 ${lIdx > 0 ? 'pt-1.5 border-t border-slate-100' : ''}">
+                                      <div class="min-w-0 flex-1 space-y-0.5">
+                                        <div class="flex items-baseline gap-2 flex-wrap">
+                                          ${lIdx === 0 && badge ? `<span class="shrink-0 px-1.5 py-0.5 rounded-md bg-sky-50 border border-sky-200/80 text-sky-800 text-[10px] font-extrabold">${badge}</span>` : ''}
+                                          <span class="font-jp text-xs sm:text-sm font-bold text-slate-800 leading-loose">${annotateEditorText(line)}</span>
+                                          ${isLast && suffix ? `<span class="text-[11px] font-semibold text-slate-400">(${suffix})</span>` : ''}
+                                        </div>
+                                        ${isLast && dimTrans ? `<p class="text-[11px] text-slate-400">${dimTrans}</p>` : ''}
+                                        ${isLast && b.note ? `<p class="text-[11px] text-amber-800 font-semibold">💡 ${b.note}</p>` : ''}
+                                      </div>
+                                      <button type="button" onclick="speakJapanese('${speakLine}')" class="shrink-0 p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs" title="Listen">🔊</button>
+                                    </div>
+                                  `;
+                                }).join('')}
+                              </div>
+                              ${renderFollowUpsHtml(fUps)}
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    `;
+                  }
+
+                  return `
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0 flex-1 space-y-0.5">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-extrabold">Q${item.num}</span>
+                            <span class="text-[11px] font-bold text-slate-500">${item.topicLabel}</span>
+                          </div>
+                          <p class="font-jp text-sm sm:text-base font-extrabold text-slate-900 leading-loose">${annotateEditorText(personalQ)}</p>
+                          <p class="text-[11px] text-slate-500">${item.en} • ${item.zh}</p>
+                        </div>
+                        <button type="button" onclick="speakJapanese('${speakQ}')" class="shrink-0 p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-sky-50 text-sky-700 text-xs" title="Listen to Question">🔊</button>
+                      </div>
+
+                      ${answerBlockHtml}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </article>
+          `;
+        }).join('')}
+      `;
+    }
+
+    // =========================================================================
+    // 16F. JAPANESE TEXT EDITOR & AUTO-FURIGANA STUDIO (ROMAJI → KANA/KANJI + NUMBERS)
+    // =========================================================================
+    const EDITOR_STORAGE_KEY = 'jasp1450_editor_draft_v1';
+    let editorInputMode = 'hira'; // 'hira' | 'kata' | 'kanji' | 'direct'
+    let editorKanaToKanjiMap = null;
+
+    const ROMAJI_TO_HIRA_TABLE = {
+      'kya':'きゃ','kyu':'きゅ','kyo':'きょ','sha':'しゃ','shu':'しゅ','sho':'しょ','sya':'しゃ','syu':'しゅ','syo':'しょ',
+      'cha':'ちゃ','chu':'ちゅ','cho':'ちょ','tya':'ちゃ','tyu':'ちゅ','tyo':'ちょ','cya':'ちゃ','cyu':'ちゅ','cyo':'ちょ',
+      'nya':'にゃ','nyu':'にゅ','nyo':'にょ','hya':'ひゃ','hyu':'ひゅ','hyo':'ひょ','mya':'みゃ','myu':'みゅ','myo':'みょ',
+      'rya':'りゃ','ryu':'りゅ','ryo':'りょ','gya':'ぎゃ','gyu':'ぎゅ','gyo':'ぎょ',
+      'ja':'じゃ','ju':'じゅ','jo':'じょ','jya':'じゃ','jyu':'じゅ','jyo':'じょ','zya':'じゃ','zyu':'じゅ','zyo':'じょ',
+      'bya':'びゃ','byu':'びゅ','byo':'びょ','pya':'ぴゃ','pyu':'ぴゅ','pyo':'ぴょ',
+      'shi':'し','chi':'ち','tsu':'つ','fu':'ふ','ji':'じ','di':'ぢ','du':'づ',
+      'ka':'か','ki':'き','ku':'く','ke':'け','ko':'こ','sa':'さ','si':'し','su':'す','se':'せ','so':'そ',
+      'ta':'た','ti':'ち','tu':'つ','te':'て','to':'と','na':'な','ni':'に','nu':'ぬ','ne':'ね','no':'の',
+      'ha':'は','hi':'ひ','hu':'ふ','he':'へ','ho':'ほ','ma':'ま','mi':'み','mu':'む','me':'め','mo':'も',
+      'ya':'や','yu':'ゆ','yo':'よ','ra':'ら','ri':'り','ru':'る','re':'れ','ro':'ろ','wa':'わ','wo':'を',
+      'ga':'が','gi':'ぎ','gu':'ぐ','ge':'げ','go':'ご','za':'ざ','zi':'じ','zu':'ず','ze':'ぜ','zo':'ぞ',
+      'da':'だ','de':'で','do':'ど','ba':'ば','bi':'び','bu':'ぶ','be':'べ','bo':'ぼ','pa':'ぱ','pi':'ぴ','pu':'ぷ','pe':'ぺ','po':'ぽ',
+      'fa':'ふぁ','fi':'ふぃ','fe':'ふぇ','fo':'ふぉ','la':'ぁ','li':'ぃ','lu':'ぅ','le':'ぇ','lo':'ぉ','xa':'ぁ','xi':'ぃ','xu':'ぅ','xe':'ぇ','xo':'ぉ',
+      'lya':'ゃ','lyu':'ゅ','lyo':'ょ','xya':'ゃ','xyu':'ゅ','xyo':'ょ','ltsu':'っ','xtu':'っ',
+      'a':'あ','i':'い','u':'う','e':'え','o':'お'
+    };
+
+    function hiraToKata(str) {
+      return (str || '').replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+    }
+
+    function convertRomajiChunkToKana(str, toKatakana) {
+      let out = '';
+      let i = 0;
+      const lower = str.toLowerCase();
+      while (i < str.length) {
+        const ch = lower[i];
+        if (!/[a-z-]/.test(ch)) {
+          out += str[i];
+          i += 1;
+          continue;
+        }
+        if (ch === '-') {
+          out += 'ー';
+          i += 1;
+          continue;
+        }
+        // Double consonant -> っ (except nn -> ん)
+        if (i + 1 < str.length && ch === lower[i + 1] && /[bcdfghjklmpqrstvwxyz]/.test(ch)) {
+          out += toKatakana ? 'ッ' : 'っ';
+          i += 1;
+          continue;
+        }
+        if (ch === 'n') {
+          if (i + 1 < str.length && lower[i + 1] === 'n') {
+            out += toKatakana ? 'ン' : 'ん';
+            i += 2;
+            continue;
+          }
+          if (i + 1 < str.length && lower[i + 1] === "'") {
+            out += toKatakana ? 'ン' : 'ん';
+            i += 2;
+            continue;
+          }
+          if (i + 1 < str.length && !/[aiueoy]/.test(lower[i + 1])) {
+            out += toKatakana ? 'ン' : 'ん';
+            i += 1;
+            continue;
+          }
+        }
+        let matched = null;
+        for (let len = 4; len >= 1; len--) {
+          const slice = lower.slice(i, i + len);
+          if (ROMAJI_TO_HIRA_TABLE[slice]) {
+            matched = { len, kana: ROMAJI_TO_HIRA_TABLE[slice] };
+            break;
+          }
+        }
+        if (matched) {
+          out += toKatakana ? hiraToKata(matched.kana) : matched.kana;
+          i += matched.len;
+        } else {
+          out += str[i];
+          i += 1;
+        }
+      }
+      return out;
+    }
+
+    function buildEditorKanjiIndex() {
+      if (editorKanaToKanjiMap) return editorKanaToKanjiMap;
+      editorKanaToKanjiMap = new Map();
+      const addCand = (kana, kanji) => {
+        if (!kana || !kanji || kana === kanji) return;
+        const k = kana.replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60)).trim();
+        if (!k || k.length < 2) return;
+        if (!editorKanaToKanjiMap.has(k)) editorKanaToKanjiMap.set(k, []);
+        const arr = editorKanaToKanjiMap.get(k);
+        if (!arr.includes(kanji)) arr.push(kanji);
+      };
+      VOCAB_CARDS.forEach(c => {
+        const cleanJp = (c.jp || '').replace(/（.*?）/g, '').trim();
+        if (/[\u4e00-\u9faf]/.test(cleanJp)) addCand(c.kana, cleanJp);
+      });
+      Object.entries(SUPPLEMENTARY_VOCAB_GLOSSES).forEach(([jp, info]) => {
+        if (/[\u4e00-\u9faf]/.test(jp)) addCand(info.kana, jp);
+      });
+      Object.entries(KANJI_READING_FALLBACK).forEach(([jp, rd]) => {
+        if (/[\u4e00-\u9faf]/.test(jp)) addCand(rd, jp);
+      });
+      return editorKanaToKanjiMap;
+    }
+
+    function initJapaneseEditor() {
+      const ta = document.getElementById('jp-editor-input');
+      if (!ta) return;
+      if (!ta._loadedDraft) {
+        ta._loadedDraft = true;
+        try {
+          const saved = localStorage.getItem(EDITOR_STORAGE_KEY);
+          if (saved) ta.value = saved;
+        } catch (e) {}
+      }
+      renderEditorPreview();
+      setTimeout(() => ta.focus(), 40);
+    }
+
+    function setEditorInputMode(mode) {
+      editorInputMode = mode || 'hira';
+      document.querySelectorAll('.edmode-pill').forEach(btn => {
+        const act = btn.getAttribute('data-edmode') === editorInputMode;
+        btn.className = act
+          ? 'edmode-pill px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#4F46E5] text-white'
+          : 'edmode-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+      updateEditorKanjiSuggestions();
+      const ta = document.getElementById('jp-editor-input');
+      if (ta) ta.focus();
+    }
+
+    function handleEditorInput(e) {
+      const ta = e.target;
+      if (editorInputMode !== 'direct' && !e.isComposing) {
+        const pos = ta.selectionStart;
+        const before = ta.value.slice(0, pos);
+        const after = ta.value.slice(pos);
+        const m = before.match(/[a-zA-Z'-]+$/);
+        if (m) {
+          const romChunk = m[0];
+          const converted = convertRomajiChunkToKana(romChunk, editorInputMode === 'kata');
+          if (converted !== romChunk) {
+            const newBefore = before.slice(0, before.length - romChunk.length) + converted;
+            ta.value = newBefore + after;
+            ta.selectionStart = ta.selectionEnd = newBefore.length;
+          }
+        }
+      }
+      try {
+        localStorage.setItem(EDITOR_STORAGE_KEY, ta.value);
+      } catch (err) {}
+      updateEditorKanjiSuggestions();
+      renderEditorPreview();
+    }
+
+    function handleEditorKeydown(e) {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (editorInputMode === 'kanji' && e.code === 'Space') {
+        const ta = e.target;
+        const pos = ta.selectionStart;
+        const before = ta.value.slice(0, pos);
+        const kMatch = before.match(/[\u3041-\u3096]+$/);
+        if (kMatch) {
+          const idxMap = buildEditorKanjiIndex();
+          const tail = kMatch[0];
+          for (let len = Math.min(tail.length, 8); len >= 2; len--) {
+            const sub = tail.slice(tail.length - len);
+            const cands = idxMap.get(sub);
+            if (cands && cands.length) {
+              e.preventDefault();
+              applyEditorKanjiCandidate(sub, cands[0]);
+              return;
+            }
+          }
+        }
+      }
+    }
+
+    function updateEditorKanjiSuggestions() {
+      const box = document.getElementById('editor-kanji-suggestions');
+      const ta = document.getElementById('jp-editor-input');
+      if (!box || !ta) return;
+      if (editorInputMode === 'direct') {
+        box.classList.add('hidden');
+        return;
+      }
+      const pos = ta.selectionStart || ta.value.length;
+      const before = ta.value.slice(0, pos);
+      const kMatch = before.match(/[\u3041-\u3096]+$/);
+      if (!kMatch) {
+        box.classList.add('hidden');
+        return;
+      }
+      const idxMap = buildEditorKanjiIndex();
+      const tail = kMatch[0];
+      const hits = [];
+      for (let len = Math.min(tail.length, 8); len >= 2; len--) {
+        const sub = tail.slice(tail.length - len);
+        const cands = idxMap.get(sub);
+        if (cands) {
+          cands.forEach(kj => {
+            if (!hits.some(h => h.kj === kj)) hits.push({ sub, kj });
+          });
+        }
+        if (hits.length >= 8) break;
+      }
+      if (!hits.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = `<span class="text-[10px] font-extrabold uppercase tracking-wider text-[#4F46E5] mr-1">Kanji Candidates:</span>` +
+        hits.slice(0, 8).map(h => `
+          <button type="button" onmousedown="event.preventDefault()" onclick="applyEditorKanjiCandidate('${h.sub}', '${h.kj}')" class="px-2.5 py-1 rounded-xl bg-white border border-indigo-200 hover:bg-[#4F46E5] hover:text-white font-jp text-xs font-extrabold text-slate-800 transition">
+            ${h.kj} <span class="text-[10px] opacity-70">(${h.sub})</span>
+          </button>
+        `).join('');
+    }
+
+    function applyEditorKanjiCandidate(kanaSub, kanjiStr) {
+      const ta = document.getElementById('jp-editor-input');
+      if (!ta) return;
+      const pos = ta.selectionStart || ta.value.length;
+      const before = ta.value.slice(0, pos);
+      const after = ta.value.slice(pos);
+      if (before.endsWith(kanaSub)) {
+        const newBefore = before.slice(0, before.length - kanaSub.length) + kanjiStr;
+        ta.value = newBefore + after;
+        ta.selectionStart = ta.selectionEnd = newBefore.length;
+        try { localStorage.setItem(EDITOR_STORAGE_KEY, ta.value); } catch (e) {}
+        updateEditorKanjiSuggestions();
+        renderEditorPreview();
+        ta.focus();
+      }
+    }
+
+    function annotateEditorText(raw) {
+      if (!raw) return '';
+      // Split by newlines so multi-line notes preserve structure cleanly
+      return raw.split('\n').map(line => {
+        // First annotate all textbook vocabulary, Kanji compounds, and Number+Counter tokens
+        const annotated = annotateJapaneseText(line);
+        // Then add pronunciation ruby above any remaining standalone numbers (skipping HTML tags & alphanumeric labels like A1/A2)
+        return annotated.replace(/(<[^>]+>)|([A-Za-z][0-9０-９]+)|([0-9０-９]+)/g, (match, tag, alphaNum, numStr) => {
+          if (tag || alphaNum) return match;
+          const asciiNum = numStr.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+          const n = parseInt(asciiNum, 10);
+          if (isNaN(n) || n > 999999) return numStr;
+          const kana = numberToJapaneseKana(n, '');
+          return kana ? `<ruby>${numStr}<rt>${kana}</rt></ruby>` : numStr;
+        });
+      }).join('\n');
+    }
+
+    function renderEditorPreview() {
+      const ta = document.getElementById('jp-editor-input');
+      const prev = document.getElementById('jp-editor-preview');
+      const cnt = document.getElementById('editor-char-count');
+      const romBox = document.getElementById('jp-editor-romaji-box');
+      const kanaOut = document.getElementById('jp-editor-kana-out');
+      const romOut = document.getElementById('jp-editor-romaji-out');
+      if (!ta || !prev) return;
+
+      const text = ta.value || '';
+      if (cnt) cnt.textContent = `${text.length} char${text.length === 1 ? '' : 's'}`;
+
+      if (!text.trim()) {
+        prev.innerHTML = `<span class="text-sm font-sans font-medium text-slate-400">Your formatted Japanese with automatic furigana over Kanji &amp; numbers will appear here...</span>`;
+        if (romBox) romBox.classList.add('hidden');
+        return;
+      }
+
+      prev.innerHTML = annotateEditorText(text);
+
+      // Compute full kana + romaji reading line
+      const fullKana = japaneseToKana(text.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)))
+        .replace(/\d+/g, m => numberToJapaneseKana(parseInt(m, 10), '') || m);
+      if (romBox && kanaOut && romOut) {
+        romBox.classList.remove('hidden');
+        kanaOut.textContent = fullKana;
+        romOut.textContent = sentenceKanaToRomaji(text, fullKana);
+      }
+    }
+
+    function speakEditorText() {
+      const ta = document.getElementById('jp-editor-input');
+      const prev = document.getElementById('jp-editor-preview');
+      const text = (ta ? ta.value : '').trim();
+      if (!text) {
+        showAudioStatusNotice('Type some Japanese text first!');
+        return;
+      }
+      speakJapanese(text, null, prev);
+    }
+
+    function copyEditorText() {
+      const ta = document.getElementById('jp-editor-input');
+      if (!ta || !ta.value.trim()) return;
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showAudioStatusNotice('📋 Copied Japanese text!');
+      } catch (e) {}
+    }
+
+    function clearEditorText() {
+      const ta = document.getElementById('jp-editor-input');
+      if (!ta) return;
+      ta.value = '';
+      try { localStorage.removeItem(EDITOR_STORAGE_KEY); } catch (e) {}
+      updateEditorKanjiSuggestions();
+      renderEditorPreview();
+      ta.focus();
+    }
+
+    function loadEditorSample(kind) {
+      const ta = document.getElementById('jp-editor-input');
+      if (!ta) return;
+      if (kind === 'oral') {
+        ta.value = 'はじめまして。わたしの名前はオです。\n今一年生です。専攻は医学です。\nいつも図書館で勉強をします。';
+      } else {
+        ta.value = '今日は11時ごろ来ました。今朝9時に起きました。\nわたしは2008年生まれです。\n何時間ぐらい勉強をしましたか。';
+      }
+      try { localStorage.setItem(EDITOR_STORAGE_KEY, ta.value); } catch (e) {}
+      renderEditorPreview();
     }
 
     // =========================================================================
