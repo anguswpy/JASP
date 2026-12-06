@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JASP1450 Scientific Memory Lab</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -227,6 +230,29 @@
       animation: feedbackPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
+    @keyframes searchJumpPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.55);
+      }
+      40% {
+        box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.22);
+      }
+      100% {
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.42);
+      }
+    }
+    .search-jump-highlight {
+      border-color: #4F46E5 !important;
+      background-color: #EEF2FF !important;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35) !important;
+      animation: searchJumpPulse 0.85s ease-out 2;
+    }
+    html.dark .search-jump-highlight {
+      border-color: #818CF8 !important;
+      background-color: rgba(79, 70, 229, 0.28) !important;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.45) !important;
+    }
+
     /* ==================== COMPREHENSIVE DARK MODE THEME ==================== */
     html.dark {
       --bg-canvas: #0B1120;
@@ -286,8 +312,17 @@
     html.dark .hover\:bg-amber-100:hover {
       background-color: rgba(217, 119, 6, 0.26) !important;
     }
+    html.dark .hover\:bg-amber-50:hover {
+      background-color: rgba(217, 119, 6, 0.18) !important;
+    }
     html.dark .hover\:bg-emerald-100:hover {
       background-color: rgba(16, 185, 129, 0.26) !important;
+    }
+    html.dark .hover\:bg-emerald-50:hover {
+      background-color: rgba(16, 185, 129, 0.18) !important;
+    }
+    html.dark .hover\:bg-sky-50:hover {
+      background-color: rgba(2, 132, 199, 0.2) !important;
     }
     html.dark .hover\:border-indigo-300:hover,
     html.dark .hover\:border-indigo-400:hover {
@@ -336,6 +371,7 @@
     }
     /* Indigo accents in dark mode */
     html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/40,
     html.dark .bg-indigo-50\/70,
     html.dark .bg-indigo-50\/80,
     html.dark .bg-indigo-50\/90 {
@@ -367,6 +403,8 @@
     }
     /* Amber & Emerald badges/alerts in dark mode */
     html.dark .bg-amber-50,
+    html.dark .bg-amber-50\/40,
+    html.dark .bg-amber-50\/80,
     html.dark .bg-amber-50\/90 {
       background-color: rgba(217, 119, 6, 0.16) !important;
     }
@@ -376,12 +414,15 @@
     html.dark .border-amber-300 {
       border-color: rgba(245, 158, 11, 0.35) !important;
     }
+    html.dark .text-amber-600,
+    html.dark .text-amber-700,
     html.dark .text-amber-800,
     html.dark .text-amber-900,
     html.dark .text-amber-950 {
       color: #FCD34D !important;
     }
     html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/40,
     html.dark .bg-emerald-50\/70 {
       background-color: rgba(16, 185, 129, 0.16) !important;
     }
@@ -392,6 +433,7 @@
     html.dark .border-emerald-200\/80 {
       border-color: rgba(16, 185, 129, 0.35) !important;
     }
+    html.dark .text-emerald-600,
     html.dark .text-emerald-700,
     html.dark .text-emerald-800,
     html.dark .text-emerald-900,
@@ -451,9 +493,37 @@
     html.dark .border-sky-200\/80 {
       border-color: rgba(56, 189, 248, 0.35) !important;
     }
+    html.dark .text-sky-700,
     html.dark .text-sky-800,
     html.dark .text-sky-900 {
       color: #7DD3FC !important;
+    }
+    /* Conjugation Comparison Table light/dark row & highlight tones */
+    .comp-row-indigo {
+      background-color: rgba(238, 242, 255, 0.55);
+    }
+    .comp-row-amber {
+      background-color: rgba(255, 251, 235, 0.65);
+    }
+    .comp-row-emerald {
+      background-color: rgba(236, 253, 245, 0.55);
+    }
+    .comp-cell-irr {
+      background-color: rgba(254, 243, 199, 0.65);
+      color: #92400E;
+    }
+    html.dark .comp-row-indigo {
+      background-color: rgba(79, 70, 229, 0.14);
+    }
+    html.dark .comp-row-amber {
+      background-color: rgba(217, 119, 6, 0.12);
+    }
+    html.dark .comp-row-emerald {
+      background-color: rgba(16, 185, 129, 0.12);
+    }
+    html.dark .comp-cell-irr {
+      background-color: rgba(217, 119, 6, 0.22);
+      color: #FDE68A;
     }
     html.dark .border-rose-200\/80 {
       border-color: rgba(244, 63, 94, 0.35) !important;
@@ -847,103 +917,112 @@
 
       <!-- SUB-BAR B: 仮名・漢字 (Kana & Kanji) Sub-Activity Pills -->
       <div id="subbar-kanakanji" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" onclick="setKanaKanjiSubMode('chart')" id="pill-kk-chart" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white">
+        <button type="button" onclick="setKanaKanjiSubMode('chart')" id="pill-kk-chart" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white">
           あ 50-On Chart
         </button>
-        <button type="button" onclick="setKanaKanjiSubMode('lookalike')" id="pill-kk-lookalike" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
+        <button type="button" onclick="setKanaKanjiSubMode('lookalike')" id="pill-kk-lookalike" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           👀 Similar Kana
         </button>
-        <button type="button" onclick="setKanaKanjiSubMode('kanji')" id="pill-kk-kanji" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
+        <button type="button" onclick="setKanaKanjiSubMode('kanji')" id="pill-kk-kanji" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           🆚 Kanji Traps
         </button>
-        <button type="button" onclick="setKanaKanjiSubMode('typing')" id="pill-kk-typing" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
+        <button type="button" onclick="setKanaKanjiSubMode('typing')" id="pill-kk-typing" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           ⌨️ Typing Game
         </button>
       </div>
 
       <!-- SUB-BAR C: 助数詞 (Counters & Time) Sub-Activity Pills -->
       <div id="subbar-counters" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" onclick="setCounterSubMode('matrix')" id="pill-cnt-matrix" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white">
+        <button type="button" onclick="setCounterSubMode('matrix')" id="pill-cnt-matrix" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white">
           📊 Master Table
         </button>
-        <button type="button" onclick="setCounterSubMode('deck')" id="pill-cnt-deck" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
+        <button type="button" onclick="setCounterSubMode('deck')" id="pill-cnt-deck" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           📋 Word List
         </button>
-        <button type="button" onclick="setCounterSubMode('srs')" id="pill-cnt-srs" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
+        <button type="button" onclick="setCounterSubMode('srs')" id="pill-cnt-srs" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           🗂️ Counter Cards
         </button>
-        <button type="button" onclick="setCounterSubMode('drill')" id="pill-cnt-drill" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
+        <button type="button" onclick="setCounterSubMode('drill')" id="pill-cnt-drill" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           🎯 Practice Drill
         </button>
-        <button type="button" onclick="setCounterSubMode('typing')" id="pill-cnt-typing" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
+        <button type="button" onclick="setCounterSubMode('typing')" id="pill-cnt-typing" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           ⌨️ Typing Game
         </button>
       </div>
 
       <!-- SUB-BAR D: 語彙分類 (Categorized Vocabulary) Sub-Activity Pills -->
       <div id="subbar-categories" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" onclick="setCategorySubMode('list')" id="pill-cat-list" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white flex items-center gap-1.5">
+        <button type="button" onclick="setCategorySubMode('list')" id="pill-cat-list" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white flex items-center gap-1.5">
           <span>📚 Word List</span>
           <span id="badge-cat-list-count" class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold">0</span>
         </button>
-        <button type="button" onclick="setCategorySubMode('srs')" id="pill-cat-srs" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+        <button type="button" onclick="setCategorySubMode('srs')" id="pill-cat-srs" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>🗂️ Cards</span>
           <span id="badge-cat-due-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0</span>
         </button>
-        <button type="button" onclick="setCategorySubMode('recall')" id="pill-cat-recall" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+        <button type="button" onclick="setCategorySubMode('recall')" id="pill-cat-recall" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>⚡ Quiz</span>
         </button>
-        <button type="button" onclick="setCategorySubMode('translate')" id="pill-cat-translate" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>✍️ Translate (EN → JP)</span>
+        <button type="button" onclick="setCategorySubMode('translate')" id="pill-cat-translate" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <span>✍️ Translate</span>
         </button>
-        <button type="button" onclick="setCategorySubMode('cloze')" id="pill-cat-cloze" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+        <button type="button" onclick="setCategorySubMode('cloze')" id="pill-cat-cloze" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>💬 Fill-in</span>
         </button>
-        <button type="button" onclick="setCategorySubMode('qa')" id="pill-cat-qa" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+        <button type="button" onclick="setCategorySubMode('qa')" id="pill-cat-qa" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>🗣️ Q &amp; A</span>
         </button>
-        <button type="button" onclick="setCategorySubMode('typing')" id="pill-cat-typing" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+        <button type="button" onclick="setCategorySubMode('typing')" id="pill-cat-typing" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>⌨️ Typing Game</span>
         </button>
       </div>
 
       <!-- SUB-BAR E: 口頭練習 (Oral Exam Practice) Sub-Activity Pills -->
       <div id="subbar-oral" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" onclick="setOralSubMode('sim')" id="pill-oral-sim" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white flex items-center gap-1.5">
+        <button type="button" onclick="setOralSubMode('sim')" id="pill-oral-sim" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white flex items-center gap-1.5">
           <span>🎤 Mock Exam Simulator</span>
           <span class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold">48</span>
         </button>
-        <button type="button" onclick="setOralSubMode('bank')" id="pill-oral-bank" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+        <button type="button" onclick="setOralSubMode('bank')" id="pill-oral-bank" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>📋 Full Question Bank (1–46)</span>
         </button>
-        <button type="button" onclick="setOralSubMode('rules')" id="pill-oral-rules" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+        <button type="button" onclick="setOralSubMode('rules')" id="pill-oral-rules" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>📖 Exam Rules (応答例 P8)</span>
         </button>
       </div>
 
       <!-- SUB-BAR F: 復習問題 (Exam Review Worksheets 1–5 & 1–11) Sub-Activity Pills -->
       <div id="subbar-review" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" onclick="setReviewSubMode('r15')" id="pill-rev-r15" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white flex items-center gap-1.5">
+        <button type="button" onclick="setReviewSubMode('r15')" id="pill-rev-r15" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white flex items-center gap-1.5">
           <span>📘 第1〜5課 復習題</span>
           <span class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold">15問</span>
         </button>
-        <button type="button" onclick="setReviewSubMode('r111')" id="pill-rev-r111" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+        <button type="button" onclick="setReviewSubMode('r111')" id="pill-rev-r111" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>📙 第1〜11課 期末総復習</span>
           <span class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">33問</span>
         </button>
       </div>
     </nav>
 
+    <!-- Compact Active Category Switcher Bar (shown when practicing inside 語彙分類) -->
+    <div id="category-practice-context-bar" class="hidden max-w-2xl mx-auto px-3.5 py-2 rounded-2xl bg-purple-50 border border-purple-200/80 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs font-extrabold text-purple-900">
+        <span>📚 Category Scope:</span>
+        <select id="cat-practice-select" onchange="setActiveVocabCategory(this.value)" class="px-2.5 py-1 rounded-xl bg-white border border-purple-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-purple-500 cursor-pointer"></select>
+      </div>
+      <span id="cat-practice-count" class="text-[11px] font-mono font-bold text-purple-800">0 words</span>
+    </div>
+
     <!-- ==================== VIEW 1: 3D SM-2 ATOMIC FLASHCARDS ==================== -->
     <section id="view-srs" class="hidden space-y-4">
-      <div id="srs-card-stage" class="max-w-xl mx-auto space-y-3">
-        <!-- Minimal Card Toolbar -->
+      <div id="srs-card-stage" class="max-w-2xl mx-auto space-y-3">
+        <!-- Flashcard Control Toolbar -->
         <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" onclick="toggleCardDirection()" id="card-inline-dir-btn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="toggleCardDirection()" id="card-inline-dir-btn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-emerald-700 hover:bg-emerald-50">
               🔄 EN → JP
             </button>
-            <button type="button" onclick="toggleSRSRecallMethod()" id="card-front-method-btn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
+            <button type="button" onclick="toggleSRSRecallMethod()" id="card-front-method-btn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#4F46E5] hover:bg-indigo-50">
               👁️ Self-Check
             </button>
             <button type="button" onclick="toggleAutoCardAudio()" id="card-auto-audio-btn" title="Automatically speak Japanese when flipping/advancing cards" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">
@@ -973,7 +1052,7 @@
           <div id="card-inner" onclick="flipCard()" class="card-inner cursor-pointer select-none">
 
             <!-- FRONT FACE -->
-            <div id="card-front" class="card-front bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 min-h-[290px] flex flex-col justify-between gap-4">
+            <div id="card-front" class="card-front bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 min-h-[290px] flex flex-col justify-between gap-4">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
                   <span id="card-lesson-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課</span>
@@ -1007,7 +1086,7 @@
             </div>
 
             <!-- BACK FACE -->
-            <div id="card-back" class="card-back pointer-events-none bg-white rounded-3xl border border-indigo-200 p-6 sm:p-8 min-h-[290px] flex flex-col justify-between gap-4">
+            <div id="card-back" class="card-back pointer-events-none bg-white rounded-3xl border border-indigo-200 shadow-xs p-6 sm:p-8 min-h-[290px] flex flex-col justify-between gap-4">
               <div class="flex items-center justify-between gap-2">
                 <p id="card-back-jp" class="font-jp text-xs sm:text-sm font-bold text-[#4F46E5]"></p>
                 <button type="button" onclick="event.stopPropagation(); speakCurrentCard();" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition">
@@ -1079,7 +1158,7 @@
       </div>
 
       <!-- Queue Complete Empty State -->
-      <div id="srs-all-done" class="hidden max-w-xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] p-8 text-center space-y-4">
+      <div id="srs-all-done" class="hidden max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-8 text-center space-y-4">
         <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#10B981] mx-auto flex items-center justify-center text-2xl">🎉</div>
         <div class="space-y-1">
           <h3 class="text-lg font-bold text-slate-900">Due Queue Complete!</h3>
@@ -1098,7 +1177,7 @@
 
     <!-- ==================== VIEW 2: ACTIVE RECALL QUIZ ==================== -->
     <section id="view-recall" class="hidden space-y-4">
-      <div class="max-w-xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span id="quiz-lesson-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第6課</span>
@@ -1148,7 +1227,7 @@
 
     <!-- ==================== VIEW 3: CONTEXTUAL DIALOGUE CLOZE (本文) ==================== -->
     <section id="view-cloze" class="hidden space-y-4">
-      <div class="max-w-xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span id="cloze-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第9課 • 本文</span>
@@ -1195,7 +1274,7 @@
 
     <!-- ==================== VIEW 3B: INTERACTIVE TEXTBOOK PATTERN DRILLS (口頭練習) ==================== -->
     <section id="view-pattern" class="hidden space-y-4">
-      <div class="max-w-xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span id="pattern-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課 • 口頭練習</span>
@@ -1240,7 +1319,7 @@
 
     <!-- ==================== VIEW 3C: ENGLISH -> JAPANESE SENTENCE TRANSLATION ==================== -->
     <section id="view-translate" class="hidden space-y-4">
-      <div class="max-w-xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span id="trans-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課 • EN → JP</span>
@@ -1265,7 +1344,7 @@
         </div>
 
         <form id="trans-type-form" onsubmit="event.preventDefault(); submitSentenceTranslation();" class="space-y-2.5">
-          <textarea id="trans-type-input" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); submitSentenceTranslation();}" placeholder="Type the Japanese sentence in Kanji, Hiragana, or Romaji..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-[#4F46E5] focus:outline-none font-jp text-base font-bold text-slate-900 bg-slate-50 focus:bg-white transition resize-none"></textarea>
+          <textarea id="trans-type-input" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="handleTranslateInputKeydown(event)" placeholder="Type the Japanese sentence in Kanji, Hiragana, or Romaji..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-[#4F46E5] focus:outline-none font-jp text-base font-bold text-slate-900 bg-slate-50 focus:bg-white transition resize-none"></textarea>
           <div class="flex gap-2">
             <button type="submit" id="trans-submit-btn" class="flex-1 py-3 rounded-2xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-extrabold transition">
               Check Translation ↵
@@ -1274,7 +1353,7 @@
               Reveal
             </button>
           </div>
-          <p class="text-[11px] text-slate-400 text-center">Accepts Kanji/Kana (e.g. わたしは学生です) or Romaji • Press Enter to submit</p>
+          <p class="text-[11px] text-slate-400 text-center">↵ Check / Next • Alt+H Hint • Alt+R Reveal • S Replay Audio • Esc Nav Mode</p>
         </form>
 
         <div id="trans-feedback" class="hidden rounded-2xl p-4 bg-slate-50 border border-slate-200 space-y-2.5">
@@ -1296,7 +1375,7 @@
 
     <!-- ==================== VIEW 3D: JAPANESE Q & A PRACTICE (質疑応答) ==================== -->
     <section id="view-qa" class="hidden space-y-4">
-      <div class="max-w-xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-5">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span id="qa-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課 • Q &amp; A</span>
@@ -1346,7 +1425,7 @@
 
         <!-- Answer Form -->
         <form id="qa-form" onsubmit="event.preventDefault(); submitQaAnswer();" class="space-y-2.5">
-          <textarea id="qa-input" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); submitQaAnswer();}" placeholder="Answer in Japanese (Kanji, Hiragana, or Romaji)..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-[#4F46E5] focus:outline-none font-jp text-base font-bold text-slate-900 bg-slate-50 focus:bg-white transition resize-none"></textarea>
+          <textarea id="qa-input" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="handleQaInputKeydown(event)" placeholder="Answer in Japanese (Kanji, Hiragana, or Romaji)..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-[#4F46E5] focus:outline-none font-jp text-base font-bold text-slate-900 bg-slate-50 focus:bg-white transition resize-none"></textarea>
           <div class="flex gap-2">
             <button type="submit" id="qa-submit-btn" class="flex-1 py-3 rounded-2xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-extrabold transition">
               Check Answer ↵
@@ -1355,7 +1434,7 @@
               Reveal Suggested
             </button>
           </div>
-          <p class="text-[11px] text-slate-400 text-center">Type your reply in Japanese (漢字 / かな) or Romaji • Press Enter to submit</p>
+          <p class="text-[11px] text-slate-400 text-center">↵ Check (empty reveals) • Alt+A Audio • Alt+T EN/ZH • Alt+H Hint • 1/2 Self-Grade • ↵ Next</p>
         </form>
 
         <!-- Feedback, Suggested Answer & Self-Check Remarks -->
@@ -1389,16 +1468,18 @@
 
           <!-- Self-Grade Bar (shown for Open Questions after submitting) -->
           <div id="qa-self-grade-bar" class="hidden grid grid-cols-2 gap-2">
-            <button type="button" onclick="recordQaSelfGrade(true)" class="py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-extrabold transition">
-              ✅ Matches Remarks
+            <button type="button" onclick="recordQaSelfGrade(true)" class="py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+              <kbd class="px-1.5 py-0.2 rounded bg-white/80 border border-emerald-200 text-[10px] font-mono">1</kbd>
+              <span>✅ Matches Remarks</span>
             </button>
-            <button type="button" onclick="recordQaSelfGrade(false)" class="py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold transition">
-              🔄 Needs Practice
+            <button type="button" onclick="recordQaSelfGrade(false)" class="py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+              <kbd class="px-1.5 py-0.2 rounded bg-white/80 border border-amber-200 text-[10px] font-mono">2</kbd>
+              <span>🔄 Needs Practice</span>
             </button>
           </div>
 
           <button type="button" onclick="nextQaItem()" class="w-full py-2.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-bold transition">
-            Next Question →
+            Next Question → (↵)
           </button>
         </div>
       </div>
@@ -1959,14 +2040,15 @@
 
           <!-- Optional Spoken/Typed Self-Practice Input -->
           <div class="space-y-2">
-            <input id="oral-sim-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault(); revealOralSimModel();}" placeholder="Practice saying your answer aloud — or type it here in Japanese / Romaji..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none font-jp text-sm sm:text-base font-bold text-slate-900 bg-slate-50 focus:bg-white transition" />
+            <input id="oral-sim-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="handleOralSimInputKeydown(event)" placeholder="Practice saying your answer aloud — or type it here in Japanese / Romaji..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none font-jp text-sm sm:text-base font-bold text-slate-900 bg-slate-50 focus:bg-white transition" />
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="oral-sim-reveal-btn" onclick="revealOralSimModel()" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition">
-                👀 Show Model Answers &amp; Branching Follow-ups
+              <button type="button" id="oral-sim-reveal-btn" onclick="handleOralSimPrimaryBtn()" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition">
+                👀 Show Model Answers &amp; Branching Follow-ups (↵)
               </button>
-              <button type="button" onclick="prevOralSimQuestion()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">← Prev</button>
-              <button type="button" onclick="nextOralSimQuestion()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Next →</button>
+              <button type="button" onclick="prevOralSimQuestion(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">← Prev</button>
+              <button type="button" onclick="nextOralSimQuestion(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Next →</button>
             </div>
+            <p class="text-[11px] text-slate-400 text-center">↵ Reveal / Next • Alt+A Listen Q • Alt+S Listen Model • Alt+T EN/ZH • Alt+1/2 Branch • Alt+←/→ Prev/Next • Esc Nav Mode</p>
           </div>
 
           <!-- Model Answers & Interactive Branching Follow-up Panel -->
@@ -4866,36 +4948,35 @@
         id: '11-4B',
         lesson: '11',
         category: '活用比較表',
-        title: '11-4B Master Conjugation Table: Basic, Negative ("No"), Past & Past Negative (4活用比較表)',
-        takeaway: 'Compare Present (+), Negative (No), Past (+), and Past Negative (Past + No) side-by-side across i-adjectives, irregular いい, nouns, verbs, and 〜でしょう.',
-        formula: '現在肯定（Basic） ｜ 現在否定（No） ｜ 過去肯定（Past） ｜ 過去否定（Past + No）',
+        title: '11-4B Conjugation Comparison Table (4活用比較表)',
+        takeaway: 'Compare Basic, Negative, Past, and Past Negative across i-adjectives, irregular いい, nouns, verbs, and 〜でしょう.',
+        formula: '基本形 ｜ 否定形 ｜ 過去形 ｜ 過去否定形',
         points: [
-          'i-Adjectives inflect directly on the stem: Basic 〜い → Negative 〜くない → Past 〜かった → Past Negative 〜くなかった (+ です for polite).',
-          'Irregular いい switches to stem よ for every inflected form: よくないです (no), よかったです (past), よくなかったです (past no).',
-          'Nouns (and na-adjectives in Ch.12) keep the word unchanged and inflect the copula: です → ではありません → でした → ではありませんでした.',
-          'Click any Japanese cell in the tables below to hear its native pronunciation 🔊.'
+          'i-Adjectives inflect on the stem: 〜い → 〜くない → 〜かった → 〜くなかった (+ です for polite).',
+          'Irregular いい switches to stem よ for every inflected form: よくないです, よかったです, よくなかったです.',
+          'Nouns (and Ch.12 na-adjectives) inflect the copula: です → ではありません → でした → ではありませんでした.'
         ],
-        warning: 'Never mix noun copula endings onto i-adjectives (*寒いでした / *寒くありませんでした→OK, *寒いではありません→×) and never put だ before でしょう (*休みだでしょう→×).',
+        warning: 'Never attach でした after an i-adjective (*寒いでした) and never put だ before でしょう (*休みだでしょう).',
         comparisonTables: [
           {
-            title: 'Table 1 — Core 4-Way Matrix: Basic × Negative (No) × Past × Past Negative',
-            subtitle: 'Polite (敬体) vs. Plain (簡体) • Click any cell to listen 🔊',
-            headers: ['Type & Register', 'Basic (Present +)', 'Negative ("No" Form)', 'Past (Past +)', 'Past + Negative ("Past No")'],
+            title: 'Table 1 — Basic, Negative, Past & Past Negative',
+            subtitle: 'Click any cell to listen 🔊',
+            headers: ['Form', 'Basic', 'Negative', 'Past', 'Past Negative'],
             rows: [
               {
-                label: 'い形容詞 Pattern',
-                sub: 'Polite (敬体)',
+                label: 'い形容詞',
+                sub: 'Polite',
                 tone: 'indigo',
                 cells: [
                   { jp: '［幹］＋いです', pattern: true },
-                  { jp: '［幹］＋くないです', alt: '〜くありません (formal)', pattern: true },
+                  { jp: '［幹］＋くないです', alt: '〜くありません', pattern: true },
                   { jp: '［幹］＋かったです', pattern: true },
                   { jp: '［幹］＋くなかったです', alt: '〜くありませんでした', pattern: true }
                 ]
               },
               {
-                label: '寒い (Regular i-Adj)',
-                sub: 'Polite (敬体)',
+                label: '寒い',
+                sub: 'Polite',
                 cells: [
                   { jp: '寒いです', rd: 'さむいです' },
                   { jp: '寒くないです', rd: 'さむくないです', alt: '寒くありません' },
@@ -4904,8 +4985,8 @@
                 ]
               },
               {
-                label: '寒い (Regular i-Adj)',
-                sub: 'Plain (簡体)',
+                label: '寒い',
+                sub: 'Plain',
                 cells: [
                   { jp: '寒い', rd: 'さむい' },
                   { jp: '寒くない', rd: 'さむくない' },
@@ -4914,8 +4995,8 @@
                 ]
               },
               {
-                label: 'いい (Irregular: よ〜)',
-                sub: 'Polite (敬体)',
+                label: 'いい',
+                sub: 'Polite • よ〜',
                 tone: 'amber',
                 cells: [
                   { jp: 'いいです', rd: 'いいです' },
@@ -4925,8 +5006,8 @@
                 ]
               },
               {
-                label: 'いい (Irregular: よ〜)',
-                sub: 'Plain (簡体)',
+                label: 'いい',
+                sub: 'Plain • よ〜',
                 tone: 'amber',
                 cells: [
                   { jp: 'いい', rd: 'いい' },
@@ -4936,8 +5017,8 @@
                 ]
               },
               {
-                label: '休み (Noun / Copula)',
-                sub: 'Polite (敬体)',
+                label: '休み',
+                sub: 'Noun • Polite',
                 cells: [
                   { jp: '休みです', rd: 'やすみです' },
                   { jp: '休みではありません', rd: 'やすみではありません', alt: '休みじゃありません' },
@@ -4946,8 +5027,8 @@
                 ]
               },
               {
-                label: '休み (Noun / Copula)',
-                sub: 'Plain (簡体)',
+                label: '休み',
+                sub: 'Noun • Plain',
                 cells: [
                   { jp: '休みだ', rd: 'やすみだ' },
                   { jp: '休みではない', rd: 'やすみではない' },
@@ -4956,8 +5037,8 @@
                 ]
               },
               {
-                label: '行きます (Verb Ref.)',
-                sub: 'Polite (敬体 • Ch.9–10)',
+                label: '行きます',
+                sub: 'Verb • Polite',
                 tone: 'emerald',
                 cells: [
                   { jp: '行きます', rd: 'いきます' },
@@ -4969,13 +5050,13 @@
             ]
           },
           {
-            title: 'Table 2 — Combining All 4 Forms with 〜でしょう (Conjecture: "Probably...")',
-            subtitle: 'Attach でしょう to Plain forms (drop だ on Basic Noun!) • Click any cell to listen 🔊',
-            headers: ['Type', 'Basic + でしょう', 'Negative + でしょう', 'Past + でしょう', 'Past Neg + でしょう'],
+            title: 'Table 2 — Conjecture (〜でしょう)',
+            subtitle: 'Plain + でしょう • Drop だ on Basic Noun',
+            headers: ['Form', 'Basic', 'Negative', 'Past', 'Past Negative'],
             rows: [
               {
-                label: '寒い (Regular i-Adj)',
-                sub: 'Plain + でしょう',
+                label: '寒い',
+                sub: 'i-Adj',
                 cells: [
                   { jp: '寒いでしょう', rd: 'さむいでしょう' },
                   { jp: '寒くないでしょう', rd: 'さむくないでしょう' },
@@ -4984,8 +5065,8 @@
                 ]
               },
               {
-                label: 'いい (Irregular: よ〜)',
-                sub: 'Plain + でしょう',
+                label: 'いい',
+                sub: 'Irregular',
                 tone: 'amber',
                 cells: [
                   { jp: 'いいでしょう', rd: 'いいでしょう' },
@@ -4995,8 +5076,8 @@
                 ]
               },
               {
-                label: '休み (Noun)',
-                sub: 'Drop だ before でしょう!',
+                label: '休み',
+                sub: 'Noun',
                 tone: 'indigo',
                 cells: [
                   { jp: '休みでしょう', rd: 'やすみでしょう', alt: '×休みだでしょう', highlight: 'irr' },
@@ -9050,6 +9131,7 @@
     let skimMode = false;
     let cramMode = false;
     let speechRate = 1.0;
+    let isRestoringPrefs = false;
 
     let dueQueue = [];
     let currentCard = null;
@@ -9177,6 +9259,7 @@
     }
 
     function saveStudyPreferences() {
+      if (isRestoringPrefs) return;
       try {
         localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({
           showFurigana,
@@ -9184,6 +9267,7 @@
           cardDirection,
           srsRecallMethod,
           cramMode,
+          autoCardAudio,
           inputMode,
           quizDirectionMode,
           speechRate,
@@ -9194,6 +9278,7 @@
     }
 
     function loadStudyPreferences() {
+      isRestoringPrefs = true;
       try {
         const raw = localStorage.getItem(PREFS_STORAGE_KEY);
         if (!raw) return;
@@ -9256,11 +9341,14 @@
         if (typeof p.speechRate === 'number') setAudioSpeed(p.speechRate, true);
         if (p.lessonSubMode) lessonSubMode = p.lessonSubMode;
         if (p.activeSection && SECTION_META[p.activeSection]) activeSection = p.activeSection;
-      } catch (e) {}
+      } catch (e) {
+      } finally {
+        isRestoringPrefs = false;
+      }
     }
 
     function shuffleArray(arr) {
-      const copy = [...arr];
+      const copy = Array.isArray(arr) ? [...arr] : [];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
@@ -9268,27 +9356,31 @@
       return copy;
     }
 
-    function snapToDayBoundary(daysFloat) {
-      if (daysFloat < 1) return Date.now() + daysFloat * 86400000;
-      const d = new Date();
-      d.setHours(4, 0, 0, 0); // 4:00 AM local day start boundary
-      if (Date.now() < d.getTime()) d.setDate(d.getDate() - 1);
-      d.setDate(d.getDate() + Math.round(daysFloat));
-      return d.getTime();
+    function snapToDayBoundary(intervalDays) {
+      if (intervalDays < 1) {
+        return Date.now() + Math.round(intervalDays * 86400000);
+      }
+      const target = new Date(Date.now() + Math.round(intervalDays) * 86400000);
+      target.setHours(4, 0, 0, 0);
+      return target.getTime();
     }
 
     function loadSRSState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) srsData = JSON.parse(raw) || {};
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            srsData = parsed;
+          }
+        }
       } catch (e) {
-        const warn = document.getElementById('storage-warning-banner');
-        if (warn) warn.classList.remove('hidden');
+        const banner = document.getElementById('storage-warning-banner');
+        if (banner) banner.classList.remove('hidden');
       }
-      const now = Date.now();
       VOCAB_CARDS.forEach(c => {
         if (!srsData[c.id]) {
-          srsData[c.id] = { reps: 0, interval: 0, ease: 2.5, due: now, lapses: 0 };
+          srsData[c.id] = { reps: 0, interval: 0, ease: 2.5, due: 0, lapses: 0 };
         }
       });
     }
@@ -9297,8 +9389,8 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(srsData));
       } catch (e) {
-        const warn = document.getElementById('storage-warning-banner');
-        if (warn) warn.classList.remove('hidden');
+        const banner = document.getElementById('storage-warning-banner');
+        if (banner) banner.classList.remove('hidden');
       }
     }
 
@@ -10283,12 +10375,14 @@
         const subCat = document.getElementById('subbar-categories');
         const subOral = document.getElementById('subbar-oral');
         const subRev = document.getElementById('subbar-review');
+        const catCtxBar = document.getElementById('category-practice-context-bar');
         if (subLessons) subLessons.classList.add('hidden');
         if (subKK) subKK.classList.add('hidden');
         if (subCnt) subCnt.classList.add('hidden');
         if (subCat) subCat.classList.add('hidden');
         if (subOral) subOral.classList.add('hidden');
         if (subRev) subRev.classList.add('hidden');
+        if (catCtxBar) catCtxBar.classList.add('hidden');
 
         updateTelemetry();
 
@@ -10432,8 +10526,8 @@
         const el = document.getElementById(id);
         if (!el) return;
         el.className = k === mode
-          ? 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white'
-          : 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100';
+          ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white'
+          : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100';
       });
 
       if (mode === 'chart') {
@@ -10472,8 +10566,8 @@
         const el = document.getElementById(id);
         if (!el) return;
         el.className = k === mode
-          ? 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white'
-          : 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100';
+          ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white'
+          : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100';
       });
 
       const emptyQuizBtn = document.getElementById('btn-empty-to-quiz');
@@ -10524,8 +10618,8 @@
         if (!el) return;
         const active = k === categorySubMode;
         el.className = active
-          ? 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white flex items-center gap-1.5'
-          : 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5';
+          ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white flex items-center gap-1.5'
+          : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5';
         const badgeEl = el.querySelector('span[id^="badge-cat-"]');
         if (badgeEl) {
           badgeEl.className = active
@@ -10533,6 +10627,27 @@
             : 'px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold';
         }
       });
+
+      const catCtxBar = document.getElementById('category-practice-context-bar');
+      if (catCtxBar) {
+        const showCtx = activeSection === 'CATEGORIES' && categorySubMode !== 'list';
+        catCtxBar.classList.toggle('hidden', !showCtx);
+        if (showCtx) {
+          const sel = document.getElementById('cat-practice-select');
+          const cnt = document.getElementById('cat-practice-count');
+          const catMap = getCategorizedCardsMap();
+          if (sel) {
+            sel.innerHTML = VOCAB_CATEGORIES.map(cat => {
+              const n = cat.id === 'ALL' ? VOCAB_CARDS.length : (catMap.get(cat.id)?.length || 0);
+              return `<option value="${cat.id}" ${cat.id === activeVocabCategory ? 'selected' : ''}>${cat.icon} ${cat.label} (${n})</option>`;
+            }).join('');
+          }
+          if (cnt) {
+            const scopedLen = getScopedCards().length;
+            cnt.textContent = `${scopedLen} word${scopedLen === 1 ? '' : 's'}`;
+          }
+        }
+      }
 
       const emptyQuizBtn = document.getElementById('btn-empty-to-quiz');
       if (emptyQuizBtn) {
@@ -10674,7 +10789,7 @@
           const text = dir === 'EN_JP'
             ? `<span class="block leading-loose">${buildKanjiRubyHtml(ch.jp, ch.kana)}</span><span class="block text-[11px] font-mono font-normal text-slate-500">${formatStandardRomaji(ch.romaji)}</span>`
             : `${ch.en} • ${ch.zh}`;
-          return `<button type="button" onclick="checkQuizOption('${ch.id}', this)" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50 hover:border-indigo-300 text-xs sm:text-sm font-bold text-slate-800 transition font-jp flex items-center gap-3"><span class="w-5 h-5 rounded-md bg-white border border-slate-200 text-[10px] font-mono font-extrabold text-slate-400 flex items-center justify-center shrink-0">${idx + 1}</span><span class="flex-1 min-w-0">${text}</span></button>`;
+          return `<button type="button" data-card-id="${ch.id}" onclick="checkQuizOption('${ch.id}', this)" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50 hover:border-indigo-300 text-xs sm:text-sm font-bold text-slate-800 transition font-jp flex items-center gap-3"><span class="w-5 h-5 rounded-md bg-white border border-slate-200 text-[10px] font-mono font-extrabold text-slate-400 flex items-center justify-center shrink-0">${idx + 1}</span><span class="flex-1 min-w-0">${text}</span></button>`;
         }).join('');
       }
     }
@@ -10690,15 +10805,21 @@
       recordDailyStudyAction();
       const isCorrect = chosenId === currentQuiz.card.id;
 
-      document.querySelectorAll('.quiz-opt-btn').forEach(b => b.disabled = true);
+      document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.getAttribute('data-card-id') === currentQuiz.card.id) {
+          b.className = 'quiz-opt-btn w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-extrabold text-emerald-900 font-jp flex items-center gap-3';
+        }
+      });
       if (isCorrect) {
         quizScore += 1;
         quizStreak += 1;
-        btnEl.className = 'quiz-opt-btn w-full text-left px-4 py-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-extrabold text-emerald-900 font-jp';
         playFeedbackSFX(quizStreak % 5 === 0 ? 'fanfare' : 'correct');
       } else {
         quizStreak = 0;
-        btnEl.className = 'quiz-opt-btn w-full text-left px-4 py-3.5 rounded-2xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-extrabold text-rose-900 font-jp';
+        if (btnEl) {
+          btnEl.className = 'quiz-opt-btn w-full text-left px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-extrabold text-rose-900 font-jp flex items-center gap-3';
+        }
         playFeedbackSFX('wrong');
       }
 
@@ -10793,7 +10914,7 @@
         typeForm.classList.add('hidden');
         optBox.classList.remove('hidden');
         optBox.innerHTML = shuffleArray(currentCloze.options).map((opt, idx) =>
-          `<button type="button" onclick="checkClozeOption('${opt}', this)" class="cloze-opt-btn py-3 px-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50 hover:border-indigo-300 font-jp text-sm font-bold text-slate-800 transition flex items-center gap-2.5"><span class="w-5 h-5 rounded-md bg-white border border-slate-200 text-[10px] font-mono font-extrabold text-slate-400 flex items-center justify-center shrink-0">${idx + 1}</span><span>${opt}</span></button>`
+          `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" onclick="checkClozeOption('${opt}', this)" class="cloze-opt-btn py-3 px-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50 hover:border-indigo-300 font-jp text-sm font-bold text-slate-800 transition flex items-center gap-2.5"><span class="w-5 h-5 rounded-md bg-white border border-slate-200 text-[10px] font-mono font-extrabold text-slate-400 flex items-center justify-center shrink-0">${idx + 1}</span><span>${opt}</span></button>`
         ).join('');
       }
     }
@@ -10801,13 +10922,17 @@
     function checkClozeOption(chosen, btnEl) {
       if (clozeAnswered || !currentCloze) return;
       clozeAnswered = true;
+      recordDailyStudyAction();
       const isCorrect = normalizeJapaneseAnswer(chosen) === normalizeJapaneseAnswer(currentCloze.blank);
       document.getElementById('cloze-blank').textContent = currentCloze.blank;
-      document.querySelectorAll('.cloze-opt-btn').forEach(b => b.disabled = true);
-      if (btnEl) {
-        btnEl.className = isCorrect
-          ? 'cloze-opt-btn py-3 px-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-jp text-sm font-extrabold text-emerald-900'
-          : 'cloze-opt-btn py-3 px-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-jp text-sm font-extrabold text-rose-900';
+      document.querySelectorAll('.cloze-opt-btn').forEach(b => {
+        b.disabled = true;
+        if (normalizeJapaneseAnswer(b.getAttribute('data-opt') || '') === normalizeJapaneseAnswer(currentCloze.blank)) {
+          b.className = 'cloze-opt-btn py-3 px-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-jp text-sm font-extrabold text-emerald-900 flex items-center gap-2.5';
+        }
+      });
+      if (btnEl && !isCorrect) {
+        btnEl.className = 'cloze-opt-btn py-3 px-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-jp text-sm font-extrabold text-rose-900 flex items-center gap-2.5';
       }
       playFeedbackSFX(isCorrect ? 'correct' : 'wrong');
       const fb = document.getElementById('cloze-feedback');
@@ -11088,6 +11213,28 @@
       evaluateSentenceTranslation('', true);
     }
 
+    function handleTranslateInputKeydown(e) {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (e.ctrlKey || e.metaKey || e.altKey) {
+          revealSentenceTranslation();
+        } else {
+          const val = (e.target.value || '').trim();
+          if (val) submitSentenceTranslation();
+          else revealSentenceTranslation();
+        }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.target.blur();
+      } else if (e.altKey) {
+        const k = e.key.toLowerCase();
+        if (k === 'h') { e.preventDefault(); toggleTranslateHint(); }
+        else if (k === 'r') { e.preventDefault(); revealSentenceTranslation(); }
+        else if (k === 'n' || e.key === 'ArrowRight') { e.preventDefault(); nextTranslateItem(); }
+      }
+    }
+
     function evaluateSentenceTranslation(userRaw, wasRevealed) {
       translateAnswered = true;
       translateTotal += 1;
@@ -11110,9 +11257,16 @@
 
       document.getElementById('trans-score').textContent = `${translateScore}/${translateTotal}`;
       document.getElementById('trans-streak').textContent = translateStreak;
-      document.getElementById('trans-type-input').disabled = true;
+      const transInput = document.getElementById('trans-type-input');
+      if (transInput) {
+        transInput.disabled = true;
+        transInput.blur();
+      }
       document.getElementById('trans-submit-btn').disabled = true;
       document.getElementById('trans-reveal-btn').disabled = true;
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
 
       const fb = document.getElementById('trans-feedback');
       const statusEl = document.getElementById('trans-fb-status');
@@ -11319,14 +11473,44 @@
       evaluateQaAnswer('', true);
     }
 
+    function handleQaInputKeydown(e) {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (e.ctrlKey || e.metaKey || e.altKey) {
+          revealQaAnswer();
+        } else {
+          const val = (e.target.value || '').trim();
+          if (val) submitQaAnswer();
+          else revealQaAnswer();
+        }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.target.blur();
+      } else if (e.altKey) {
+        const k = e.key.toLowerCase();
+        if (k === 'a') { e.preventDefault(); speakQaQuestion(); }
+        else if (k === 't') { e.preventDefault(); toggleQaTranslation(); }
+        else if (k === 'h') { e.preventDefault(); toggleQaHint(); }
+        else if (k === 'r') { e.preventDefault(); revealQaAnswer(); }
+        else if (k === 'n' || e.key === 'ArrowRight') { e.preventDefault(); nextQaItem(); }
+      }
+    }
+
     function evaluateQaAnswer(userRaw, wasRevealed) {
       qaAnswered = true;
       const input = document.getElementById('qa-input');
-      if (input) input.disabled = true;
+      if (input) {
+        input.disabled = true;
+        input.blur();
+      }
       const subBtn = document.getElementById('qa-submit-btn');
       const revBtn = document.getElementById('qa-reveal-btn');
       if (subBtn) subBtn.disabled = true;
       if (revBtn) revBtn.disabled = true;
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
 
       const fb = document.getElementById('qa-feedback');
       const statusEl = document.getElementById('qa-fb-status');
@@ -11337,11 +11521,10 @@
       const selfBar = document.getElementById('qa-self-grade-bar');
 
       if (fb) fb.classList.remove('hidden');
-
       if (echoEl) {
         if (!wasRevealed && userRaw) {
-          echoEl.classList.remove('hidden');
           echoEl.textContent = `Your answer: ${userRaw}`;
+          echoEl.classList.remove('hidden');
         } else {
           echoEl.classList.add('hidden');
         }
@@ -12337,7 +12520,7 @@
       `).join('');
 
       document.getElementById('counter-l8-days-grid').innerHTML = L8_31_DAYS.map(([day, rd, irr]) => `
-        <button type="button" onclick="speakJapanese('${rd}')" class="cnt-searchable p-2.5 rounded-2xl border ${irr ? 'bg-amber-50 border-amber-200 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-800'} hover:border-indigo-400 text-center transition">
+        <button type="button" data-cnt-key="${day}" onclick="speakJapanese('${rd}')" class="cnt-searchable scroll-mt-32 p-2.5 rounded-2xl border ${irr ? 'bg-amber-50 border-amber-200 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-800'} hover:border-indigo-400 text-center transition">
           <div class="text-sm font-extrabold leading-relaxed">${wrapVocabWordGlossHtml(day, rd)}</div>
         </button>
       `).join('');
@@ -12356,7 +12539,7 @@
                 ? 'bg-indigo-50 border-indigo-200 text-indigo-950'
                 : 'bg-slate-50 border-slate-200 text-slate-800';
               return `
-                <button type="button" onclick="speakJapanese('${rd}')" class="px-2.5 py-2 rounded-xl border ${cls} hover:border-indigo-400 text-left transition flex items-center justify-between gap-1">
+                <button type="button" data-cnt-key="${jp}" onclick="speakJapanese('${rd}')" class="scroll-mt-32 px-2.5 py-2 rounded-xl border ${cls} hover:border-indigo-400 text-left transition flex items-center justify-between gap-1">
                   <span class="text-xs font-extrabold leading-relaxed">${wrapVocabWordGlossHtml(jp, rd)}</span>
                   <span class="text-[11px] shrink-0">🔊</span>
                 </button>
@@ -12549,9 +12732,9 @@
               ${tbl.subtitle ? `<span class="text-[11px] font-semibold text-slate-500">${tbl.subtitle}</span>` : ''}
             </div>
             <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-              <table class="w-full text-left border-collapse text-xs min-w-[640px]">
+              <table class="w-full text-left border-collapse text-xs min-w-[600px]">
                 <thead>
-                  <tr class="border-b border-slate-200 bg-slate-50/90 text-slate-600">
+                  <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
                     ${(tbl.headers || []).map((h, hIdx) => {
                       const colAccent = hIdx === 2 ? 'text-rose-700' : hIdx === 3 ? 'text-indigo-700' : hIdx === 4 ? 'text-amber-800' : 'text-slate-600';
                       return `<th class="py-2.5 px-3 font-extrabold whitespace-nowrap ${colAccent}">${h}</th>`;
@@ -12561,11 +12744,11 @@
                 <tbody class="divide-y divide-slate-100">
                   ${(tbl.rows || []).map(row => {
                     const rowBg = row.tone === 'amber'
-                      ? 'bg-amber-50/40'
+                      ? 'comp-row-amber'
                       : row.tone === 'indigo'
-                      ? 'bg-indigo-50/40'
+                      ? 'comp-row-indigo'
                       : row.tone === 'emerald'
-                      ? 'bg-emerald-50/40'
+                      ? 'comp-row-emerald'
                       : '';
                     return `
                       <tr class="${rowBg}">
@@ -12585,7 +12768,7 @@
                           const speakTarget = (cell.rd || cell.jp || '').replace(/'/g, "\\'");
                           const rubyHtml = cell.rd ? buildKanjiRubyHtml(cell.jp, cell.rd) : cell.jp;
                           const cellCls = cell.highlight === 'irr'
-                            ? 'bg-amber-50/80 text-amber-950'
+                            ? 'comp-cell-irr'
                             : 'text-slate-900';
                           return `
                             <td onclick="speakJapanese('${speakTarget}')" title="Click to listen" class="py-2.5 px-3 align-top font-jp cursor-pointer hover:bg-indigo-50 transition ${cellCls}">
@@ -12607,7 +12790,7 @@
         `).join('');
 
         return `
-          <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3.5">
+          <article id="note-card-${note.id}" class="scroll-mt-32 bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3.5 transition-all duration-300">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-lg bg-[#4F46E5] text-white text-xs font-extrabold">${note.id}</span>
               <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">${note.category}</span>
@@ -12687,7 +12870,7 @@
                 ? `<span class="jp-gloss" onmouseenter="showGlossPopover(event, '${matchedCard.id}')" onmouseleave="scheduleHideGlossPopover()" onclick="event.stopPropagation(); showGlossPopover(event, '${matchedCard.id}')">${rubyWord}</span>`
                 : rubyWord;
               return `
-              <button type="button" onclick="speakJapanese('${safeKana.replace(/'/g, "\\'")}')" class="p-2.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50 hover:border-indigo-300 text-left transition flex items-center justify-between gap-1.5">
+              <button type="button" data-oral-jp="${safeJp.replace(/"/g, '&quot;')}" onclick="speakJapanese('${safeKana.replace(/'/g, "\\'")}')" class="scroll-mt-32 p-2.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50 hover:border-indigo-300 text-left transition flex items-center justify-between gap-1.5">
                 <div class="min-w-0">
                   <div class="text-[10px] font-mono text-slate-400">#${idx + 1}</div>
                   <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-relaxed truncate">${wordHtml}</div>
@@ -12950,7 +13133,7 @@
 
           <div class="space-y-2">
             ${dlg.lines.map((ln, lIdx) => `
-              <div id="dlg-line-${dIdx}-${lIdx}" class="p-3 sm:p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 transition flex items-start justify-between gap-2.5">
+              <div id="dlg-line-${dIdx}-${lIdx}" class="scroll-mt-32 p-3 sm:p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 transition flex items-start justify-between gap-2.5">
                 <div class="flex items-start gap-2.5 min-w-0 flex-1">
                   <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded-lg bg-indigo-100 text-[#4F46E5] font-jp text-xs font-extrabold">${ln.sp}</span>
                   <div class="min-w-0 flex-1">
@@ -13110,7 +13293,8 @@
       const rawQ = (document.getElementById('deck-search-input')?.value || '').trim();
       const q = rawQ.toLowerCase();
       const normQ = normalizeSearchText(q);
-      const filteredCards = getScopedCards().filter(c => {
+      const allScoped = getScopedCards();
+      const filteredCards = allScoped.filter(c => {
         const reps = srsData[c.id]?.reps || 0;
         const weak = isWeakCard(c.id);
         if (deckStatusFilter === 'WEAK' && !weak) return false;
@@ -13123,6 +13307,11 @@
         if (rawMatch) return true;
         return normQ && normalizeSearchText([c.jp, c.kana, c.romaji, c.en, c.zh].join(' ')).includes(normQ);
       });
+
+      const subEl = document.getElementById('deck-list-subtitle');
+      if (subEl) {
+        subEl.textContent = `Showing ${filteredCards.length} of ${allScoped.length} words • Click Study to jump straight to any card`;
+      }
 
       const cards = rawQ
         ? filteredCards
@@ -14515,6 +14704,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
       const searchModal = document.getElementById('global-search-modal');
       if (searchModal && !searchModal.classList.contains('hidden')) {
         if (e.key === 'Escape') {
@@ -14608,14 +14798,94 @@
           nextPatternDrill();
         }
       } else if (!document.getElementById('view-translate').classList.contains('hidden')) {
+        const lk = e.key.toLowerCase();
         if (e.key === 'Enter' && translateAnswered) {
           e.preventDefault();
           nextTranslateItem();
+        } else if (lk === 's' && translateAnswered) {
+          e.preventDefault();
+          speakTranslateAnswer();
+        } else if (lk === 'h' && !translateAnswered) {
+          e.preventDefault();
+          toggleTranslateHint();
+        } else if (lk === 'r' && !translateAnswered) {
+          e.preventDefault();
+          revealSentenceTranslation();
+        } else if (lk === 'i' && !translateAnswered) {
+          e.preventDefault();
+          const ti = document.getElementById('trans-type-input');
+          if (ti) ti.focus();
         }
       } else if (!document.getElementById('view-qa').classList.contains('hidden')) {
-        if (e.key === 'Enter' && qaAnswered) {
+        const lk = e.key.toLowerCase();
+        const selfBar = document.getElementById('qa-self-grade-bar');
+        const selfBarOpen = selfBar && !selfBar.classList.contains('hidden');
+        if (qaAnswered && (e.key === 'Enter' || e.key === 'ArrowRight' || lk === 'n')) {
           e.preventDefault();
           nextQaItem();
+        } else if (selfBarOpen && (e.key === '1' || lk === 'y')) {
+          e.preventDefault();
+          recordQaSelfGrade(true);
+        } else if (selfBarOpen && (e.key === '2' || lk === 'x')) {
+          e.preventDefault();
+          recordQaSelfGrade(false);
+        } else if (lk === 'a') {
+          e.preventDefault();
+          speakQaQuestion();
+        } else if (lk === 's' && qaAnswered) {
+          e.preventDefault();
+          speakQaSuggested();
+        } else if (lk === 't') {
+          e.preventDefault();
+          toggleQaTranslation();
+        } else if (lk === 'h') {
+          e.preventDefault();
+          toggleQaHint();
+        } else if (lk === 'r' && !qaAnswered) {
+          e.preventDefault();
+          revealQaAnswer();
+        } else if (lk === 'i' && !qaAnswered) {
+          e.preventDefault();
+          const qi = document.getElementById('qa-input');
+          if (qi) qi.focus();
+        }
+      } else if (!document.getElementById('view-oral').classList.contains('hidden') && !document.getElementById('oral-sim-view').classList.contains('hidden')) {
+        const lk = e.key.toLowerCase();
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!oralSimModelVisible) revealOralSimModel();
+          else nextOralSimQuestion(false);
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          if (!oralSimModelVisible) revealOralSimModel();
+          else speakOralSimModel();
+        } else if (e.key === 'ArrowRight' || lk === 'n') {
+          e.preventDefault();
+          nextOralSimQuestion(false);
+        } else if (e.key === 'ArrowLeft' || lk === 'p') {
+          e.preventDefault();
+          prevOralSimQuestion(false);
+        } else if (lk === 'a') {
+          e.preventDefault();
+          speakOralSimQuestion();
+        } else if (lk === 's') {
+          e.preventDefault();
+          if (oralSimModelVisible) speakOralSimModel();
+          else speakOralSimQuestion();
+        } else if (lk === 't') {
+          e.preventDefault();
+          toggleOralSimTrans();
+        } else if (lk === 'i') {
+          e.preventDefault();
+          const oi = document.getElementById('oral-sim-input');
+          if (oi) oi.focus();
+        } else if (oralSimModelVisible && ['1', '2', '3'].includes(e.key)) {
+          const bIdx = parseInt(e.key, 10) - 1;
+          const item = oralSimQueue[oralSimIdx % oralSimQueue.length];
+          if (item && item.branches && item.branches[bIdx]) {
+            e.preventDefault();
+            selectOralSimBranch(bIdx);
+          }
         }
       } else if (!document.getElementById('view-counters').classList.contains('hidden') && counterSubMode === 'drill') {
         if (['1', '2', '3', '4'].includes(e.key)) {
@@ -15080,7 +15350,7 @@
           speakText: kana,
           actionLabel: 'Notes →',
           actionType: 'SECTION_NOTES',
-          actionPayload: info.lesson || '1',
+          actionPayload: { lesson: info.lesson || '1', queryText: cleanJp, label: cleanJp },
           haystack: normalizeSearchText([cleanJp, kana, romaji, kanaRomaji, info.en, info.zh, info.mnemonic].join(' '))
         });
       });
@@ -15104,15 +15374,15 @@
           speakText: (note.examples && note.examples[0]) ? note.examples[0].jp : '',
           actionLabel: 'Open Note →',
           actionType: 'SECTION_NOTES',
-          actionPayload: note.lesson,
+          actionPayload: { lesson: note.lesson, noteId: note.id, label: note.id },
           haystack: normalizeSearchText([note.id, note.title, note.formula, note.takeaway, ptsText, exText, jpNotesRomaji].join(' '))
         });
       });
 
       // 4. Textbook Dialogues (本文)
       Object.entries(TEXTBOOK_DIALOGUES).forEach(([secKey, dlgs]) => {
-        (dlgs || []).forEach(dlg => {
-          (dlg.lines || []).forEach(ln => {
+        (dlgs || []).forEach((dlg, dIdx) => {
+          (dlg.lines || []).forEach((ln, lIdx) => {
             const romaji = formatStandardRomaji(kanaToRomaji(ln.kana || ln.jp));
             const kanaRomaji = kanaToRomaji(ln.kana || ln.jp);
             const fallbackRomaji = textToSearchableRomaji(ln.jp);
@@ -15130,7 +15400,7 @@
               speakText: ln.jp,
               actionLabel: 'Dialogue →',
               actionType: 'SECTION_DIALOGUE',
-              actionPayload: secKey,
+              actionPayload: { lesson: secKey, dIdx, lIdx, label: `${secKey === 'ESS' ? '挨拶' : `第${secKey}課`} • ${ln.sp}` },
               haystack: normalizeSearchText([ln.sp, ln.jp, ln.kana, romaji, kanaRomaji, fallbackRomaji, ln.en, ln.zh, dlg.title].join(' '))
             });
           });
@@ -15158,7 +15428,7 @@
               speakText: rd,
               actionLabel: 'Counters →',
               actionType: 'COUNTERS',
-              actionPayload: 'matrix',
+              actionPayload: { subMode: 'matrix', targetKey: jp, label: `${jp}（${rd}）` },
               haystack: normalizeSearchText([jp, rd, romaji, kanaRomaji, set.title, set.q].join(' '))
             });
           });
@@ -15182,7 +15452,7 @@
           speakText: rd,
           actionLabel: 'Counters →',
           actionType: 'COUNTERS',
-          actionPayload: 'matrix',
+          actionPayload: { subMode: 'matrix', targetKey: day, label: `${day}（${rd}）` },
           haystack: normalizeSearchText([day, rd, romaji, kanaRomaji, 'calendar date'].join(' '))
         });
       });
@@ -15366,7 +15636,7 @@
         const delayMs = Math.min(idx, 12) * 22;
         const activeRing = idx === 0 ? 'ring-2 ring-[#4F46E5] bg-white' : 'bg-slate-50/60';
         return `
-          <div data-gs-idx="${idx}" onmouseenter="globalSearchSelectedIdx=${idx}" style="animation-delay: ${delayMs}ms" class="animate-result-item p-3 rounded-2xl border border-slate-200/90 ${activeRing} hover:bg-white hover:border-indigo-300 hover:shadow-xs flex items-start justify-between gap-3">
+          <div data-gs-idx="${idx}" onclick="jumpToSearchResult(${idx})" onmouseenter="globalSearchSelectedIdx=${idx}" style="animation-delay: ${delayMs}ms" class="animate-result-item cursor-pointer p-3 rounded-2xl border border-slate-200/90 ${activeRing} hover:bg-white hover:border-indigo-300 hover:shadow-xs flex items-start justify-between gap-3">
             <div class="min-w-0 flex-1 space-y-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-[#4F46E5] text-[10px] font-extrabold">${it.badge}</span>
@@ -15379,8 +15649,8 @@
               ${it.detail && it.type !== 'COUNTERS' ? `<p class="text-[11px] text-slate-400 line-clamp-2">${it.detail}</p>` : ''}
             </div>
             <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
-              ${it.speakText ? `<button type="button" onclick="speakSearchResult(${idx})" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-indigo-50 text-xs" title="Listen">🔊</button>` : ''}
-              <button type="button" onclick="jumpToSearchResult(${idx})" class="px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-[#4F46E5] text-[#4F46E5] hover:text-white text-[11px] font-extrabold transition">${it.actionLabel}</button>
+              ${it.speakText ? `<button type="button" onclick="event.stopPropagation(); speakSearchResult(${idx})" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-indigo-50 text-xs" title="Listen">🔊</button>` : ''}
+              <button type="button" onclick="event.stopPropagation(); jumpToSearchResult(${idx})" class="px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-[#4F46E5] text-[#4F46E5] hover:text-white text-[11px] font-extrabold transition">${it.actionLabel}</button>
             </div>
           </div>
         `;
@@ -15392,20 +15662,79 @@
       if (it && it.speakText) speakJapanese(it.speakText);
     }
 
+    let activeSearchHighlightTimer = null;
+
+    function highlightAndScrollTarget(el, noticeText) {
+      document.querySelectorAll('.search-jump-highlight').forEach(prev => {
+        prev.classList.remove('search-jump-highlight');
+      });
+      if (activeSearchHighlightTimer) {
+        clearTimeout(activeSearchHighlightTimer);
+        activeSearchHighlightTimer = null;
+      }
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      void el.offsetWidth;
+      el.classList.add('search-jump-highlight');
+      if (noticeText) showAudioStatusNotice(noticeText);
+      activeSearchHighlightTimer = setTimeout(() => {
+        el.classList.remove('search-jump-highlight');
+      }, 4500);
+    }
+
     function jumpToSearchResult(idx) {
       const it = globalSearchResultsCache[idx];
       if (!it) return;
       closeGlobalSearchModal();
+      const payload = it.actionPayload;
       if (it.actionType === 'CARD') {
-        jumpToFlashcardById(it.actionPayload);
+        jumpToFlashcardById(payload);
       } else if (it.actionType === 'SECTION_NOTES') {
+        const targetLesson = typeof payload === 'object' ? payload.lesson : payload;
+        const noteId = typeof payload === 'object' ? payload.noteId : null;
+        const queryText = typeof payload === 'object' ? payload.queryText : null;
         lessonSubMode = 'notes';
-        selectCurriculumSection(it.actionPayload);
+        selectCurriculumSection(targetLesson);
+        setTimeout(() => {
+          let targetEl = noteId ? document.getElementById(`note-card-${noteId}`) : null;
+          if (!targetEl && queryText) {
+            const container = document.getElementById('notes-container');
+            if (container) {
+              targetEl = Array.from(container.querySelectorAll('[data-oral-jp]')).find(b => b.getAttribute('data-oral-jp') === queryText) ||
+                         Array.from(container.querySelectorAll('article[id^="note-card-"]')).find(a => a.textContent.includes(queryText)) ||
+                         null;
+            }
+          }
+          const secBadge = SECTION_META[targetLesson]?.badge || targetLesson;
+          highlightAndScrollTarget(targetEl, `📍 Jumped to ${secBadge} • ${noteId || queryText || 'Notes'}`);
+        }, 70);
       } else if (it.actionType === 'SECTION_DIALOGUE') {
-        openChapterDialogue(it.actionPayload);
+        const targetLesson = typeof payload === 'object' ? payload.lesson : payload;
+        const dIdx = typeof payload === 'object' ? payload.dIdx : 0;
+        const lIdx = typeof payload === 'object' ? payload.lIdx : 0;
+        openChapterDialogue(targetLesson);
+        setTimeout(() => {
+          const lineEl = document.getElementById(`dlg-line-${dIdx}-${lIdx}`);
+          const label = (typeof payload === 'object' && payload.label) ? payload.label : (SECTION_META[targetLesson]?.badge || targetLesson);
+          highlightAndScrollTarget(lineEl, `📍 Jumped to Dialogue • ${label}`);
+        }, 70);
       } else if (it.actionType === 'COUNTERS') {
-        counterSubMode = it.actionPayload || 'matrix';
+        const subMode = typeof payload === 'object' ? (payload.subMode || 'matrix') : (payload || 'matrix');
+        const targetKey = typeof payload === 'object' ? payload.targetKey : null;
+        counterSubMode = subMode;
         selectCurriculumSection('COUNTERS');
+        const cntSearch = document.getElementById('counter-sheet-search');
+        if (cntSearch && cntSearch.value) {
+          cntSearch.value = '';
+          filterCompleteCounters();
+        }
+        if (targetKey) {
+          setTimeout(() => {
+            const targetEl = Array.from(document.querySelectorAll('#counter-matrix-view [data-cnt-key]'))
+              .find(el => el.getAttribute('data-cnt-key') === targetKey) || null;
+            highlightAndScrollTarget(targetEl, `📍 Jumped to Counter • ${payload.label || targetKey}`);
+          }, 80);
+        }
       }
     }
 
@@ -15847,7 +16176,7 @@
     let oralSimQueue = [];
     let oralSimIdx = 0;
     let oralSimActiveBranchIdx = 0;
-
+    let oralSimModelVisible = false;
     function getFilteredOralQuestions() {
       if (oralTopicFilter === 'ALL') return ORAL_EXAM_QUESTIONS;
       return ORAL_EXAM_QUESTIONS.filter(q => q.topic === oralTopicFilter);
@@ -15869,14 +16198,20 @@
         if (!el) return;
         const active = k === oralSubMode;
         el.className = active
-          ? 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white flex items-center gap-1.5'
-          : 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5';
+          ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white flex items-center gap-1.5'
+          : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5';
+        const badge = el.querySelector('span:last-child');
+        if (badge && k === 'sim') {
+          badge.className = active
+            ? 'px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold'
+            : 'px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold';
+        }
       });
 
       if (oralSubMode === 'sim') {
         revealAnimatedView('oral-sim-view');
-        if (!oralSimQueue.length) resetOralSimQueue();
-        renderOralSimQuestion();
+        if (!oralSimQueue.length) startOralSimQueue();
+        else renderOralSimQuestion();
       } else if (oralSubMode === 'bank') {
         revealAnimatedView('oral-bank-view');
         renderOralBankView();
@@ -15894,16 +16229,14 @@
           ? 'otopic-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-sky-600 text-white'
           : 'otopic-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
       });
-      resetOralSimQueue();
-      renderOralSimQuestion();
+      startOralSimQueue();
     }
 
     function toggleOralSimShuffle() {
       oralSimShuffle = !oralSimShuffle;
       const btn = document.getElementById('oral-sim-order-btn');
       if (btn) btn.textContent = oralSimShuffle ? '🔀 Shuffled' : '🔢 Sequential';
-      resetOralSimQueue();
-      renderOralSimQuestion();
+      startOralSimQueue();
     }
 
     function toggleOralSimTrans() {
@@ -15914,101 +16247,179 @@
       if (btn) btn.textContent = oralSimShowTrans ? '🙈 Hide EN/ZH' : '🌐 EN/ZH';
     }
 
-    function resetOralSimQueue() {
+    function startOralSimQueue() {
       const list = getFilteredOralQuestions();
       oralSimQueue = oralSimShuffle ? shuffleArray(list) : [...list];
       oralSimIdx = 0;
-      oralSimActiveBranchIdx = 0;
+      renderOralSimQuestion();
     }
 
-    function renderOralSimQuestion() {
-      if (!oralSimQueue.length) resetOralSimQueue();
+    function renderOralSimQuestion(shouldFocusInput) {
+      if (!oralSimQueue.length) oralSimQueue = [...ORAL_EXAM_QUESTIONS];
       const item = oralSimQueue[oralSimIdx % oralSimQueue.length];
       if (!item) return;
-
-      document.getElementById('oral-sim-badge').textContent = `Q${item.num} • ${item.topicLabel}`;
-      document.getElementById('oral-sim-progress').textContent = `${(oralSimIdx % oralSimQueue.length) + 1} / ${oralSimQueue.length}`;
-      document.getElementById('oral-sim-qjp').innerHTML = annotateJapaneseText(item.q);
-      document.getElementById('oral-sim-qen').textContent = item.en;
-      document.getElementById('oral-sim-qzh').textContent = item.zh;
-      document.getElementById('oral-sim-trans-box').classList.toggle('hidden', !oralSimShowTrans);
-      document.getElementById('oral-sim-input').value = '';
-      document.getElementById('oral-sim-model-panel').classList.add('hidden');
       oralSimActiveBranchIdx = 0;
+      oralSimModelVisible = false;
+
+      const badge = document.getElementById('oral-sim-badge');
+      const prog = document.getElementById('oral-sim-progress');
+      const qjp = document.getElementById('oral-sim-qjp');
+      const qen = document.getElementById('oral-sim-qen');
+      const qzh = document.getElementById('oral-sim-qzh');
+      const transBox = document.getElementById('oral-sim-trans-box');
+      const input = document.getElementById('oral-sim-input');
+      const panel = document.getElementById('oral-sim-model-panel');
+      const revBtn = document.getElementById('oral-sim-reveal-btn');
+
+      if (badge) badge.textContent = `Q${item.num} • ${item.topicLabel}`;
+      if (prog) prog.textContent = `${oralSimIdx + 1} / ${oralSimQueue.length}`;
+      if (qjp) qjp.innerHTML = annotateJapaneseText(item.q);
+      if (qen) qen.textContent = item.en;
+      if (qzh) qzh.textContent = item.zh;
+      if (transBox) transBox.classList.toggle('hidden', !oralSimShowTrans);
+      if (input) input.value = '';
+      if (revBtn) revBtn.textContent = '👀 Show Model Answers & Branching Follow-ups (↵)';
+      if (panel) {
+        panel.classList.add('hidden');
+        panel.innerHTML = '';
+      }
+      if (shouldFocusInput && input) {
+        setTimeout(() => input.focus(), 40);
+      }
     }
 
     function speakOralSimQuestion() {
       const item = oralSimQueue[oralSimIdx % oralSimQueue.length];
       if (!item) return;
-      const speakText = item.q.replace(/〜さん/g, 'チンさん').split('／')[0].trim();
-      speakJapanese(speakText, null, document.getElementById('oral-sim-qjp'));
+      const clean = item.q.split('／')[0].replace(/〜/g, 'チン').trim();
+      speakJapanese(clean, null, document.getElementById('oral-sim-qjp'));
     }
 
-    function revealOralSimModel(selectedBranch = 0) {
+    function speakOralSimModel() {
       const item = oralSimQueue[oralSimIdx % oralSimQueue.length];
-      if (!item) return;
-      oralSimActiveBranchIdx = selectedBranch;
+      if (!item || !item.branches || !item.branches.length) return;
+      const activeBranch = item.branches[oralSimActiveBranchIdx] || item.branches[0];
+      if (!activeBranch || !activeBranch.a) return;
+      const clean = activeBranch.a.split('／')[0].replace(/〜/g, '').trim();
+      speakJapanese(clean);
+    }
+
+    function handleOralSimPrimaryBtn() {
+      if (!oralSimModelVisible) revealOralSimModel();
+      else nextOralSimQuestion(true);
+    }
+
+    function handleOralSimInputKeydown(e) {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (!oralSimModelVisible) {
+          revealOralSimModel();
+        } else {
+          nextOralSimQuestion(true);
+        }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.target.blur();
+      } else if (e.altKey || e.ctrlKey) {
+        const k = e.key.toLowerCase();
+        if (k === 'a') { e.preventDefault(); speakOralSimQuestion(); }
+        else if (k === 's') { e.preventDefault(); if (oralSimModelVisible) speakOralSimModel(); else speakOralSimQuestion(); }
+        else if (k === 't') { e.preventDefault(); toggleOralSimTrans(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); nextOralSimQuestion(true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); prevOralSimQuestion(true); }
+        else if (['1', '2', '3'].includes(e.key)) {
+          const bIdx = parseInt(e.key, 10) - 1;
+          const item = oralSimQueue[oralSimIdx % oralSimQueue.length];
+          if (item && item.branches && item.branches[bIdx]) {
+            e.preventDefault();
+            selectOralSimBranch(bIdx);
+          }
+        }
+      }
+    }
+
+    function selectOralSimBranch(branchIdx) {
+      oralSimActiveBranchIdx = branchIdx;
+      revealOralSimModel(true);
+    }
+
+    function revealOralSimModel(keepStats) {
+      const item = oralSimQueue[oralSimIdx % oralSimQueue.length];
       const panel = document.getElementById('oral-sim-model-panel');
-      if (!panel) return;
-      panel.classList.remove('hidden');
+      if (!item || !panel) return;
+      if (!keepStats) recordDailyStudyAction();
+      oralSimModelVisible = true;
 
-      const userTyped = (document.getElementById('oral-sim-input')?.value || '').trim();
+      const revBtn = document.getElementById('oral-sim-reveal-btn');
+      if (revBtn) revBtn.textContent = '➡️ Next Question (↵)';
+
       const branches = item.branches || [];
-      const activeBr = branches[oralSimActiveBranchIdx] || branches[0];
-
-      panel.innerHTML = `
-        ${userTyped ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-jp font-bold text-slate-700">Your reply: <span class="text-slate-900">${escapeSearchHtml(userTyped)}</span></div>` : ''}
-        ${branches.length > 1 ? `
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-bold text-slate-500 mr-1">Choose your answer branch:</span>
-            ${branches.map((br, idx) => `
-              <button type="button" onclick="revealOralSimModel(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${idx === oralSimActiveBranchIdx ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-sky-50'}">
-                ${br.label}
+      const activeBranch = branches[oralSimActiveBranchIdx] || branches[0];
+      const branchTabs = branches.length > 1
+        ? `<div class="flex flex-wrap items-center gap-1.5">
+            ${branches.map((b, idx) => `
+              <button type="button" onclick="selectOralSimBranch(${idx})" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5 ${idx === oralSimActiveBranchIdx ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-sky-50'}">
+                <kbd class="px-1 py-0.2 rounded text-[10px] font-mono ${idx === oralSimActiveBranchIdx ? 'bg-white/20 text-white' : 'bg-white border border-slate-200 text-slate-500'}">${idx + 1}</kbd>
+                <span>${b.label}</span>
               </button>
             `).join('')}
-          </div>
-        ` : ''}
-        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Model Answer (${activeBr.label})</span>
-              <p class="font-jp text-base sm:text-lg font-extrabold text-slate-900 leading-loose mt-0.5">${annotateJapaneseText(activeBr.a)}</p>
-              ${activeBr.note ? `<p class="text-xs text-emerald-900 font-medium mt-1">💡 ${activeBr.note}</p>` : ''}
-            </div>
-            <button type="button" onclick="speakJapanese('${activeBr.a.replace(/（.*?）/g, '').replace(/〜/g, '').split('／')[0].replace(/'/g, "\\'")}')" class="shrink-0 p-2 rounded-xl bg-white border border-emerald-200 hover:bg-emerald-100 text-xs" title="Listen">🔊</button>
-          </div>
-          ${(activeBr.followUps || []).length ? `
-            <div class="pt-2.5 mt-2 border-t border-emerald-200/80 space-y-2">
-              <p class="text-[11px] font-extrabold text-sky-900">↪ Examiner Follow-Up Chain (If you answer ${activeBr.label}):</p>
-              ${activeBr.followUps.map((fu, fIdx) => `
-                <div class="p-3 rounded-xl bg-white border border-sky-200/80 space-y-1">
+          </div>`
+        : '';
+
+      const followUpsHtml = (activeBranch && activeBranch.followUps && activeBranch.followUps.length)
+        ? `<div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-2.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4F46E5]">→ Examiner Follow-Up Questions (${activeBranch.label})</span>
+            ${activeBranch.followUps.map(f => {
+              const speakQ = f.q.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+              const speakA = f.a.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+              return `
+                <div class="p-3 rounded-xl bg-white border border-indigo-100 space-y-1">
                   <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0">
-                      <p class="font-jp text-sm font-extrabold text-slate-900 leading-relaxed"><span class="text-sky-700 mr-1">Q${fIdx + 1}:</span>${annotateJapaneseText(fu.q)}</p>
-                      <p class="text-[11px] text-slate-500">${fu.en}</p>
-                    </div>
-                    <button type="button" onclick="speakJapanese('${fu.q.replace(/〜/g, '').split('／')[0].replace(/'/g, "\\'")}')" class="shrink-0 p-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px]" title="Listen follow-up">🔊</button>
+                    <p class="font-jp text-xs sm:text-sm font-extrabold text-slate-900">Q: ${annotateJapaneseText(f.q)}</p>
+                    <button type="button" onclick="speakJapanese('${speakQ}')" class="shrink-0 px-2 py-0.5 rounded-lg bg-indigo-50 text-[#4F46E5] text-[11px] font-bold">🔊</button>
                   </div>
-                  <p class="font-jp text-xs sm:text-sm font-bold text-emerald-800 pt-1 border-t border-slate-100"><span class="text-slate-400 mr-1">A:</span>${annotateJapaneseText(fu.a)}</p>
+                  <p class="text-[11px] text-slate-500">${f.en}</p>
+                  <div class="flex items-start justify-between gap-2 pt-1 border-t border-slate-100">
+                    <p class="font-jp text-xs font-bold text-emerald-800">A: ${annotateJapaneseText(f.a)}</p>
+                    <button type="button" onclick="speakJapanese('${speakA}')" class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">🔊</button>
+                  </div>
                 </div>
-              `).join('')}
+              `;
+            }).join('')}
+          </div>`
+        : '';
+
+      const modelSpeak = (activeBranch?.a || '').split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+      panel.classList.remove('hidden');
+      panel.innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          ${branchTabs}
+          ${activeBranch ? `
+            <div class="p-3 rounded-xl bg-white border border-emerald-200/80 flex items-start justify-between gap-2">
+              <div class="space-y-1 min-w-0 flex-1">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Model Answer (${activeBranch.label})</span>
+                <p class="font-jp text-sm sm:text-base font-extrabold text-slate-900 leading-loose">${annotateJapaneseText(activeBranch.a)}</p>
+                ${activeBranch.note ? `<p class="text-[11px] text-amber-800 font-semibold">💡 ${activeBranch.note}</p>` : ''}
+              </div>
+              <button type="button" onclick="speakJapanese('${modelSpeak}')" class="shrink-0 p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold" title="Listen to model answer">🔊</button>
             </div>
           ` : ''}
+          ${followUpsHtml}
         </div>
       `;
     }
 
-    function nextOralSimQuestion() {
-      if (!oralSimQueue.length) resetOralSimQueue();
-      oralSimIdx = (oralSimIdx + 1) % oralSimQueue.length;
-      recordDailyStudyAction();
-      renderOralSimQuestion();
+    function prevOralSimQuestion(shouldFocusInput) {
+      if (!oralSimQueue.length) return;
+      oralSimIdx = (oralSimIdx - 1 + oralSimQueue.length) % oralSimQueue.length;
+      renderOralSimQuestion(Boolean(shouldFocusInput));
     }
 
-    function prevOralSimQuestion() {
-      if (!oralSimQueue.length) resetOralSimQueue();
-      oralSimIdx = (oralSimIdx - 1 + oralSimQueue.length) % oralSimQueue.length;
-      renderOralSimQuestion();
+    function nextOralSimQuestion(shouldFocusInput) {
+      if (!oralSimQueue.length) return;
+      oralSimIdx = (oralSimIdx + 1) % oralSimQueue.length;
+      renderOralSimQuestion(Boolean(shouldFocusInput));
     }
 
     function toggleOralBankHideAnswers() {
@@ -16022,97 +16433,79 @@
       const box = document.getElementById('oral-bank-list');
       if (!box) return;
       const q = (document.getElementById('oral-bank-search')?.value || '').trim().toLowerCase();
-      const normQ = normalizeSearchText(q);
-
       const filtered = ORAL_EXAM_QUESTIONS.filter(item => {
         if (!q) return true;
         const blob = [
           item.num, item.topicLabel, item.q, item.en, item.zh,
-          ...(item.branches || []).flatMap(b => [b.a, ...(b.followUps || []).flatMap(f => [f.q, f.a])])
-        ].join(' ');
-        return blob.toLowerCase().includes(q) || (normQ && normalizeSearchText(blob).includes(normQ));
+          ...(item.branches || []).map(b => `${b.a} ${(b.followUps || []).map(f => `${f.q} ${f.a}`).join(' ')}`)
+        ].join(' ').toLowerCase();
+        return blob.includes(q);
       });
 
-      const blurCls = oralBankHideAnswers ? 'blur-sm hover:blur-none transition-all duration-200 cursor-pointer' : '';
+      const maskCls = oralBankHideAnswers ? 'blur-sm select-none cursor-pointer transition-all duration-200' : '';
+      const maskAttr = oralBankHideAnswers ? 'onclick="this.classList.remove(\'blur-sm\',\'select-none\',\'cursor-pointer\')"' : '';
 
-      box.innerHTML = filtered.map(item => `
-        <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-4 sm:p-5 space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold">Q${item.num}</span>
-                <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold">${item.topicLabel}</span>
-              </div>
-              <p class="font-jp text-sm sm:text-base font-extrabold text-slate-900 leading-loose mt-1">${annotateJapaneseText(item.q)}</p>
-              <p class="text-xs text-slate-500">${item.en} • ${item.zh}</p>
-            </div>
-            <button type="button" onclick="speakJapanese('${item.q.replace(/〜さん/g, 'チンさん').split('／')[0].replace(/'/g, "\\'")}')" class="shrink-0 p-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs" title="Listen">🔊</button>
-          </div>
-          <div class="${blurCls} space-y-2 pt-2 border-t border-slate-100">
-            ${(item.branches || []).map(br => `
-              <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-1.5">
-                <div class="flex items-start justify-between gap-2">
-                  <p class="font-jp text-xs sm:text-sm font-bold text-emerald-800 leading-relaxed"><span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-extrabold mr-1.5">${br.label}</span>${annotateJapaneseText(br.a)}</p>
-                  <button type="button" onclick="speakJapanese('${br.a.replace(/（.*?）/g, '').replace(/〜/g, '').split('／')[0].replace(/'/g, "\\'")}')" class="shrink-0 p-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-[11px]" title="Listen answer">🔊</button>
+      box.innerHTML = filtered.map(item => {
+        const speakQ = item.q.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+        return `
+          <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1 min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold">Q${item.num}</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold">${item.topicLabel}</span>
                 </div>
-                ${(br.followUps || []).map(fu => `
-                  <div class="pl-3 ml-1 border-l-2 border-sky-300 space-y-0.5 text-xs">
-                    <p class="font-jp font-bold text-slate-800">↳ Q: ${annotateJapaneseText(fu.q)}</p>
-                    <p class="font-jp font-semibold text-indigo-700">A: ${annotateJapaneseText(fu.a)}</p>
-                  </div>
-                `).join('')}
+                <p class="font-jp text-sm sm:text-base font-extrabold text-slate-900 leading-loose">${annotateJapaneseText(item.q)}</p>
+                <p class="text-xs text-slate-500">${item.en} • ${item.zh}</p>
               </div>
-            `).join('')}
-          </div>
-        </article>
-      `).join('') || `<div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-xs text-slate-400">No matching oral questions found.</div>`;
+              <button type="button" onclick="speakJapanese('${speakQ}')" class="shrink-0 p-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold" title="Listen">🔊</button>
+            </div>
+            <div ${maskAttr} class="${maskCls} space-y-2 pt-2 border-t border-slate-100">
+              ${(item.branches || []).map(b => `
+                <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="font-jp text-xs sm:text-sm font-bold text-slate-800"><span class="text-sky-700 font-extrabold mr-1">[${b.label}]</span> ${annotateJapaneseText(b.a)}</p>
+                    <button type="button" onclick="event.stopPropagation(); speakJapanese('${b.a.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'")}')" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-[11px]">🔊</button>
+                  </div>
+                  ${(b.followUps || []).map(f => `
+                    <div class="pl-3 border-l-2 border-indigo-200 space-y-0.5 text-xs">
+                      <p class="font-jp font-bold text-indigo-700">→ Q: ${annotateJapaneseText(f.q)}</p>
+                      <p class="font-jp font-semibold text-emerald-800">→ A: ${annotateJapaneseText(f.a)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        `;
+      }).join('') || `<div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-xs text-slate-400">No matching oral questions found.</div>`;
     }
 
     function renderOralRulesView() {
       const box = document.getElementById('oral-rules-content');
       if (!box) return;
       box.innerHTML = `
-        <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
+        <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-4">
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">参考資料 P8</span>
-            <h3 class="text-base font-extrabold text-slate-900">口頭試験の応答例 (Official Oral Exam Answering Strategy)</h3>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">口頭試験の応答例 (Oral Exam Response Rules)</h3>
           </div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Follow the question’s exact sentence pattern when replying (<strong>請按照問題的句型作答</strong> — Please answer according to the sentence pattern used in the question).</p>
-        </article>
-
-        <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
-          <h4 class="text-sm sm:text-base font-extrabold text-slate-900">1. Yes/No Questions (疑問詞を伴わない質問) ⇒ 「はい／いいえ」＋ 述語</h4>
-          <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-900">
-            ⚠️ Never stop at just 「×はい。」 or 「×いいえ。」! Always repeat the predicate verb/adjective.
-          </div>
-          <div class="space-y-2 text-xs sm:text-sm font-jp">
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-              <p class="font-bold text-slate-900">Q: ${annotateJapaneseText('〜さんは小説を読みますか。')}</p>
-              <p class="font-bold text-emerald-800">A: ${annotateJapaneseText('はい、読みます。／ いいえ、（あまり）読みません。')}</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-              <p class="text-[11px] font-sans font-bold text-indigo-700">★ Echo particles like 「も」 and adverbs like 「毎日」「よく」「昨日」:</p>
-              <p class="font-bold text-slate-900">Q: ${annotateJapaneseText('昨日も読みましたか。')}</p>
-              <p class="font-bold text-emerald-800">A: ${annotateJapaneseText('はい、昨日も読みました。／ いいえ、昨日は読みませんでした。')}</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-              <p class="font-bold text-slate-900">Q: ${annotateJapaneseText('毎日日本語の勉強をしますか。')}</p>
-              <p class="font-bold text-emerald-800">A: ${annotateJapaneseText('はい、毎日します。／ いいえ、毎日はしません。')}</p>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-[#4F46E5]">1. Yes/No Questions (疑問詞を伴わない質問) → 「はい」「いいえ」＋述語</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">Never answer with just <strong>× はい。/ いいえ。</strong> alone! Always echo the predicate (verb / adjective / copula) and any particle <strong>も</strong> or time adverb from the question.</p>
+            <div class="space-y-1.5 font-jp text-xs font-bold text-slate-800 pt-1">
+              <p>Q: 〜さんは小説を読みますか。 → A: はい、読みます。／ いいえ、（あまり）読みません。</p>
+              <p>Q: 昨日読みましたか。 → A: はい、昨日読みました。／ いいえ、昨日読みませんでした。</p>
+              <p>Q: 日本語の勉強をしますか。 → A: はい、します。／ いいえ、日本語の勉強はしません。</p>
+              <p>Q: 〜さんはその食堂へ食べに行きますか。 → A: はい、食べに行きます。／ いいえ、あまり食べに行きません。</p>
             </div>
           </div>
-        </article>
-
-        <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
-          <h4 class="text-sm sm:text-base font-extrabold text-slate-900">2. Wh-Questions (疑問詞を伴った疑問文) ⇒ 疑問詞に対応する部分 ＋ 述語</h4>
-          <p class="text-xs text-slate-600">Never begin a Wh-question answer with はい or いいえ. Replace the question word with the exact matching answer + predicate.</p>
-          <div class="space-y-2 text-xs sm:text-sm font-jp">
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-              <p class="font-bold text-slate-900">Q: ${annotateJapaneseText('何時にここへ来ましたか。')}</p>
-              <p class="font-bold text-emerald-800">A: ${annotateJapaneseText('9時に来ました。')}</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-              <p class="font-bold text-slate-900">Q: ${annotateJapaneseText('専攻のクラスには学生が何人いますか。')}</p>
-              <p class="font-bold text-emerald-800">A: ${annotateJapaneseText('20人ぐらいいます。')}</p>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-emerald-800">2. Wh-Questions (疑問詞を伴った疑問文) → 疑問詞に対応する部分＋述語</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">Match the exact sentence pattern and particles used in the examiner’s question (請按照問題的句型作答). Never start a Wh-question answer with はい / いいえ.</p>
+            <div class="space-y-1.5 font-jp text-xs font-bold text-slate-800 pt-1">
+              <p>Q: 何時にここへ来ましたか。 → A: 9時に来ました。</p>
+              <p>Q: 専攻のクラスには学生が何人いますか。 → A: 30人ぐらいいます。</p>
             </div>
           </div>
         </article>
@@ -16120,439 +16513,438 @@
     }
 
     // =========================================================================
-    // 16E. INTERACTIVE REVIEW EXERCISES (第1〜5課 15問 & 第1〜11課 33問)
+    // 16E. 復習問題 (LESSONS 1–5 MIDTERM & LESSONS 1–11 FINAL WORKSHEETS)
     // =========================================================================
     const REVIEW_WORD_BANK = {
       verbs: ['います', 'いきます', 'おきます', 'かえります', 'きます', 'ききます', 'たべます', 'でかけます', 'ねます', 'のみます', 'みます', 'よみます'],
       adjs: ['いい', 'いそがしい', 'おいしい', 'さむい', 'つめたい', 'つよい', 'よわい']
     };
 
-    // Helper syntax in template lines: {{id|kind|ans1/ans2}} where kind = 'p' (paren kana) or 'w' (word/conjugated underline)
     const REVIEW_1_5_EXERCISES = [
       {
-        num: 1, tag: 'L1: どの・も・ではありません',
+        num: 1, tag: '第1課 • は・も・ではありません',
         lines: [
-          'A: 王さんは {{0|p|ど}}{{1|p|の}} クラスの学生ですか。',
+          'A: 王さんは {{1|p|ど}}{{2|p|の}} クラスの学生ですか。',
           'B: Aクラスの学生です。',
-          'A: 張さん {{2|p|も}} Aクラスの学生ですか。',
-          'B: はい、張さん {{3|p|も}} Aクラスの学生です。',
+          'A: 張さん {{3|p|も}} Aクラスの学生ですか。',
+          'B: はい、張さん {{4|p|も}} Aクラスの学生です。',
           'A: 李さんは？',
-          'B: 李さんは Aクラスの学生 {{4|w|ではありません/じゃありません}}。Bクラスの学生です。'
+          'B: 李さんはAクラスの学生 {{5|w|ではありません/じゃありません}}。Bクラスの学生です。'
         ],
-        note: 'どの + Noun asks "which [class]"; も replaces は when the predicate matches; negate copula です with ではありません (spoken: じゃありません).'
+        note: 'どの + 名詞 asks "which [noun]"; particle も replaces は when the predicate matches.'
       },
       {
-        num: 2, tag: 'L2: だれの・も・Substantive の',
+        num: 2, tag: '第2課 • だれ・も・の',
         lines: [
-          'A: それは {{0|w|だれ/誰}} の本ですか。',
+          'A: それは {{1|w|だれ}} の本ですか。',
           'B: これは李さんの本です。',
-          'A: あれ {{1|p|も}} 李さん {{2|p|の}} ですか。',
-          'B: いいえ。あれは王さん {{3|p|の}} です。'
+          'A: あれ {{2|p|も}} 李さん {{3|p|の}} ですか。',
+          'B: いいえ。あれは王さん {{4|p|の}} です。'
         ],
-        note: 'だれの + Noun asks "whose [book]"; substantive の replaces the omitted noun 本 (李さんのですか / 王さんのです).'
+        note: 'だれの asks "whose"; substantive particle の replaces the repeated noun 本.'
       },
       {
-        num: 3, tag: 'L4: すみません・に〜があります・ありがとう',
+        num: 3, tag: '第4課 • 存在・挨拶',
         lines: [
-          'A: {{0|w|すみません}}、ここ {{1|p|に}} ボールペン {{2|p|が}} ありますか。',
-          'B: はい、ここ {{3|p|に}} あります {{4|p|よ}}。',
-          'A: どうも {{5|w|ありがとうござい}} ます。',
-          'B: どう {{6|w|いたしまして}}。'
+          'A: {{1|w|すみません}}、ここ {{2|p|に}} ボールペン {{3|p|が}} ありますか。',
+          'B: はい、ここ {{4|p|に}} あります {{5|p|よ}}。',
+          'A: どうも {{6|w|ありがとうござい}} ます。',
+          'B: どう {{7|w|いたし}} ました。'
         ],
-        note: 'Existence pattern: ［Place］に［Thing］があります; sentence-final よ adds helpful emphasis; reply to ありがとうございます with どういたしまして.'
+        note: 'ここにボールペンがありますか → はい、ここにありますよ。Thanking: どうもありがとうございます → どういたしまして.'
       },
       {
-        num: 4, tag: 'L4–5: A と B の間に〜がいます・隣には',
+        num: 4, tag: '第4–5課 • 位置・います',
         lines: [
-          '田中さん {{0|p|と}} 陳さん {{1|p|の}} 間 {{2|p|に}} 佐藤さん {{3|p|が}} います。佐藤さんの隣 {{4|p|に}}{{5|p|は}} 山田さん {{6|p|が}} います。'
+          '田中さん {{1|p|と}} 陳さん {{2|p|の}} 間 {{3|p|に}} 佐藤さん {{4|p|が}} います。佐藤さんの隣 {{5|p|に}} {{6|p|は}} 山田さん {{7|p|が}} います。'
         ],
-        note: 'Use A と B の間に for "between A and B", and animate verb います for people.'
+        note: 'Use A と B の間に for "between A and B"; people take がいます.'
       },
       {
-        num: 5, tag: 'L2 & L5: どれ・だれの・さあ、わかりません',
+        num: 5, tag: '第2課 • どれ・だれ・わかりません',
         lines: [
-          'A: 張さん {{0|p|の}} 辞書は {{1|w|どれ}} ですか。',
+          'A: 張さん {{1|p|の}} 辞書は {{2|w|どれ}} ですか。',
           'B: 机の上の辞書です。',
-          'A: いすの上の辞書は {{2|w|だれ/誰}} {{3|p|の}} ですか。',
-          'B: さあ、{{4|w|わかりません/分かりません}}。'
+          'A: いすの上の辞書は {{3|w|だれ}} {{4|p|の}} ですか。',
+          'B: さあ、{{5|w|わかりません/分かりません}}。'
         ],
-        note: 'どれ asks "which one"; だれの asks "whose"; さあ、分かりません means "Well, I don’t know."'
+        note: 'どれ asks "which one"; さあ、わかりません = "Well, I don’t know."'
       },
       {
-        num: 6, tag: 'L2, L4 & L5: そうです・のほかに・や〜も',
+        num: 6, tag: '第4–5課 • そうです・ほかに・と・も',
         lines: [
           'A: これは英語の本ですか。',
-          'B: ええ、{{0|w|そう}} です。',
-          'A: 英語の本の {{1|p|ほ}}{{2|p|か}} に {{3|w|どんな}} 本 {{4|p|が}} ありますか。',
-          'B: 地理の本 {{5|p|や}} 歴史の本 {{6|p|が}} あります。中国語の本 {{7|p|も}} あります。'
+          'B: ええ、{{1|w|そう}} です。',
+          'A: 英語の本の {{2|p|ほ}}{{3|p|か}} に {{4|w|どんな}} 本 {{5|p|が}} ありますか。',
+          'B: 地理の本 {{6|p|と}} 歴史の本 {{7|p|が}} あります。中国語の本 {{8|p|も}} あります。'
         ],
-        note: 'のほかに = "besides"; どんな + Noun = "what kind of"; や gives representative examples (or と for exhaustive listing).'
+        note: 'N のほかに = besides N; どんな + 名詞 = what kind of [noun].'
       },
       {
-        num: 7, tag: 'L3–4: どこ・あそこ・そうですか・ですね',
+        num: 7, tag: '第3–4課 • すみません・どこ・あそこ・か・ね',
         lines: [
-          'A: {{0|w|すみません}}、ABC病院は {{1|w|どこ}} ですか。',
-          'B: {{2|w|あそこ/あちら}} です。あの建物の横です。',
-          'A: あ、そうです {{3|p|か}}。あの建物の横です {{4|p|ね}}。'
+          'A: {{1|w|すみません}}、ABC病院は {{2|w|どこ}} ですか。',
+          'B: {{3|w|あそこ/あちら}} です。あの建物の横です。',
+          'A: あ、そうです {{4|p|か}}。あの建物の横です {{5|p|ね}}。'
         ],
-        note: 'Ask location with どこですか; confirm understanding with あ、そうですか and echoing 〜ですね.'
+        note: 'そうですか acknowledges information; ですね confirms the location.'
       },
       {
-        num: 8, tag: 'L4–5: 箱の中に何か・や〜などがあります',
+        num: 8, tag: '第4–5課 • 箱の中・なにか・や・など',
         lines: [
-          'A: 箱の中 {{0|p|に}} {{1|w|なに/何}} {{2|p|か}} ありますか。',
+          'A: 箱の中 {{1|p|に}} {{2|w|なにか/何か}} ありますか。',
           'B: はい。鉛筆 {{3|p|や}} メモ用紙 {{4|p|な}}{{5|p|ど}} {{6|p|が}} あります。'
         ],
-        note: '何かありますか asks "Is there anything inside?"; や〜など lists partial representative items.'
+        note: 'なにかありますか asks if anything is inside; や〜など lists representative items.'
       },
       {
-        num: 9, tag: 'L5: 池には魚がいますか・何もいません',
+        num: 9, tag: '第5課 • 池・魚・います・なにも',
         lines: [
-          'A: あそこ {{0|p|に}} 池 {{1|p|が}} あります {{2|p|ね}}。あの池 {{3|p|に}}{{4|p|は}} 魚 {{5|p|が}} いますか。',
-          'B: いいえ、{{6|w|なに/何}} {{7|p|も}} いませんよ。'
+          'A: あそこ {{1|p|に}} 池 {{2|p|が}} あります {{3|p|ね}}。あの池 {{4|p|に}}{{5|p|は}} 魚 {{6|p|が}} いますか。',
+          'B: いいえ、{{7|w|なにも/何も}} いませんよ。'
         ],
-        note: 'Topicalize a newly mentioned place with には; live fish take います; total negative is 何もいません.'
+        note: 'Introduce 池 with があります, then refer back with あの池には; live fish take います / いません.'
       },
       {
-        num: 10, tag: 'L2: 〜ではありません。〜でもありません。',
+        num: 10, tag: '第2課 • ではありません・でもありません・の',
         lines: [
-          '机の上の本は 林さんの本 {{0|w|ではありません/じゃありません}}。王さんの本 {{1|w|でもありません}}。それは 田中さん {{2|p|の}} です。'
+          'A: 机の上の本は林さんの本 {{1|w|ではありません/じゃありません}}。王さんの本 {{2|w|でもありません}}。それは田中さん {{3|p|の}} です。'
         ],
-        note: 'Negating a second noun predicate for the same subject uses 〜でもありません (Lesson 2-5).'
+        note: 'Negating two predicates for the same subject: A ではありません。B でもありません。'
       },
       {
-        num: 11, tag: 'L3–4: ここはどこ・駅はどちら',
+        num: 11, tag: '第3–4課 • すみません・どこ・よ・どちら',
         lines: [
-          'A: あのう、{{0|w|すみません}}、ここは {{1|w|どこ}} ですか。',
-          'B: モンコクです {{2|p|よ}}。',
-          'A: モンコク駅は {{3|w|どちら}} ですか。',
+          'A: あのう、{{1|w|すみません}}、ここは {{2|w|どこ}} ですか。',
+          'B: モンコクです {{3|p|よ}}。',
+          'A: モンコク駅は {{4|w|どちら/どこ}} ですか。',
           'B: あちらです。'
         ],
-        note: 'Use どこですか for place names and どちらですか when the reply is a direction (あちらです).'
+        note: 'Ask place names with どこですか and direction with どちらですか (answered with あちらです).'
       },
       {
-        num: 12, tag: 'L5: 教室に先生がいますか・先生はいません',
+        num: 12, tag: '第5課 • 教室・います・は・が',
         lines: [
-          'A: 教室 {{0|p|に}} 先生 {{1|p|が}} いますか。',
-          'B: いいえ、先生 {{2|p|は}} いません。学生 {{3|p|が}} いますよ。'
+          'A: 教室 {{1|p|に}} 先生 {{2|p|が}} いますか。',
+          'B: いいえ、先生 {{3|p|は}} いません。学生 {{4|p|が}} いますよ。'
         ],
-        note: 'Subject particle が shifts to topic/contrast particle は in negative existence (先生はいません).'
+        note: 'In negative existence, が changes to contrastive は (先生はいません).'
       },
       {
-        num: 13, tag: 'L2 & L4: も〜ありません・では・はあります',
+        num: 13, tag: '第4–5課 • 本棚・も・では・は',
         lines: [
-          'A: 本棚 {{0|p|に}} 中国語の新聞 {{1|p|が}} ありますか。',
+          'A: 本棚 {{1|p|に}} 中国語の新聞 {{2|p|が}} ありますか。',
           'B: いいえ、ありません。',
-          'A: 英語の新聞 {{2|p|も/は}} ありますか。',
-          'B: いいえ、英語の新聞 {{3|p|も}} ありません。',
-          'A: {{4|w|では/じゃ/それでは}}、雑誌は？',
-          'B: 雑誌 {{5|p|は}} あります。'
+          'A: 英語の新聞 {{3|p|も}} ありますか。',
+          'B: いいえ、英語の新聞 {{4|p|も}} ありません。',
+          'A: {{5|w|では/じゃ}}、雑誌は？',
+          'B: 雑誌 {{6|p|は}} あります。'
         ],
-        note: 'Use contrastive は (雑誌はあります) when one item exists while the previously asked ones do not.'
+        note: 'Contrastive は in 雑誌はあります highlights that magazines ARE there despite no newspapers.'
       },
       {
-        num: 14, tag: 'L4: 隣ではありません・隣にあります',
+        num: 14, tag: '第4課 • ではありません・に・も',
         lines: [
-          'A: 陳さん、銀行は 大学の郵便局の隣ですか。',
-          'B: いいえ、大学の郵便局の隣 {{0|p|で}}{{1|p|は}} ありません。スーパーの隣 {{2|p|に}} あります。',
-          'A: 学生会館 {{3|p|も}} その近くですか。',
-          'B: ええ、{{4|w|そうです/その近くです/そのちかくです}}。'
+          'A: 陳さん、銀行は大学の郵便局の隣ですか。',
+          'B: いいえ、大学の郵便局の隣 {{1|p|で}}{{2|p|は}} ありません。スーパーの隣 {{3|p|に}} あります。',
+          'A: 学生会館 {{4|p|も}} その近くですか。',
+          'B: ええ。'
         ],
-        note: 'Negate noun predicate 隣です with 隣ではありません; state location with 隣にあります.'
+        note: '隣ではありません negates the noun predicate; スーパーの隣にあります states the true location.'
       },
       {
-        num: 15, tag: 'ESS & L1: 自己紹介 (Self-Introduction)',
+        num: 15, tag: '挨拶・第1課 • はじめまして・どうぞ',
         lines: [
-          '学生: {{0|w|はじめまして}}。陳です。{{1|w|どうぞ}} よろしくお願いします。',
-          '先生: {{2|w|はじめまして}}。田中です。{{3|w|どうぞ}} よろしく。'
+          '学生: {{1|w|はじめまして}}、陳です。{{2|w|どうぞ}} よろしくお願いします。',
+          '先生: {{3|w|はじめまして}}、田中です。{{4|w|どうぞ}} よろしく。'
         ],
-        note: 'Standard self-introduction sequence: はじめまして → ［Name］です → どうぞよろしく（お願いします）.'
+        note: 'Standard self-introduction sequence: はじめまして + [Name]です + どうぞよろしくお願いします.'
       }
     ];
 
     const REVIEW_1_11_EXERCISES = [
       {
-        num: 1, tag: 'L8–9: いました・朝から晩まで・はいません',
+        num: 1, tag: '第9課 • 昨日・朝〜晩・います',
         lines: [
-          'A: 昨日 あなたのうち {{0|p|に}} {{1|w|いました}} か。',
-          'B: ええ。昨日は朝 {{2|p|か}}{{3|p|ら}} 晩 {{4|p|ま}}{{5|p|で}} うち {{6|p|に}} {{7|w|いました}}。',
-          'A: あしたの朝はうち {{8|p|に}} いますか。',
-          'B: いいえ、あしたの朝 {{9|p|は}} いません。'
+          'A: 昨日あなたのうち {{1|p|に}} {{2|w|いました}} か。',
+          'B: ええ。昨日は朝 {{3|p|か}}{{4|p|ら}} 晩 {{5|p|ま}}{{6|p|で}} うち {{7|p|に}} {{8|w|いました}}。',
+          'A: あしたの朝はうち {{9|p|に}} いますか。',
+          'B: いいえ、あしたの朝 {{10|p|は}} いません。'
         ],
-        note: 'Past of animate existence います is いました; から〜まで marks "from morning till night".'
+        note: 'Past animate location: うちにいました; span: 朝から晩まで.'
       },
       {
-        num: 2, tag: 'L10: を飲みます・でも・今朝は飲みませんでした',
+        num: 2, tag: '第10課 • コーヒー・のみます・でも',
         lines: [
-          'わたしは朝 時々 コーヒー {{0|p|を}} {{1|w|のみます/飲みます}}。{{2|p|で}}{{3|p|も}}、今朝 {{4|p|は}} {{5|w|のみませんでした/飲みませんでした}}。'
+          'わたしは朝時々コーヒー {{1|p|を}} {{2|w|のみます/飲みます}}。{{3|p|で}}{{4|p|も}}、今朝 {{5|p|は}} {{6|w|のみませんでした/飲みませんでした}}。'
         ],
-        note: 'Direct object takes を; sentence-initial でも introduces contrast; past negative is のみませんでした.'
+        note: 'Direct object takes を; でも introduces contrast ("however, this morning I didn’t drink it").'
       },
       {
-        num: 3, tag: 'L10–11: Action で・i-Adj Past & Past Negative',
+        num: 3, tag: '第10–11課 • 食堂・たべます・おいしい',
         lines: [
-          'A: 昨日 どこ {{0|p|で}} 昼御飯 {{1|p|を}} {{2|w|たべました/食べました}} か。',
-          'B: CC学生食堂 {{3|p|で}} {{4|w|たべました/食べました}}。',
-          'A: CC学生食堂の御飯は {{5|w|おいしかった}} ですか。',
-          'B: いいえ、あまり {{6|w|おいしくなかったです/おいしくありませんでした}}。',
-          'A: 今日の昼御飯 {{7|p|も}} そこ {{8|p|で}} {{9|w|たべます/食べます}} か。',
+          'A: 昨日どこ {{1|p|で}} 昼御飯 {{2|p|を}} {{3|w|たべました/食べました}} か。',
+          'B: CC学生食堂 {{4|p|で}} {{5|w|たべました/食べました}}。',
+          'A: CC学生食堂の御飯は {{6|w|おいしかった}} ですか。',
+          'B: いいえ、あまり {{7|w|おいしくなかった}} です。',
+          'A: 今日の昼御飯 {{8|p|も}} そこ {{9|p|で}} {{10|w|たべます/食べます}} か。',
           'B: はい。'
         ],
-        note: 'Action location takes で; i-adjective past is おいしかった, past negative after あまり is おいしくなかったです.'
+        note: 'Action location takes で; past i-adj おいしかったです / past neg おいしくなかったです.'
       },
       {
-        num: 4, tag: 'L10: 図書館で・図書館では勉強しません',
+        num: 4, tag: '第10課 • 場所ので・では',
         lines: [
-          'A: あなたはいつも図書館 {{0|p|で}} 勉強しますか。',
-          'B: いいえ、うち {{1|p|で}} 勉強します。図書館 {{2|p|で}}{{3|p|は}} 勉強しません。'
+          'A: あなたはいつも図書館 {{1|p|で}} 勉強しますか。',
+          'B: いいえ、うち {{2|p|で}} 勉強します。図書館 {{3|p|で}}{{4|p|は}} 勉強しません。'
         ],
-        note: 'Attach contrastive は after action-location で (図書館では勉強しません).'
+        note: 'Contrastive action location negation: 図書館では勉強しません.'
       },
       {
-        num: 5, tag: 'L10: を読みます・よく読みます',
+        num: 5, tag: '第10課 • 小説・よみます',
         lines: [
-          'A: 李さんは小説 {{0|p|を}} {{1|w|よみます/読みます}} か。',
-          'B: ええ、{{2|p|よ}}{{3|p|く}} {{4|w|よみます/読みます}}。'
+          'A: 李さんは小説 {{1|p|を}} {{2|w|よみます/読みます}} か。',
+          'B: ええ、{{3|w|よくよみます/よみます/よく読みます/読みます}}。'
         ],
-        note: 'よく ("often") pairs with affirmative verbs (よく読みます).'
+        note: 'Transitive verb よみます marks direct object 小説 with を.'
       },
       {
-        num: 6, tag: 'L10: どこで映画を見ますか・でも見ます',
+        num: 6, tag: '第9–10課 • 映画・みます・でも',
         lines: [
-          'A: 王さんはいつも どこ {{0|p|で}} 映画 {{1|p|を}} {{2|w|みます/見ます}} か。',
-          'B: いつも沙田 {{3|p|で}} {{4|w|みます/見ます}}。時々 モンコク {{5|p|で}}{{6|p|も}} {{7|w|みます/見ます}}。'
+          'A: 王さんはいつもどこ {{1|p|で}} 映画 {{2|p|を}} {{3|w|みます/見ます}} か。',
+          'B: いつも沙田 {{4|p|で}} {{5|w|みます/見ます}}。時々モンコク {{6|p|で}}{{7|p|も}} {{8|w|みます/見ます}}。'
         ],
-        note: 'Action location takes で; adding も (モンコクでも) means "in Mong Kok too".'
+        note: 'Place of action で + inclusive も → モンコクでも見ます.'
       },
       {
-        num: 7, tag: 'L10: 何をしましたか・音楽を聞きました',
+        num: 7, tag: '第10課 • おととい・音楽・ききます',
         lines: [
-          'A: おととい何 {{0|p|を}} しましたか。',
-          'B: うち {{1|p|で}} 音楽 {{2|p|を}} {{3|w|ききました/聞きました}}。'
+          'A: おととい何 {{1|p|を}} しましたか。',
+          'B: うち {{2|p|で}} 音楽 {{3|p|を}} {{4|w|ききました/聞きました}}。'
         ],
-        note: 'おととい (day before yesterday) requires past tense ききました.'
+        note: 'Listen to music in the past: うちで音楽を聞きました.'
       },
       {
-        num: 8, tag: 'L9 & L11: どこかへ行きましたか・よかったです',
+        num: 8, tag: '第9・11課 • どこかへ・いきました・よかったです',
         lines: [
-          'A: 去年の夏休み {{0|p|に}} どこ {{1|p|か}}{{2|p|へ}} {{3|w|いきました/行きました}} か。',
-          'B: はい。雲南 {{4|p|へ/に}} {{5|w|いきました/行きました}}。',
+          'A: 去年の夏休み {{1|p|に}} どこ {{2|p|か}}{{3|p|へ}} {{4|w|いきました/行きました}} か。',
+          'B: はい。雲南 {{5|p|へ}} {{6|w|いきました/行きました}}。',
           'A: 雲南はどうでしたか。',
-          'B: とても {{6|w|よかった/よかったです}} よ。'
+          'B: とても {{7|w|よかった}} ですよ。'
         ],
-        note: 'Irregular i-adjective いい conjugates from stem よい → よかったです (never *いかったです).'
+        note: 'Irregular i-adjective いい → past affirmative よかったです.'
       },
       {
-        num: 9, tag: 'L9–10: すぐ寮へ帰りますか・図書館へ行きます',
+        num: 9, tag: '第9課 • 試験の後・すぐ・かえります',
         lines: [
-          'A: 田中さんは試験の後、{{0|p|す}}{{1|p|ぐ}} 寮 {{2|p|へ/に}} {{3|w|かえります/帰ります}} か。',
-          'B: いいえ。図書館 {{4|p|へ/に}} {{5|w|いきます/行きます}}。'
+          'A: 田中さんは試験の後、{{1|p|す}}{{2|p|ぐ}} 寮 {{3|p|へ}} {{4|w|かえります/帰ります}} か。',
+          'B: いいえ。図書館 {{5|p|へ}} {{6|w|いきます/行きます}}。'
         ],
-        note: 'すぐ means "immediately / right away"; destinations take へ (or に).'
+        note: 'Destination takes particle へ with movement verbs かえります / いきます.'
       },
       {
-        num: 10, tag: 'L9–10: 来ます vs 行きます・もちろん',
+        num: 10, tag: '第9課 • 誕生日パーティー・きます',
         lines: [
-          'A: 今日はわたしの誕生日です。夜、うち {{0|p|で}} パーティーがあります。王さんたちがわたしのうち {{1|p|へ/に}} {{2|w|きます/来ます}}。あなた {{3|p|も}} {{4|w|きます/来ます}} か。',
-          'B: はい、{{5|p|も}}{{6|p|ち}}{{7|p|ろ}}{{8|p|ん}} {{9|w|いきます/行きます}} よ。'
+          'A: 今日はわたしの誕生日です。夜、うち {{1|p|で}} パーティーがあります。王さんたちがわたしのうち {{2|p|へ}} {{3|w|きます/来ます}}。あなた {{4|p|も}} {{5|w|きます/来ます}} か。',
+          'B: {{6|p|も}}{{7|p|ち}}{{8|p|ろ}}{{9|p|ん}} {{10|w|いきます/行きます}} よ。'
         ],
-        note: 'Watch perspective! Host says 来ます ("come to my house"), guest replies もちろん行きます ("of course I’ll go").'
+        note: 'Speaker invites toward own home (きます); guest replies moving away from self toward host (いきます).'
       },
       {
-        num: 11, tag: 'L9: 週に何回ぐらい',
+        num: 11, tag: '第9課 • 週に何回ぐらい',
         lines: [
-          'A: 週 {{0|p|に}} 何回 {{1|p|ぐ}}{{2|p|ら}}{{3|p|い}} 図書館 {{4|p|へ/に}} {{5|w|いきます/行きます}} か。',
+          'A: 週 {{1|p|に}} 何回 {{2|p|ぐ}}{{3|p|ら}}{{4|p|い}} 図書館 {{5|p|へ}} {{6|w|いきます/行きます}} か。',
           'B: 3回です。'
         ],
-        note: 'Rate pattern: ［Period］に［Frequency］ぐらい + Verb.'
+        note: 'Rate expression: 週に何回ぐらい + 行きますか.'
       },
       {
-        num: 12, tag: 'L9–10: 何時に寝ましたか・ごろ・早くは起きませんでした',
+        num: 12, tag: '第9–10課 • ねます・おきます',
         lines: [
-          'A: 昨日の夜、何時 {{0|p|に}} {{1|w|ねました/寝ました}} か。',
-          'B: 12時 {{2|p|ご}}{{3|p|ろ}} {{4|w|ねました/寝ました}}。',
+          'A: 昨日の夜、何時 {{1|p|に}} {{2|w|ねました/寝ました}} か。',
+          'B: 12時 {{3|p|に}} {{4|w|ねました/寝ました}}。',
           'A: 今朝早く {{5|w|おきました/起きました}} か。',
-          'B: いいえ、早く {{6|p|は}} {{7|w|おきませんでした/起きませんでした}}。10時 {{8|p|ご}}{{9|p|ろ}} {{10|w|おきました/起きました}}。'
+          'B: いいえ、早く {{6|w|おきませんでした/起きませんでした}}。10時 {{7|p|ご}}{{8|p|ろ}} {{9|w|おきました/起きました}}。'
         ],
-        note: 'Clock time takes に or ごろ ("around"); adding は after 早く (早くは起きませんでした) softens the negative.'
+        note: 'Exact time takes に (12時に); approximate clock time takes ごろ (10時ごろ).'
       },
       {
-        num: 13, tag: 'L6, L8 & L11: 寒い・しかありません・多分〜でしょう・ところで・大体',
+        num: 13, tag: '第11課 • さむい・しか・たぶん・ところで・ぐらい',
         lines: [
-          'A: 今日は {{0|w|さむいです/寒いです}} ね。',
-          'B: ええ。摂氏6度 {{1|p|し}}{{2|p|か}} ありません {{3|p|よ}}。昨日も {{4|w|さむかったです/寒かったです}} ね。',
+          'A: 今日は {{1|w|さむい/寒い}} ですね。',
+          'B: ええ。摂氏6度 {{2|p|し}}{{3|p|か}} ありません {{4|p|よ}}。昨日も {{5|w|さむかった/寒かった}} ですね。',
           'A: あしたはどうでしょうか。',
-          'B: あしたは {{5|p|た}}{{6|p|ぶ}}{{7|p|ん}} {{8|w|さむくないでしょう/寒くないでしょう/さむいでしょう/寒いでしょう}}。',
-          'A: {{9|p|と}}{{10|p|こ}}{{11|p|ろ}}{{12|p|で}}、2月の東京の気温は何度 {{13|p|ぐ}}{{14|p|ら}}{{15|p|い}} ですか。',
-          'B: {{16|p|だ}}{{17|p|い}}{{18|p|た}}{{19|p|い}} 2〜4度 {{20|p|ぐ}}{{21|p|ら}}{{22|p|い}} です。'
+          'B: あしたは {{6|p|た}}{{7|p|ぶ}}{{8|p|ん}} {{9|w|さむくない/寒くない}} でしょう。',
+          'A: {{10|p|と}}{{11|p|こ}}{{12|p|ろ}}{{13|p|で}}、2月の東京の気温は何度 {{14|p|ぐ}}{{15|p|ら}}{{16|p|い}} ですか。',
+          'B: {{17|p|だ}}{{18|p|い}}{{19|p|た}}{{20|p|い}} 2〜4度 {{21|p|ぐ}}{{22|p|ら}}{{23|p|い}} です。'
         ],
-        note: 'Integrates しかありません ("only 6°C"), 多分〜でしょう (conjecture), ところで ("by the way"), and 大体〜ぐらい ("roughly about").'
+        note: 'しか + ありません ("only 6°C"); たぶん〜でしょう (probably); ところで (by the way); だいたい〜ぐらい.'
       },
       {
-        num: 14, tag: 'L5 & L11: 〜の中では〜が一番・たくさん・のほかに',
+        num: 14, tag: '第11課 • 一週間の中で・いそがしい・たくさん・ほかに',
         lines: [
-          '一週間の中 {{0|p|で}}{{1|p|は}} 月曜日 {{2|p|が}} 一番 {{3|w|いそがしい/忙しい}} です。授業が {{4|p|た}}{{5|p|く}}{{6|p|さ}}{{7|p|ん}} あります。専攻の勉強の {{8|p|ほ}}{{9|p|か}} に日本語の勉強 {{10|p|も}} あります。'
+          '一週間の中 {{1|p|で}}{{2|p|は}} 月曜日 {{3|p|が}} 一番 {{4|w|いそがしい/忙しい}} です。授業が {{5|p|た}}{{6|p|く}}{{7|p|さ}}{{8|p|ん}} あります。専攻の勉強の {{9|p|ほ}}{{10|p|か}} に日本語の勉強 {{11|p|も}} あります。'
         ],
-        note: 'Superlative pattern: ［Scope］では［Item］が一番［Adj］です; たくさん ("many"); 〜のほかに ("besides").'
+        note: 'Superlative scope: 一週間の中では + 月曜日が一番 + いそがしいです.'
       },
       {
-        num: 15, tag: 'L5 & L8: たくさんいます・それはいいですね',
+        num: 15, tag: '第5・11課 • たくさん・か・いい',
         lines: [
-          'A: 中文大学の中 {{0|p|に}} 鳥が {{1|p|た}}{{2|p|く}}{{3|p|さ}}{{4|p|ん}} いますよ。',
-          'B: そうです {{5|p|か}}。それは {{6|w|いいです}} ね。'
+          'A: 中文大学の中 {{1|p|に}} 鳥が {{2|p|た}}{{3|p|く}}{{4|p|さ}}{{5|p|ん}} いますよ。',
+          'B: そうです {{6|p|か}}。それは {{7|w|いい}} ですね。'
         ],
-        note: 'Animals/birds take たくさんいます (never おおぜい, which is for people only).'
+        note: 'Use たくさん (not おおぜい) for animals/birds; それはいいですね = "That’s nice."'
       },
       {
-        num: 16, tag: 'L10: よく食べますか・あまり食べません',
+        num: 16, tag: '第10課 • よく・あまり・たべません',
         lines: [
-          'A: 李さんは {{0|p|よ}}{{1|p|く}} 寿司 {{2|p|を}} {{3|w|たべます/食べます}} か。',
-          'B: いいえ、{{4|p|あ}}{{5|p|ま}}{{6|p|り}} {{7|w|たべません/食べません}}。'
+          'A: 李さんは {{1|p|よ}}{{2|p|く}} 寿司 {{3|p|を}} {{4|w|たべます/食べます}} か。',
+          'B: いいえ、{{5|p|あ}}{{6|p|ま}}{{7|p|り}} {{8|w|たべません/食べません}}。'
         ],
         note: 'よく pairs with affirmative verbs; あまり must pair with negative verbs.'
       },
       {
-        num: 17, tag: 'L8: 〜まで・〜から',
+        num: 17, tag: '第8課 • まで・から',
         lines: [
-          '第一学期の授業は 11月30日 {{0|p|ま}}{{1|p|で}} です。12月20日 {{2|p|か}}{{3|p|ら}} 冬休みです。'
+          '第一学期の授業は11月30日 {{1|p|ま}}{{2|p|で}} です。12月20日 {{3|p|か}}{{4|p|ら}} 冬休みです。'
         ],
-        note: 'まで marks the ending date; から marks the starting date.'
+        note: 'まで marks ending date; から marks starting date.'
       },
       {
-        num: 18, tag: 'L6: おおぜいいます (Many People)',
+        num: 18, tag: '第6課 • おおぜい',
         lines: [
-          '北京語のクラス {{0|p|に}} 日本人が {{1|p|お}}{{2|p|お}}{{3|p|ぜ}}{{4|p|い}} います。'
+          '北京語のクラス {{1|p|に}} 日本人が {{2|p|お}}{{3|p|お}}{{4|p|ぜ}}{{5|p|い}} います。'
         ],
-        note: 'おおぜい is used exclusively for large numbers of people (4 hiragana characters).'
+        note: 'おおぜい is used specifically for large numbers of people.'
       },
       {
-        num: 19, tag: 'L4 & L6: Exhaustive Listing with Counters',
+        num: 19, tag: '第6課 • 助数詞の並列',
         lines: [
-          '机 {{0|p|に}} 鉛筆 {{1|p|が}} 1本 {{2|p|と}} 雑誌 {{3|p|が}} 2冊あります。'
+          '机 {{1|p|に}} 鉛筆 {{2|p|が}} 1本 {{3|p|と}} 雑誌 {{4|p|が}} 2冊あります。'
         ],
-        note: 'Connect two complete item+counter clauses with と; counters stand right before あります.'
+        note: 'List counted items with が + Counter + と + Noun + が + Counter + あります.'
       },
       {
-        num: 20, tag: 'L7: 大きいの・Clause Pause で・少し・5つで12ドル',
+        num: 20, tag: '第7課 • の・で・すこし・と',
         lines: [
           'A: すみません。このみかんはいくらですか。',
-          'B: 小さい {{0|p|の}}{{1|p|は}} 1つ2ドル {{2|p|で}}、大きい {{3|p|の}}{{4|p|は}} 1つ3ドルです。{{5|p|す}}{{6|p|こ}}{{7|p|し}} 高いです。',
-          'A: それでは、小さい {{8|p|の}}{{9|p|を}} 3つ {{10|p|と}} 大きい {{11|p|の}}{{12|p|を}} 2つ ください。',
-          'B: はい。5つ {{13|p|で}} 12ドルです。'
+          'B: 小さい {{1|p|の}}{{2|p|は}} 1つ2ドル {{3|p|で}}、大きい {{4|p|の}}{{5|p|は}} 1つ3ドルです。{{6|p|す}}{{7|p|こ}}{{8|p|し}} 高いです。',
+          'A: それでは、小さい {{9|p|の}}{{10|p|を}} 3つ {{11|p|と}} 大きい {{12|p|の}}{{13|p|を}} 2つください。',
+          'B: はい。5つ {{14|p|で}} 12ドルです。'
         ],
-        note: 'Nominalizer の ("the small/big ones"), pause form です→で, and grouped total price particle で (5つで12ドル).'
+        note: 'Nominalizer の + clause pause で + total-price で (5つで12ドル).'
       },
       {
-        num: 21, tag: 'L9–10: でも・どこへも行きませんでした・うちで日本語の勉強をしました',
+        num: 21, tag: '第9–10課 • でも・どこへも・でかけませんでした',
         lines: [
-          '昨日 日曜日でした。{{0|p|で}}{{1|p|も}}、どこ {{2|p|へ}}{{3|p|も}} {{4|w|いきませんでした/行きませんでした}}。うち {{5|p|で}} 日本語 {{6|p|の}} 勉強 {{7|p|を}} しました。'
+          '昨日日曜日でした。{{1|p|で}}{{2|p|も}}、どこ {{3|p|へ}}{{4|p|も}} {{5|w|でかけませんでした/出かけませんでした/いきませんでした/行きませんでした}}。うち {{6|p|で}} 日本語 {{7|p|の}} 勉強 {{8|p|を}} しました。'
         ],
-        note: 'どこへも + past negative verb means "didn’t go anywhere"; action location takes で.'
+        note: 'どこへも + past negative verb ("didn’t go out anywhere"); 日本語の勉強をしました.'
       },
       {
-        num: 22, tag: 'L5–6 & L9: たくさん・だれか来ますか・だれも来ません',
+        num: 22, tag: '第6・9課 • たくさん・だれか・だれも・きます',
         lines: [
-          'A: わぁ、冷蔵庫 {{0|p|に}} 果物が {{1|p|た}}{{2|p|く}}{{3|p|さ}}{{4|p|ん}} ありますね。夜だれ {{5|p|か}} うち {{6|p|へ/に}} {{7|w|きます/来ます}} か。',
-          'B: いいえ、今日はだれ {{8|p|も}} {{9|w|きません/来ません}} よ。あした田中さんたち {{10|p|が}} {{11|w|きます/来ます}}。今朝わたし {{12|p|が}} 買ってきました。'
+          'A: わぁ、冷蔵庫 {{1|p|に}} 果物が {{2|p|た}}{{3|p|く}}{{4|p|さ}}{{5|p|ん}} ありますね。夜だれ {{6|p|か}} うち {{7|p|へ}} {{8|w|きます/来ます}} か。',
+          'B: いいえ、今日はだれ {{9|p|も}} {{10|w|きません/来ません}} よ。あした田中さんたち {{11|p|が}} {{12|w|きます/来ます}}。今朝わたし {{13|p|が}} 買ってきました。'
         ],
-        note: 'だれか ("someone") in questions → だれも + negative verb ("nobody") in negative replies.'
+        note: 'だれか来ますか (is anyone coming?) → いいえ、だれも来ません (nobody is coming).'
       },
       {
-        num: 23, tag: 'L4: にもありますか・にはありません',
+        num: 23, tag: '第4–5課 • に・にも・には',
         lines: [
-          'A: CC図書館 {{0|p|に}} 日本語の本がありますね。中央図書館 {{1|p|に}}{{2|p|も}} 日本語の本がありますか。',
-          'B: いいえ、中央図書館 {{3|p|に}}{{4|p|は}} ありません。'
+          'A: CC図書館 {{1|p|に}} 日本語の本がありますね。中央図書館 {{2|p|に}}{{3|p|も}} 日本語の本がありますか。',
+          'B: いいえ、中央図書館 {{4|p|に}}{{5|p|は}} ありません。'
         ],
-        note: 'にも = "in [place] too"; には + ありません = contrastive negation ("not in Central Library").'
+        note: 'にも ("also in...") vs. contrastive negative にはありません ("not in...").'
       },
       {
-        num: 24, tag: 'L8: そして (And / Moreover)',
+        num: 24, tag: '第8課 • そして・も',
         lines: [
-          'A: 陳さんのうち {{0|p|に}} どんな本がありますか。',
-          'B: 文学と芸術の本があります。{{1|p|そ}}{{2|p|し}}{{3|p|て}}、政治の本 {{4|p|も}} あります。'
+          'A: 陳さんのうち {{1|p|に}} どんな本がありますか。',
+          'B: 文学と芸術の本があります。{{2|p|そ}}{{3|p|し}}{{4|p|て}}、政治の本 {{5|p|も}} あります。'
         ],
-        note: 'そして ("and / moreover") connects additive sentences.'
+        note: 'そして ("and moreover") connects additive sentences.'
       },
       {
-        num: 25, tag: 'L2: と・あなたの・も〜のです',
+        num: 25, tag: '第2課 • と・の・も',
         lines: [
-          'A: この雑誌 {{0|p|と}} 新聞はあなた {{1|p|の}} ですか。',
-          'B: いいえ、雑誌 {{2|p|も}} 新聞も 山田先生 {{3|p|の}} です。'
+          'A: この雑誌 {{1|p|と}} 新聞はあなた {{2|p|の}} ですか。',
+          'B: いいえ、雑誌 {{3|p|も}} 新聞も山田先生 {{4|p|の}} です。'
         ],
-        note: 'Substantive の replaces the repeated nouns; A も B も groups both items together.'
+        note: 'A も B も emphasizes "both magazines and newspapers are Prof. Yamada’s".'
       },
       {
-        num: 26, tag: 'L11: 〜では〜が一番・〜でも同じ',
+        num: 26, tag: '第11課 • では・でも',
         lines: [
-          'A: 沙田 {{0|p|で}}{{1|p|は}} UA映画館 {{2|p|が}} 一番大きいです。',
-          'B: モンコク {{3|p|で}}{{4|p|も}} 同じですよ。'
+          'A: 沙田 {{1|p|で}}{{2|p|は}} UA映画館 {{3|p|が}} 一番大きいです。',
+          'B: モンコク {{4|p|で}}{{5|p|も}} 同じですよ。'
         ],
-        note: 'Scope marker では shifts to でも ("in Mong Kok too") when agreeing.'
+        note: 'Comparison scope では ("in Sha Tin") shifts to でも ("in Mong Kok too").'
       },
       {
-        num: 27, tag: 'L11: そういえば (Come to Think of It)',
+        num: 27, tag: '第11課 • そういえば・で・いきます',
         lines: [
-          'A: 今日は佐藤さんのうち {{0|p|で}} パーティーがありますよ。',
-          'B: ああ、{{1|p|そ}}{{2|p|う}}{{3|p|い}}{{4|p|え}}{{5|p|ば}}、今日は佐藤さんの誕生日ですね。'
+          'A: 今日は佐藤さんのうち {{1|p|で}} パーティーがありますよ。{{2|w|いきます/行きます}} か。',
+          'B: ああ、{{3|p|そ}}{{4|p|う}}{{5|p|い}}{{6|p|え}}{{7|p|ば}}、今日は佐藤さんの誕生日ですね。{{8|w|いきます/行きます}} よ。'
         ],
-        note: 'Event location takes で (パーティーがあります); そういえば = "Come to think of it" (5 hiragana).'
+        note: 'そういえば ("Come to think of it / Speaking of which") recalls a related fact.'
       },
       {
-        num: 28, tag: 'L7: 紙をください・ですね',
+        num: 28, tag: '第7課 • を・ね',
         lines: [
-          'A: すみません。紙 {{0|p|を}} ください。',
+          'A: すみません。紙 {{1|p|を}} ください。',
           'B: はい、何枚ですか。',
           'A: 3枚ください。',
-          'B: 3枚です {{1|p|ね}}。はい、どうぞ。'
+          'B: 3枚です {{2|p|ね}}。はい、どうぞ。'
         ],
-        note: 'Request pattern: N をください; clerk confirms the order with 〜ですね.'
+        note: 'Confirming a customer’s order uses sentence-final ね (3枚ですね).'
       },
       {
-        num: 29, tag: 'L4 & L11: Seeking & Confirming Agreement (ね)',
+        num: 29, tag: '第4–11課 • ね',
         lines: [
-          'A: 今日は涼しいです {{0|p|ね}}。',
-          'B: そうです {{1|p|ね}}。'
+          'A: 今日は涼しいです {{1|p|ね}}。',
+          'B: そうです {{2|p|ね}}。'
         ],
-        note: 'Sentence-final ね invites and shares agreement on weather/impressions.'
+        note: 'Shared weather observations use ね on both sides.'
       },
       {
-        num: 30, tag: 'L8: いつありますか・初めごろ',
+        num: 30, tag: '第8課 • いつ・ごろ',
         lines: [
-          'A: 日本語の試験は {{0|p|い}}{{1|p|つ}} ありますか。',
-          'B: 来月の初め {{2|p|ご}}{{3|p|ろ}} あります。'
+          'A: 日本語の試験は {{1|p|い}}{{2|p|つ}} ありますか。',
+          'B: 来月の初め {{3|p|ご}}{{4|p|ろ}} あります。'
         ],
-        note: 'いつ takes no particle に; 初めごろ = "around the beginning of the month".'
+        note: 'いつ asks "when?" with no に; 〜ごろ approximates a point in time.'
       },
       {
-        num: 31, tag: 'L2: あなたのですか・そうですか・ですね',
+        num: 31, tag: '第2課 • の・か・ね',
         lines: [
-          'A: この万年筆はあなた {{0|p|の}} ですか。',
-          'B: いいえ、李さん {{1|p|の}} です。',
-          'A: そうです {{2|p|か}}。李さん {{3|p|の}} です {{4|p|ね}}。いい万年筆ですね。'
+          'A: この万年筆はあなた {{1|p|の}} ですか。',
+          'B: いいえ、李さん {{2|p|の}} です。',
+          'A: そうです {{3|p|か}}。李さん {{4|p|の}} です {{5|p|ね}}。いい万年筆ですね。'
         ],
-        note: 'Substantive の ("yours / Li’s"); acknowledge new info with そうですか and confirm with 〜ですね.'
+        note: 'Substantive の replaces 万年筆; そうですか acknowledges and ですね confirms.'
       },
       {
-        num: 32, tag: 'L6: 冷蔵庫に何か飲み物がありますか',
+        num: 32, tag: '第6課 • に・なにか',
         lines: [
-          'A: 冷蔵庫 {{0|p|に}} 何 {{1|p|か}} 飲み物がありますか。',
+          'A: 冷蔵庫 {{1|p|に}} 何 {{2|p|か}} 飲み物がありますか。',
           'B: はい。ビールがあります。'
         ],
-        note: '何か + Category Noun (何か飲み物) asks "Is there anything to drink?" with no particle の.'
+        note: '何か + Category Noun (何か飲み物) asks "Is there anything to drink?"'
       },
       {
-        num: 33, tag: 'L4 & L10: どの食堂で食べますか・などで食べます',
+        num: 33, tag: '第10課 • で・たべます・などで',
         lines: [
-          'A: 朝御飯はいつもどの食堂 {{0|p|で}} {{1|w|たべます/食べます}} か。',
-          'B: いつも学生食堂や駅のそばのレストラン {{2|p|な}}{{3|p|ど}}{{4|p|で}} {{5|w|たべます/食べます}}。'
+          'A: 朝御飯はいつもどの食堂 {{1|p|で}} {{2|w|たべます/食べます}} か。',
+          'B: いつも学生食堂や駅のそばのレストラン {{3|p|な}}{{4|p|ど}}{{5|p|で}} {{6|w|たべます/食べます}}。'
         ],
-        note: 'や pairs with など + action location particle で (などで食べます).'
+        note: 'Partial list with や〜など + action location particle で.'
       }
     ];
 
     let reviewRangeFilter = 'ALL';
-    let reviewUserInputs = {};   // key: `${setId}_${qNum}_${bIdx}` -> string
-    let reviewBlankStatus = {};  // key: `${setId}_${qNum}_${bIdx}` -> 'correct' | 'wrong' | null
+    let reviewUserInputs = {};
+    let reviewBlankStatus = {};
     let reviewRevealedQs = new Set();
     let lastFocusedReviewInput = null;
 
@@ -16571,8 +16963,8 @@
         if (!el) return;
         const active = k === reviewSubMode;
         el.className = active
-          ? 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white flex items-center gap-1.5'
-          : 'shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5';
+          ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white flex items-center gap-1.5'
+          : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5';
         const badge = el.querySelector('span:last-child');
         if (badge) {
           badge.className = active
@@ -16630,18 +17022,24 @@
         const act = btn.getAttribute('data-rrange') === reviewRangeFilter;
         btn.className = act
           ? 'rrange-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600 text-white'
-          : 'rrange-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+          : (btn.getAttribute('data-rrange') === 'UNFINISHED'
+            ? 'rrange-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 hover:bg-amber-100'
+            : 'rrange-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200');
       });
       renderReviewWorksheet();
     }
 
     function parseReviewBlanks(qObj) {
       const blanks = [];
+      const re = /\{\{(\d+)\|(p|w)\|([^}]+)\}\}/g;
       (qObj.lines || []).forEach(line => {
-        const re = /\{\{(\d+)\|(p|w)\|([^}]+)\}\}/g;
         let m;
         while ((m = re.exec(line)) !== null) {
-          blanks.push({ idx: parseInt(m[1], 10), kind: m[2], answers: m[3].split('/').map(s => s.trim()) });
+          blanks.push({
+            idx: parseInt(m[1], 10),
+            kind: m[2],
+            answers: m[3].split('/').map(s => s.trim()).filter(Boolean)
+          });
         }
       });
       return blanks;
