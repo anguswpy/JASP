@@ -109,6 +109,12 @@
     html.dark select:focus-visible {
       outline-color: #6B9BFF;
     }
+    #global-search-input:focus,
+    #global-search-input:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+      background-color: transparent !important;
+    }
 
     /* Map legacy Tailwind indigo utilities to Ai-iro studio tokens */
     .bg-\[\#FAF9F6\] { background-color: var(--bg-canvas) !important; }
@@ -126,6 +132,11 @@
     .hover\:bg-indigo-50:hover { background-color: var(--accent-soft) !important; }
     .hover\:bg-indigo-100:hover { background-color: #DCE7F8 !important; }
     .hover\:border-indigo-300:hover, .hover\:border-indigo-400:hover { border-color: #8BAEE5 !important; }
+    /* Preserve crisp white text on solid accent buttons when hovered */
+    .hover\:text-white:hover,
+    html.dark .hover\:text-white:hover {
+      color: #FFFFFF !important;
+    }
 
     /* Taste-Skill: Opaque tone steps & explicit architectural radius hierarchy (no static card shadows) */
     .bg-white.rounded-3xl {
@@ -255,25 +266,19 @@
       transform: scale(0.985);
     }
 
-    /* Interactive Vocabulary Hover/Tap Highlights with smooth underline draw */
+    /* Subtle Interactive Vocabulary Hover/Tap Indicator */
     .jp-gloss {
       display: inline;
-      background-image: linear-gradient(currentColor, currentColor);
-      background-position: 0% 100%;
-      background-repeat: no-repeat;
-      background-size: 100% 1px;
-      border-bottom: 1px dotted #7895C9;
+      border-bottom: 1px dotted rgba(29, 62, 120, 0.38);
       border-radius: 3px;
       padding: 0 1px;
       cursor: help;
-      transition: background-color 0.15s ease, color 0.15s ease, background-size 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.14s ease, border-bottom-color 0.14s ease;
     }
     .jp-gloss:hover,
     .jp-gloss.active-gloss {
-      background-color: var(--accent-soft);
-      color: var(--accent-primary);
-      border-bottom-color: transparent;
-      background-size: 100% 1.5px;
+      background-color: rgba(29, 62, 120, 0.1);
+      border-bottom-color: rgba(29, 62, 120, 0.75);
     }
 
     /* Real-time word-by-word karaoke highlight during sentence playback */
@@ -294,20 +299,27 @@
       box-shadow: 0 0 0 2px #FDE047;
     }
 
-    /* Subtle crosshair (row + column) highlight for Master Counter Matrix */
+    /* High-contrast crosshair (row + column) highlight for Master Counter Matrix */
     .matrix-cross-highlight {
-      background-color: rgba(29, 62, 120, 0.07) !important;
+      box-shadow: inset 0 0 0 9999px rgba(29, 62, 120, 0.06);
     }
     html.dark .matrix-cross-highlight {
-      background-color: rgba(107, 155, 255, 0.11) !important;
+      box-shadow: inset 0 0 0 9999px rgba(147, 180, 245, 0.1);
     }
     .matrix-cell-active {
-      background-color: rgba(29, 62, 120, 0.15) !important;
-      box-shadow: inset 0 0 0 1px rgba(29, 62, 120, 0.45);
+      background-color: #DCE7F8 !important;
+      color: #14171F !important;
+      box-shadow: inset 0 0 0 1.5px rgba(29, 62, 120, 0.55);
     }
     html.dark .matrix-cell-active {
-      background-color: rgba(107, 155, 255, 0.24) !important;
-      box-shadow: inset 0 0 0 1px rgba(107, 155, 255, 0.55);
+      background-color: #243656 !important;
+      color: #F8FAFC !important;
+      box-shadow: inset 0 0 0 1.5px rgba(147, 180, 245, 0.7);
+    }
+    .matrix-cell-active .jp-gloss,
+    .matrix-cell-active .jp-gloss:hover {
+      color: inherit !important;
+      background-color: transparent;
     }
 
     /* Taste-Skill: Linked cards lift 2px with crisp border shift */
@@ -469,15 +481,6 @@
       border-color: var(--border-hairline);
       box-shadow: none;
     }
-    html.dark body {
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-    }
-    html.dark header {
-      background-color: rgba(12, 17, 27, 0.92) !important;
-      border-color: var(--border-hairline);
-      box-shadow: 0 1px 0 var(--border-hairline);
-    }
     html.dark footer {
       border-color: var(--border-hairline);
       color: #94A3B8;
@@ -486,6 +489,9 @@
     html.dark .bg-white\/95,
     html.dark .bg-white\/98 {
       background-color: var(--bg-surface) !important;
+    }
+    html.dark .hover\:bg-white:hover {
+      background-color: var(--bg-elevated) !important;
     }
     html.dark .bg-slate-50,
     html.dark .bg-slate-50\/40,
@@ -606,11 +612,13 @@
     html.dark ruby rt {
       color: #93B4F5;
     }
+    html.dark .jp-gloss {
+      border-bottom-color: rgba(147, 180, 245, 0.38);
+    }
     html.dark .jp-gloss:hover,
     html.dark .jp-gloss.active-gloss {
-      background-color: rgba(59, 103, 183, 0.28);
-      color: #C7DBFF;
-      border-bottom-color: #7AA2F7;
+      background-color: rgba(107, 155, 255, 0.22);
+      border-bottom-color: #93B4F5;
     }
     /* Amber & Emerald badges/alerts in dark mode */
     html.dark .bg-amber-50,
@@ -736,6 +744,15 @@
     html.dark .comp-cell-irr {
       background-color: rgba(217, 119, 6, 0.24);
       color: #FDE68A;
+    }
+    /* Preserve legible contrast when hovering clickable table cells */
+    table td.cursor-pointer:hover {
+      background-color: #E3ECF9 !important;
+      color: #14171F !important;
+    }
+    html.dark table td.cursor-pointer:hover {
+      background-color: #243656 !important;
+      color: #F8FAFC !important;
     }
     .review-blank-input {
       display: inline-block;
@@ -889,9 +906,6 @@
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 truncate leading-tight">
               JASP1450 Memory Lab
             </h1>
-            <p class="hidden sm:block text-[11px] font-medium text-slate-500 leading-tight">
-              Japanese Study Studio &middot; FSRS-5 Spaced Repetition
-            </p>
           </div>
         </div>
 
@@ -987,14 +1001,6 @@
                   <button type="button" data-speed-opt="1.2" onclick="setAudioSpeed(1.2)" class="speed-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition">1.2x</button>
                   <button type="button" data-speed-opt="1.5" onclick="setAudioSpeed(1.5)" class="speed-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition">1.5x</button>
                 </div>
-              </div>
-
-              <!-- Reader Voice (ja-JP) -->
-              <div class="space-y-1.5 pb-2.5 border-b border-slate-100">
-                <label for="tts-voice-select" class="block px-1 text-[11px] font-bold text-slate-500">Reader Voice (ja-JP)</label>
-                <select id="tts-voice-select" onchange="setPreferredJpVoice(this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#4F46E5] cursor-pointer">
-                  <option value="">Auto (Best Japanese)</option>
-                </select>
               </div>
 
               <!-- Study Display & Mode Toggles -->
@@ -1124,23 +1130,28 @@
         <span class="h-4 w-px bg-slate-300 dark:bg-slate-700 mx-1 shrink-0" aria-hidden="true"></span>
 
         <button type="button" data-section="KANAKANJI" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-amber-300/80 text-amber-900 hover:bg-amber-50 flex items-center gap-1.5">
-          <span class="lab-dot bg-amber-500"></span><span>仮名・漢字</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1"/><path d="m22 22-5-10-5 10M14 18h6"/></svg>
+          <span>仮名・漢字</span>
         </button>
         <button type="button" data-section="COUNTERS" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-emerald-300/80 text-emerald-900 hover:bg-emerald-50 flex items-center gap-1.5">
-          <span class="lab-dot bg-emerald-600"></span><span>助数詞</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+          <span>助数詞</span>
         </button>
         <button type="button" data-section="CATEGORIES" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-purple-300/80 text-purple-900 hover:bg-purple-50 flex items-center gap-1.5">
-          <span class="lab-dot bg-purple-600"></span><span>語彙分類</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          <span>語彙分類</span>
         </button>
         <button type="button" data-section="ORAL" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-sky-300/80 text-sky-900 hover:bg-sky-50 flex items-center gap-1.5">
-          <span class="lab-dot bg-sky-600"></span><span>口頭練習</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+          <span>口頭練習</span>
         </button>
         <button type="button" data-section="REVIEW" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-rose-300/80 text-rose-900 hover:bg-rose-50 flex items-center gap-1.5">
-          <span class="lab-dot bg-rose-600"></span><span>復習問題</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+          <span>復習問題</span>
         </button>
         <button type="button" data-section="EDITOR" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-indigo-300/80 text-indigo-900 hover:bg-indigo-50 flex items-center gap-1.5">
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          <span>Editor</span>
+          <span>文章作成</span>
         </button>
       </div>
 
@@ -1427,16 +1438,6 @@
                       <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                     </button>
                   </div>
-                  <div id="card-confusable-box" class="hidden text-xs text-rose-800 bg-rose-50/90 border border-rose-200/80 rounded-xl px-3 py-2">
-                    <span class="font-bold">⚡ Compare:</span> <span id="card-confusable-text"></span>
-                  </div>
-                  <div class="bg-slate-50 rounded-xl p-2.5 flex items-center justify-between gap-2">
-                    <div>
-                      <p class="font-jp text-xs sm:text-sm font-bold text-slate-800 leading-relaxed" id="card-example-jp"></p>
-                      <p class="text-xs text-slate-500 mt-0.5" id="card-example-en"></p>
-                    </div>
-                    <button type="button" onclick="event.stopPropagation(); speakExampleSentence(this);" class="shrink-0 p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-xs" title="Listen">🔊</button>
-                  </div>
                   <div id="card-custom-note-box" onclick="event.stopPropagation()" class="pt-0.5">
                     <div class="flex items-center justify-between gap-2">
                       <span id="card-custom-note-display" class="hidden text-xs text-emerald-700 font-medium"></span>
@@ -1485,7 +1486,7 @@
         </div>
         <div class="space-y-1">
           <h3 class="text-lg font-bold text-slate-900">Due Queue Complete</h3>
-          <p class="text-xs sm:text-sm text-slate-500">All scheduled FSRS-5 cards in this module are reviewed for now.</p>
+          <p class="text-xs sm:text-sm text-slate-500">All due cards reviewed.</p>
         </div>
         <div class="flex flex-wrap justify-center gap-2 pt-2">
           <button onclick="toggleCramMode()" class="px-4 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-bold transition">
@@ -1536,7 +1537,6 @@
               Check ↵
             </button>
           </div>
-          <p id="quiz-type-hint" class="text-[11px] text-slate-400 text-center">Accepts Japanese (漢字 / かな) or Romaji • Press Enter to submit</p>
         </form>
 
         <div id="quiz-feedback" class="hidden rounded-2xl p-4 bg-slate-50 border border-slate-200 space-y-2.5">
@@ -1681,7 +1681,6 @@
               Reveal
             </button>
           </div>
-          <p class="text-[11px] text-slate-400 text-center">↵ Check / Next • Alt+H Hint • Alt+R Reveal • S Replay Audio • Esc Nav Mode</p>
         </form>
 
         <div id="trans-feedback" class="hidden rounded-2xl p-4 bg-slate-50 border border-slate-200 space-y-2.5">
@@ -1723,19 +1722,6 @@
           <button type="button" data-qafilter="auto" onclick="setQaModeFilter('auto')" class="qaf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Auto-Check Only</button>
           <button type="button" data-qafilter="open" onclick="setQaModeFilter('open')" class="qaf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Open Self-Check Only</button>
         </div>
-          <div class="flex items-center gap-2 text-xs font-bold">
-            <span id="qa-remaining" class="px-2 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-[11px] font-mono font-extrabold">0 left</span>
-            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">🔥 <span id="qa-streak">0</span></span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"><span id="qa-score">0/0</span></span>
-          </div>
-        </div>
-
-        <!-- Q&A Mode Filter Strip -->
-        <div class="flex items-center gap-1.5 flex-wrap" id="qa-mode-filters">
-          <button type="button" data-qafilter="ALL" onclick="setQaModeFilter('ALL')" class="qaf-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#4F46E5] text-white">All Q&amp;A</button>
-          <button type="button" data-qafilter="auto" onclick="setQaModeFilter('auto')" class="qaf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">🎯 Auto-Check Only</button>
-          <button type="button" data-qafilter="open" onclick="setQaModeFilter('open')" class="qaf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">📝 Open Self-Check Only</button>
-        </div>
 
         <!-- Question Card -->
         <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
@@ -1775,7 +1761,6 @@
               Reveal Suggested
             </button>
           </div>
-          <p class="text-[11px] text-slate-400 text-center">↵ Check (empty reveals) • Alt+A Audio • Alt+T EN/ZH • Alt+H Hint • 1/2 Self-Grade • ↵ Next</p>
         </form>
 
         <!-- Feedback, Suggested Answer & Self-Check Remarks -->
@@ -1841,8 +1826,8 @@
       <div class="w-full bg-white rounded-3xl border border-[#E2E8F0] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Chapter Word List &amp; Mastery Status</h3>
-            <p id="deck-list-subtitle" class="text-xs text-slate-500">Showing active module cards &middot; Click Study to jump straight to any card</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Word List</h3>
+            <p id="deck-list-subtitle" class="text-xs text-slate-500">Active module words</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5" id="deck-status-filters">
             <button type="button" data-dstatus="ALL" onclick="setDeckStatusFilter('ALL')" class="dstatus-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-[#4F46E5] text-white">All</button>
@@ -1939,10 +1924,7 @@
       <!-- Subview 4C: 50-On Audio Chart (Basic + Dakuten/Handakuten) -->
       <div id="kk-chart-view" class="hidden max-w-3xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900">Interactive 50-On Audio Chart (五十音図 + 濁音・半濁音)</h3>
-            <p class="text-xs text-slate-500">Click any character tile to hear its native Japanese pronunciation.</p>
-          </div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">50-On Audio Chart (五十音図 + 濁音・半濁音)</h3>
           <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl">
             <button onclick="renderGojuonChart('hiragana')" id="chart-btn-hira" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-[#4F46E5] shadow-xs">平仮名 Hiragana</button>
             <button onclick="renderGojuonChart('katakana')" id="chart-btn-kata" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600">片仮名 Katakana</button>
@@ -2011,7 +1993,7 @@
           <div class="space-y-2">
             <input id="typing-game-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleTypingGameInput(event)" onkeydown="handleTypingGameKeydown(event)" placeholder="Type here in Japanese (IME) or Romaji..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#4F46E5] focus:outline-none font-jp text-base sm:text-lg font-bold text-slate-900 bg-white transition" />
             <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
-              <span id="typing-status-msg">Auto-advances when matched • Press Enter to check &amp; reveal romaji • Tab to skip</span>
+              <span id="typing-status-msg">Enter: hint • Tab: skip</span>
               <span>Best Streak: <strong id="typing-best-combo" class="text-slate-600">0</strong></span>
             </div>
           </div>
@@ -2159,7 +2141,7 @@
           <div class="space-y-2">
             <input id="cnt-typing-game-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleCounterTypingInput(event)" onkeydown="handleCounterTypingKeydown(event)" placeholder="Type reading in Hiragana (e.g. さんぼん) or Romaji..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#4F46E5] focus:outline-none font-jp text-base sm:text-lg font-bold text-slate-900 bg-white transition" />
             <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
-              <span>Auto-advances when matched • Press Enter to reveal reading &amp; romaji • Tab to skip</span>
+              <span>Enter: hint • Tab: skip</span>
               <span>Best Streak: <strong id="cnt-typing-best-combo" class="text-slate-600">0</strong></span>
             </div>
           </div>
@@ -2188,11 +2170,8 @@
         <div id="counter-sheet-controls" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-extrabold">助数詞・時間・暦 完全一覧</span>
-                <span class="text-xs font-semibold text-slate-400">Click any item to listen 🔊</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Complete Counter, Calendar &amp; Clock Reference (Lessons 6, 8 &amp; 9)</h3>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-extrabold">助数詞・時間・暦 完全一覧</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Counters, Calendar &amp; Clock Reference (L6, L8 &amp; L9)</h3>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
@@ -2215,10 +2194,7 @@
 
         <!-- 1. Master 1–10 & ? Phonetic Shift Comparison Matrix -->
         <div id="cnt-sec-matrix" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 overflow-x-auto space-y-3 scroll-mt-36">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-sm font-extrabold text-slate-900">1. Master 1–10 &amp; Question Word Phonetic Shift Matrix</h4>
-            <span class="text-xs text-slate-500">Compare sound changes side-by-side across all major counters</span>
-          </div>
+          <h4 class="text-sm font-extrabold text-slate-900">1. Master 1–10 &amp; Question Word Phonetic Shift Matrix</h4>
           <table id="counter-master-table" onmouseleave="clearMatrixCrosshair()" class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="border-b border-slate-200 text-slate-500">
@@ -2258,10 +2234,7 @@
           <!-- Full 31-Day Calendar Grid -->
           <div class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h5 class="text-sm font-extrabold text-slate-900">Calendar Days of the Month (1日 〜 31日 &amp; 何日)</h5>
-                <p class="text-xs text-slate-500">Days 1–10 plus 14日 (じゅうよっか), 20日 (はつか), and 24日 (にじゅうよっか) use special readings.</p>
-              </div>
+              <h5 class="text-sm font-extrabold text-slate-900">Calendar Days of the Month (1日 〜 31日 &amp; 何日)</h5>
               <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold font-jp">疑問: 何日（なんにち）</span>
             </div>
             <div id="counter-l8-days-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 font-jp"></div>
@@ -2313,7 +2286,6 @@
               <span id="cat-vocab-mastery-badge" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-extrabold">0% mastered</span>
             </div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Categorized Vocabulary Lab (挨拶 + 第1課–第12課)</h3>
-            <p class="text-xs text-slate-500">Pick any semantic or grammar category below, then browse or practice with Flashcards, Quiz, EN → JP Translation, or Typing Game.</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5" id="cat-status-filters">
             <button type="button" data-cstatus="ALL" onclick="setCatStatusFilter('ALL')" class="cstatus-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-[#4F46E5] text-white">All</button>
@@ -2389,7 +2361,6 @@
               <button type="button" onclick="prevOralSimQuestion(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">← Prev</button>
               <button type="button" onclick="nextOralSimQuestion(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Next →</button>
             </div>
-            <p class="text-[11px] text-slate-400 text-center">↵ Reveal / Next • Alt+A Listen Q • Alt+S Listen Model • Alt+T EN/ZH • Alt+1/2 Branch • Alt+←/→ Prev/Next • Esc Nav Mode</p>
           </div>
 
           <!-- Model Answers & Interactive Branching Follow-up Panel -->
@@ -2480,6 +2451,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btn-editor-rev-toggle" onclick="toggleEditorReverseTranslate()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-[#4F46E5] text-xs font-bold transition flex items-center gap-1.5" title="Translate English or Chinese into Japanese">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1"/><path d="m22 22-5-10-5 10M14 18h6"/></svg>
+                <span>EN/中 &rarr; JP</span>
+              </button>
               <button type="button" onclick="copyEditorText()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] text-xs font-bold transition flex items-center gap-1.5">
                 <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span>Copy</span>
@@ -2488,6 +2463,17 @@
                 <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
                 <span>Clear</span>
               </button>
+            </div>
+          </div>
+
+          <!-- Integrated Google Translate (EN / 中文 -> JP) Composer Bar -->
+          <div id="editor-reverse-translate-bar" class="hidden p-2.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input id="editor-rev-input" type="text" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();runEditorReverseTranslate();}" placeholder="Type English or Chinese to translate into Japanese..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 focus:border-[#4F46E5] focus:outline-none text-xs sm:text-sm font-medium text-slate-800" />
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="btn-editor-rev-go" onclick="runEditorReverseTranslate()" class="px-3.5 py-2 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-bold transition">
+                Translate &amp; Insert
+              </button>
+              <button type="button" onclick="toggleEditorReverseTranslate()" aria-label="Close translate bar" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs font-bold transition">✕</button>
             </div>
           </div>
 
@@ -2518,12 +2504,8 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 px-1 pt-0.5 border-t border-slate-100">
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="editor-char-count" class="font-mono font-bold text-slate-500">0 chars • 0 lines</span>
-                <span>•</span>
-                <span>Kanji: <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Tab</kbd> #1 / <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Alt+1–6</kbd></span>
-              </div>
-              <span>Audio: <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Ctrl+Enter</kbd> Play • <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Esc</kbd> Stop</span>
+              <span id="editor-char-count" class="font-mono font-bold text-slate-500">0 chars • 0 lines</span>
+              <span><kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Tab</kbd> Kanji • <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Ctrl+Enter</kbd> Play</span>
             </div>
           </div>
         </div>
@@ -2536,6 +2518,15 @@
               <button type="button" id="btn-editor-romaji-toggle" onclick="toggleEditorRomajiLine()" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-[#4F46E5] text-[11px] font-extrabold transition">
                 Romaji: ON
               </button>
+              <div class="inline-flex items-center rounded-lg bg-slate-100 p-0.5 border border-slate-200/80">
+                <button type="button" data-edlang="en" onclick="setEditorTranslateLang('en')" class="edlang-pill px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-white text-[#4F46E5] shadow-2xs transition">EN</button>
+                <button type="button" data-edlang="zh-TW" onclick="setEditorTranslateLang('zh-TW')" class="edlang-pill px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-600 hover:text-slate-900 transition">繁中</button>
+              </div>
+              <button type="button" id="btn-editor-translate" onclick="translateEditorManuscript()" class="px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200/80 text-slate-700 hover:text-[#4F46E5] text-[11px] font-extrabold transition flex items-center gap-1">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1"/><path d="m22 22-5-10-5 10M14 18h6"/></svg>
+                <span>Translate</span>
+              </button>
+              <button type="button" onclick="openEditorInGoogleTranslate()" title="Open text in Google Translate" aria-label="Open text in Google Translate" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-500 hover:text-[#4F46E5] text-[11px] font-bold transition">↗</button>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="speakEditorText()" class="px-3.5 py-1.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
@@ -2650,13 +2641,10 @@
   <div id="direct-link-modal" role="dialog" aria-modal="true" aria-label="Direct and Locked Link Builder" onclick="if(event.target===this) closeDirectLinkModal();" class="hidden animate-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="animate-modal bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between gap-2">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-            <svg class="ui-icon text-[#4F46E5]" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>Direct &amp; Locked Link Builder</span>
-          </h3>
-          <p class="text-xs text-slate-500 mt-0.5">Generate a direct URL for this page, or lock it so other pages and controls are hidden.</p>
-        </div>
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <svg class="ui-icon text-[#4F46E5]" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Direct &amp; Locked Link Builder</span>
+        </h3>
         <button type="button" onclick="closeDirectLinkModal()" aria-label="Close modal" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -3077,7 +3065,7 @@
         sub: 'Exam Practice Worksheets'
       },
       EDITOR: {
-        badge: '✏️ Editor',
+        badge: '文章作成',
         title: 'Japanese Text Editor & Auto-Furigana Studio',
         sub: 'Romaji → Kana/Kanji & Audio'
       }
@@ -10736,9 +10724,7 @@
     // =========================================================================
     // 9. ANTI-OVERLAP JAPANESE AUDIO & DUOLINGO-STYLE WEB AUDIO SFX
     // =========================================================================
-    const VOICE_PREF_KEY = 'jasp1450_jp_voice_v1';
     let selectedJpVoice = null;
-    let preferredJpVoiceName = '';
     let speechFallbackTimer = null;
     let speechDeferTimer = null;
     let speechPlaybackToken = 0;
@@ -10859,12 +10845,8 @@
       let score = 0;
       if (lang === 'ja-jp' || lang === 'ja_jp') score += 20;
       else if (lang.startsWith('ja')) score += 10;
-      if (/natural|neural|premium|enhanced/i.test(name)) score += 60;
-      if (/nanami|keita|shiori|mayu|naoki|daichi|aoi/i.test(name)) score += 50;
-      if (/google\s*日本語|google\s*japanese/i.test(name)) score += 45;
-      if (/kyoko|otoya|o-ren|hattori/i.test(name)) score += 38;
-      if (/haruka|ayumi|ichiro|sayaka/i.test(name)) score += 28;
-      if (v && v.localService) score += 4;
+      // Always prioritize Google Japanese voice above all other system voices
+      if (/google/i.test(name)) score += 200;
       return score;
     }
 
@@ -10876,42 +10858,13 @@
         .sort((a, b) => scoreJapaneseVoice(b) - scoreJapaneseVoice(a));
     }
 
-    function populateVoiceSelector(jpVoices) {
-      const sel = document.getElementById('tts-voice-select');
-      if (!sel) return;
-      const list = Array.isArray(jpVoices) ? jpVoices : getSortedJapaneseVoices();
-      const opts = [`<option value="">Auto (Best Japanese)</option>`];
-      list.forEach(v => {
-        const safeVal = (v.name || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-        opts.push(`<option value="${safeVal}">${safeVal}</option>`);
-      });
-      sel.innerHTML = opts.join('');
-      sel.value = preferredJpVoiceName && list.some(v => v.name === preferredJpVoiceName) ? preferredJpVoiceName : '';
-    }
-
     function pickBestJapaneseVoice() {
       if (!('speechSynthesis' in window)) return;
-      if (!preferredJpVoiceName) {
-        try {
-          preferredJpVoiceName = localStorage.getItem(VOICE_PREF_KEY) || '';
-        } catch (e) {}
-      }
       const jpVoices = getSortedJapaneseVoices();
       selectedJpVoice =
-        (preferredJpVoiceName && jpVoices.find(v => v.name === preferredJpVoiceName)) ||
+        jpVoices.find(v => /google/i.test(v.name || '')) ||
         jpVoices[0] ||
         null;
-      populateVoiceSelector(jpVoices);
-    }
-
-    function setPreferredJpVoice(voiceName) {
-      preferredJpVoiceName = (voiceName || '').trim();
-      try {
-        if (preferredJpVoiceName) localStorage.setItem(VOICE_PREF_KEY, preferredJpVoiceName);
-        else localStorage.removeItem(VOICE_PREF_KEY);
-      } catch (e) {}
-      pickBestJapaneseVoice();
-      speakJapanese('こんにちは');
     }
 
     if ('speechSynthesis' in window) {
@@ -13577,10 +13530,7 @@
       if (activeSection === 'ALL') {
         const allHtml = `
           <div class="bg-gradient-to-r from-indigo-50/70 via-white to-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Complete JASP1450 Chapter Notes Syllabus (挨拶 + 第1課–第12課)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Select any chapter to read its grammar rules, counter chip grids, and cultural notes.</p>
-            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Chapter Notes Syllabus (挨拶 + 第1課–第12課)</h3>
             <span class="px-3 py-1 rounded-xl bg-indigo-50 text-[#4F46E5] text-xs font-extrabold">13 Units</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -14030,10 +13980,7 @@
       if (activeSection === 'ALL') {
         const allDlgHtml = `
           <div class="bg-gradient-to-r from-indigo-50/70 via-white to-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Complete Textbook Dialogues Index (挨拶 + 第1課–第12課 本文)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Select any lesson to read its full dialogue with line-by-line and sequential native audio.</p>
-            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Textbook Dialogues Index (挨拶 + 第1課–第12課 本文)</h3>
             <span class="px-3 py-1 rounded-xl bg-indigo-50 text-[#4F46E5] text-xs font-extrabold">13 Dialogues</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -14261,7 +14208,7 @@
 
       const subEl = document.getElementById('deck-list-subtitle');
       if (subEl) {
-        subEl.textContent = `Showing ${filteredCards.length} of ${allScoped.length} words • Click Study to jump straight to any card`;
+        subEl.textContent = `${filteredCards.length} / ${allScoped.length} words`;
       }
 
       const cards = rawQ
@@ -14313,6 +14260,7 @@
 
     // Floating Hover / Tap Word Inspector
     let vocabLookupMap = new Map();
+    let dynamicGlossCardMap = new Map();
     let sortedVocabKeys = [];
     let vocabPrefixBuckets = new Map();
     let kanjiFallbackBuckets = null;
@@ -14471,6 +14419,7 @@
       '陳': { lesson: '1', pos: '固有名詞', kana: 'チン', en: 'Chen / Chan (Chinese surname)', zh: '陳（中國姓氏）', mnemonic: 'Chinese surnames are read in katakana on-yomi.' },
       '黄': { lesson: '1', pos: '固有名詞', kana: 'コー', en: 'Huang / Wong (Chinese surname)', zh: '黃（中國姓氏）', mnemonic: 'Read コー in katakana.' },
       '王': { lesson: '1', pos: '固有名詞', kana: 'オー', en: 'Wang / Wong (Chinese surname)', zh: '王（中國姓氏）', mnemonic: 'Read オー in katakana.' },
+      'オ': { lesson: '1', pos: '固有名詞', kana: 'オ', en: 'Wong / Wang (surname)', zh: '王（姓氏・オさん）', mnemonic: 'Katakana surname reading for 王 (Wong / Wang) used in oral exam practice.' },
       '電卓': { lesson: '2', pos: '名詞', kana: 'でんたく', en: 'Electronic calculator', zh: '計算機', mnemonic: 'Short for 電子卓上計算機.' },
       '中村': { lesson: '2', pos: '固有名詞', kana: 'なかむら', en: 'Nakamura (Japanese surname)', zh: '中村（日本姓氏）', mnemonic: 'Common Japanese surname.' },
       '李': { lesson: '2', pos: '固有名詞', kana: 'リ', en: 'Li / Lee (Chinese surname)', zh: '李（中國姓氏）', mnemonic: 'Read リ in katakana.' },
@@ -15118,6 +15067,12 @@
       const baseWithoutLast = prefix;
 
       // Apply counter-specific phonetic shifts on the final digit
+      if (counterUnit === '時半') {
+        return numberToJapaneseKana(num, '時') + 'はん';
+      }
+      if (counterUnit === '時間半') {
+        return numberToJapaneseKana(num, '時間') + 'はん';
+      }
       if (counterUnit === '月') {
         if (num === 4) return 'しがつ';
         if (num === 7) return 'しちがつ';
@@ -15188,7 +15143,7 @@
 
     function matchDynamicNumberCounter(text, startIdx) {
       const sub = text.slice(startIdx).replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
-      const m = sub.match(/^(\d+)(つ|人|本|冊|枚|台|時間|週間|か月|時|分|回|月|日|年|年生|課|度|万円|万ドル|円|ドル|セント)/);
+      const m = sub.match(/^(\d+)(時間半|時半|時間|週間|か月|年生|万円|万ドル|つ|人|本|冊|枚|台|時|分|回|月|日|年|課|度|円|ドル|セント)/);
       if (!m) return null;
       const surface = text.slice(startIdx, startIdx + m[0].length);
       const num = parseInt(m[1], 10);
@@ -15201,6 +15156,8 @@
         '冊': [`${num} bound book${num > 1 ? 's' : ''}`, `${num}本（書冊）`, '6'],
         '枚': [`${num} flat object${num > 1 ? 's' : ''} (sheets/cards)`, `${num}張`, '6'],
         '台': [`${num} machine${num > 1 ? 's' : ''} / vehicle${num > 1 ? 's' : ''}`, `${num}台`, '6'],
+        '時間半': [`${num}.5 hours (duration)`, `${num}個半小時`, '8'],
+        '時半': [`${num}:30 (half past ${num})`, `${num}點半`, '9'],
         '時間': [`${num} hour${num > 1 ? 's' : ''} (duration)`, `${num}小時`, '8'],
         '週間': [`${num} week${num > 1 ? 's' : ''} (duration)`, `${num}個星期`, '8'],
         'か月': [`${num} month${num > 1 ? 's' : ''} (duration)`, `${num}個月`, '8'],
@@ -15233,6 +15190,7 @@
         zh: meta[1],
         mnemonic: `Number + Counter: ${surface} is read ${kana}.`
       };
+      dynamicGlossCardMap.set(cardId, synthCard);
       if (!vocabLookupMap.has(surface)) {
         vocabLookupMap.set(surface, { card: synthCard, surfaceKana: kana });
       }
@@ -15272,8 +15230,59 @@
       const isDigit = (ch) => /[0-9０-９]/.test(ch);
       const isPureAsciiDigits = (s) => /^\d+$/.test(s);
       const isPureHiragana = (s) => /^[\u3040-\u309f]+$/.test(s);
+      const isKatakanaChar = (ch) => /[\u30a0-\u30ffー]/.test(ch);
+      const isJpChar = (ch) => /[\u3040-\u30ff\u4e00-\u9faf]/.test(ch);
+      const isSmallKana = (ch) => /[ゃゅょぁぃぅぇぉっゎー]/.test(ch);
+      const isClauseBoundary = (ch) => !ch || /[\s\u3000。、．，！？!?,.'"`（）()・〜~「」：／/a-zA-Z]/.test(ch);
+      const SINGLE_PARTICLES = new Set(['は', 'が', 'を', 'に', 'へ', 'で', 'と', 'も', 'の', 'や']);
+      const VALID_PARTICLE_PAIRS = new Set([
+        'には', 'にも', 'では', 'でも', 'へは', 'へも', 'とは', 'とも',
+        'のは', 'のも', 'のが', 'のを', 'のに', 'ので', 'のと', 'かは', 'かも', 'かへ'
+      ]);
 
-      const findBestVocabKeyAt = (pos, allowAll) => {
+      const isValidSingleCharMatch = (key, pos, prevInfo) => {
+        if (!key || key.length !== 1) return true;
+        const prevCh = pos > 0 ? raw[pos - 1] : '';
+        const nextCh = pos + 1 < raw.length ? raw[pos + 1] : '';
+
+        // Single-char Katakana (e.g. オ for Wong): never split inside a longer Katakana word
+        if (isKatakanaChar(key)) {
+          return !isKatakanaChar(prevCh) && !isKatakanaChar(nextCh);
+        }
+        if (!isPureHiragana(key)) return true;
+
+        // Standalone grammar mention surrounded by non-Japanese text (e.g. "particle は marks...")
+        if (!isJpChar(prevCh) && !isJpChar(nextCh)) return true;
+
+        // Never match a 1-char hiragana word/particle before small kana (e.g. はっ, よっ, にゃ)
+        if (isSmallKana(nextCh)) return false;
+
+        if (key === 'あ') {
+          return isClauseBoundary(prevCh) && isClauseBoundary(nextCh);
+        }
+        if (key === 'よ' || key === 'ね') {
+          if (!prevInfo.matched || prevInfo.isSingleParticle) return false;
+          return isClauseBoundary(nextCh) || (key === 'よ' && nextCh === 'ね');
+        }
+        if (key === 'か') {
+          if (!prevInfo.matched) return false;
+          const prevOk = prevInfo.pos === '動詞' || prevInfo.pos === '助動詞' || prevInfo.pos === '表現' ||
+            /(です|ます|ません|ました|ませんでした|でしょう|でした)$/.test(prevInfo.key || '');
+          return prevOk && isClauseBoundary(nextCh);
+        }
+        if (key === 'だ') {
+          return prevInfo.matched && !prevInfo.isSingleParticle && isClauseBoundary(nextCh);
+        }
+        if (SINGLE_PARTICLES.has(key)) {
+          if (isClauseBoundary(prevCh)) return false;
+          if (!prevInfo.matched && !/[\u4e00-\u9faf\u30a0-\u30ff0-9０-９]/.test(prevCh)) return false;
+          if (prevInfo.isSingleParticle && !VALID_PARTICLE_PAIRS.has(prevInfo.key + key)) return false;
+          return true;
+        }
+        return false;
+      };
+
+      const findBestVocabKeyAt = (pos, allowAll, prevInfo) => {
         const bucket = vocabPrefixBuckets.get(raw[pos]);
         if (!bucket) return null;
         for (let k = 0; k < bucket.length; k++) {
@@ -15282,16 +15291,19 @@
             if (isPureAsciiDigits(key)) continue;
             if (isDigit(key[0]) && pos > 0 && isDigit(raw[pos - 1])) continue;
             if (!allowAll && key.length <= 2 && isPureHiragana(key)) continue;
+            if (key.length === 1 && !isValidSingleCharMatch(key, pos, prevInfo || { matched: false })) continue;
             return key;
           }
         }
         return null;
       };
 
+      let prevInfo = { matched: false, key: '', pos: '', isSingleParticle: false };
+
       while (i < raw.length) {
         const iterStart = i;
 
-        // 1. Check multi-digit Number + Counter tokens first (e.g., 15分, 45分, 20冊, 1974年)
+        // 1. Check multi-digit Number + Counter tokens first (e.g., 15分, 45分, 20冊, 1974年, 9時, 6時半)
         if (isDigit(raw[i]) && (i === 0 || !isDigit(raw[i - 1]))) {
           const dynNum = matchDynamicNumberCounter(raw, i);
           if (dynNum) {
@@ -15299,15 +15311,16 @@
             const cStart = i;
             const cEnd = i + dynNum.surface.length;
             result += `<span class="jp-word-token jp-gloss" data-cstart="${cStart}" data-cend="${cEnd}" onmouseenter="showGlossPopover(event, '${dynNum.card.id}')" onmouseleave="scheduleHideGlossPopover()" onclick="event.stopPropagation(); showGlossPopover(event, '${dynNum.card.id}')">${ruby}</span>`;
+            prevInfo = { matched: true, key: dynNum.surface, pos: '助数詞', isSingleParticle: false };
             i = cEnd;
             continue;
           }
         }
 
-        let matchedKey = findBestVocabKeyAt(i, true);
+        let matchedKey = findBestVocabKeyAt(i, true, prevInfo);
         // Word-boundary lookahead: prevent a short 2-char kana word like はい from eating the first char of a longer kana word like いつも in さんはいつも
         if (matchedKey && matchedKey.length === 2 && isPureHiragana(matchedKey) && i + 1 < raw.length) {
-          const nextWordAtPlus1 = findBestVocabKeyAt(i + 1, false);
+          const nextWordAtPlus1 = findBestVocabKeyAt(i + 1, false, { matched: false });
           if (nextWordAtPlus1 && nextWordAtPlus1.length >= 3) {
             matchedKey = null;
           }
@@ -15322,9 +15335,16 @@
           const cStart = i;
           const cEnd = i + matchedKey.length;
           result += `<span class="jp-word-token jp-gloss" data-cstart="${cStart}" data-cend="${cEnd}" onmouseenter="showGlossPopover(event, '${card.id}')" onmouseleave="scheduleHideGlossPopover()" onclick="event.stopPropagation(); showGlossPopover(event, '${card.id}')">${ruby}</span>`;
+          prevInfo = {
+            matched: true,
+            key: matchedKey,
+            pos: card.pos || '',
+            isSingleParticle: matchedKey.length === 1 && SINGLE_PARTICLES.has(matchedKey)
+          };
           i = cEnd;
         } else if (isPunct(raw[i])) {
           result += raw[i];
+          prevInfo = { matched: false, key: '', pos: '', isSingleParticle: false };
           i += 1;
         } else {
           // Group contiguous unmatched chunks between matched words and apply Kanji reading fallback
@@ -15334,7 +15354,7 @@
             if (isDigit(raw[i]) && (i === 0 || !isDigit(raw[i - 1])) && matchDynamicNumberCounter(raw, i)) {
               nextHit = true;
             }
-            if (!nextHit && findBestVocabKeyAt(i, true)) {
+            if (!nextHit && findBestVocabKeyAt(i, true, { matched: false, key: '', pos: '', isSingleParticle: false })) {
               nextHit = true;
             }
             if (nextHit && i > cStart) break;
@@ -15342,9 +15362,11 @@
           }
           const chunk = raw.slice(cStart, i);
           result += `<span class="jp-word-token" data-cstart="${cStart}" data-cend="${i}">${applyKanjiFallbackRuby(chunk)}</span>`;
+          prevInfo = { matched: false, key: '', pos: '', isSingleParticle: false };
         }
         if (i <= iterStart) {
           result += raw[i];
+          prevInfo = { matched: false, key: '', pos: '', isSingleParticle: false };
           i += 1;
         }
       }
@@ -15352,7 +15374,7 @@
     }
 
     function showGlossPopover(event, cardId) {
-      let card = VOCAB_CARDS.find(c => c.id === cardId);
+      let card = VOCAB_CARDS.find(c => c.id === cardId) || dynamicGlossCardMap.get(cardId);
       if (!card) {
         for (const entry of vocabLookupMap.values()) {
           if (entry.card && entry.card.id === cardId) {
@@ -16079,8 +16101,8 @@
 
     function buildKanjiRubyHtml(jp, kana) {
       if (!jp) return '';
-      if (!kana || jp === kana || !/[\u4e00-\u9faf]/.test(jp)) return jp;
-      // Strip matching hiragana prefix & suffix so furigana sits cleanly over the kanji portion
+      if (!kana || jp === kana || !/[\u4e00-\u9faf0-9０-９]/.test(jp)) return jp;
+      // Strip matching hiragana prefix & suffix so furigana sits cleanly over the kanji/number portion
       let pre = 0;
       while (pre < jp.length && pre < kana.length && jp[pre] === kana[pre]) pre++;
       let suf = 0;
@@ -17836,6 +17858,10 @@
     const EDITOR_PREFS_KEY = 'jasp1450_editor_prefs_v2';
     let editorInputMode = 'hira'; // 'hira' | 'kata' | 'direct'
     let editorShowRomaji = true;  // Romaji ON by default
+    let editorTranslateLang = 'en'; // 'en' | 'zh-TW'
+    let editorShowTranslation = false;
+    let editorIsTranslating = false;
+    const editorTranslationCache = new Map();
     let editorCurrentCandidates = [];
     let editorRenderedLines = [];
     let editorKanaToKanjiMap = null;
@@ -17994,6 +18020,134 @@
           ? 'px-2.5 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-[#4F46E5] text-[11px] font-extrabold transition'
           : 'px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#4F46E5] text-[11px] font-bold transition';
       }
+      document.querySelectorAll('.edlang-pill').forEach(btn => {
+        const active = btn.getAttribute('data-edlang') === editorTranslateLang;
+        btn.className = active
+          ? 'edlang-pill px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-white text-[#4F46E5] shadow-2xs transition'
+          : 'edlang-pill px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-600 hover:text-slate-900 transition';
+      });
+      const trBtn = document.getElementById('btn-editor-translate');
+      if (trBtn) {
+        const label = editorIsTranslating ? 'Translating...' : (editorShowTranslation ? 'Translated' : 'Translate');
+        trBtn.className = editorShowTranslation
+          ? 'px-2.5 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-[#4F46E5] text-[11px] font-extrabold transition flex items-center gap-1'
+          : 'px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 border border-slate-200/80 text-slate-700 hover:text-[#4F46E5] text-[11px] font-extrabold transition flex items-center gap-1';
+        const span = trBtn.querySelector('span');
+        if (span) span.textContent = label;
+      }
+    }
+
+    async function fetchGoogleTranslate(text, sl, tl) {
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(text)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data) || !Array.isArray(data[0])) throw new Error('Unexpected response');
+      return data[0].map(seg => (Array.isArray(seg) && seg[0]) ? seg[0] : '').join('').trim();
+    }
+
+    function setEditorTranslateLang(lang) {
+      editorTranslateLang = lang === 'zh-TW' ? 'zh-TW' : 'en';
+      applyEditorLayoutState();
+      if (editorShowTranslation) {
+        translateEditorManuscript(true);
+      }
+    }
+
+    async function translateEditorManuscript(forceRefresh) {
+      const ta = document.getElementById('jp-editor-input');
+      const text = (ta ? ta.value : '').trim();
+      if (!text) {
+        showAudioStatusNotice('Type some Japanese text first!');
+        return;
+      }
+
+      const nonEmptyLines = text.split('\n').map(l => l.trim()).filter(Boolean);
+      const uniqueLines = Array.from(new Set(nonEmptyLines));
+      const missingLines = uniqueLines.filter(l => !editorTranslationCache.has(`${editorTranslateLang}::${l}`));
+
+      // If already showing and all lines are cached (and not switching language), toggle off cleanly
+      if (editorShowTranslation && !forceRefresh && missingLines.length === 0) {
+        editorShowTranslation = false;
+        applyEditorLayoutState();
+        renderEditorPreview();
+        return;
+      }
+
+      editorShowTranslation = true;
+      if (missingLines.length === 0) {
+        applyEditorLayoutState();
+        renderEditorPreview();
+        return;
+      }
+
+      editorIsTranslating = true;
+      applyEditorLayoutState();
+      try {
+        if (missingLines.length <= 12) {
+          await Promise.all(missingLines.map(async (line) => {
+            const translated = await fetchGoogleTranslate(line, 'ja', editorTranslateLang);
+            editorTranslationCache.set(`${editorTranslateLang}::${line}`, translated);
+          }));
+        } else {
+          const joined = await fetchGoogleTranslate(missingLines.join('\n'), 'ja', editorTranslateLang);
+          const parts = joined.split('\n');
+          missingLines.forEach((line, i) => {
+            editorTranslationCache.set(`${editorTranslateLang}::${line}`, (parts[i] || joined).trim());
+          });
+        }
+      } catch (err) {
+        showAudioStatusNotice('Inline Google Translate unavailable — click ↗ to open Google Translate.', true);
+      } finally {
+        editorIsTranslating = false;
+        applyEditorLayoutState();
+        renderEditorPreview();
+      }
+    }
+
+    function toggleEditorReverseTranslate() {
+      const bar = document.getElementById('editor-reverse-translate-bar');
+      const inp = document.getElementById('editor-rev-input');
+      if (!bar) return;
+      const opening = bar.classList.contains('hidden');
+      bar.classList.toggle('hidden', !opening);
+      if (opening && inp) {
+        setTimeout(() => inp.focus(), 40);
+      }
+    }
+
+    async function runEditorReverseTranslate() {
+      const inp = document.getElementById('editor-rev-input');
+      const btn = document.getElementById('btn-editor-rev-go');
+      const src = (inp ? inp.value : '').trim();
+      if (!src) return;
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Translating...';
+      }
+      try {
+        const jpOut = await fetchGoogleTranslate(src, 'auto', 'ja');
+        if (jpOut) {
+          insertEditorSymbol(jpOut);
+          if (inp) inp.value = '';
+          showAudioStatusNotice('Translated & inserted into editor');
+        }
+      } catch (err) {
+        showAudioStatusNotice('Could not reach Google Translate inline.', true);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Translate & Insert';
+        }
+      }
+    }
+
+    function openEditorInGoogleTranslate() {
+      const ta = document.getElementById('jp-editor-input');
+      const text = (ta ? ta.value : '').trim();
+      const url = `https://translate.google.com/?sl=ja&tl=${encodeURIComponent(editorTranslateLang)}&text=${encodeURIComponent(text)}&op=translate`;
+      window.open(url, '_blank', 'noopener');
     }
 
     function toggleEditorRomajiLine() {
@@ -18195,8 +18349,8 @@
       if (!raw) return '';
       return raw.split('\n').map(line => {
         const annotated = annotateJapaneseText(line);
-        return annotated.replace(/(<[^>]+>)|([A-Za-z][0-9０-９]+)|([0-9０-９]+)/g, (match, tag, alphaNum, numStr) => {
-          if (tag || alphaNum) return match;
+        return annotated.replace(/(<ruby\b[^>]*>[\s\S]*?<\/ruby>)|(<[^>]+>)|([A-Za-z][0-9０-９]+)|([0-9０-９]+)/g, (match, rubyBlock, tag, alphaNum, numStr) => {
+          if (rubyBlock || tag || alphaNum) return match;
           const asciiNum = numStr.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
           const n = parseInt(asciiNum, 10);
           if (isNaN(n) || n > 999999) return numStr;
@@ -18226,7 +18380,7 @@
 
       if (!text.trim()) {
         editorRenderedLines = [];
-        prev.innerHTML = `<div class="py-8 text-center text-sm font-sans font-medium text-slate-400">Start typing above — each line will appear here with automatic Furigana (Kanji &amp; numbers), inline Romaji, word hover meanings, and per-line audio.</div>`;
+        prev.innerHTML = `<div class="py-8 text-center text-sm font-sans font-medium text-slate-400">Type above to see Furigana, Romaji, and audio preview.</div>`;
         return;
       }
 
@@ -18237,11 +18391,13 @@
         }
         const rubyHtml = annotateEditorText(line);
         const romStr = editorShowRomaji ? lineToEditorRomaji(line) : '';
+        const transStr = editorShowTranslation ? (editorTranslationCache.get(`${editorTranslateLang}::${line.trim()}`) || '') : '';
         return `
           <div class="group p-3 sm:p-3.5 rounded-2xl bg-slate-50/70 hover:bg-indigo-50/40 border border-slate-200/70 hover:border-indigo-200/80 transition flex items-start justify-between gap-3">
             <div class="min-w-0 flex-1 space-y-1">
               <div id="ed-line-jp-${idx}" class="font-jp text-lg sm:text-2xl font-bold text-slate-900 leading-[2.45] break-words">${rubyHtml}</div>
               ${editorShowRomaji && romStr ? `<p class="text-xs sm:text-sm font-mono font-semibold text-indigo-600/90 leading-relaxed break-words">${escapeSearchHtml(romStr)}</p>` : ''}
+              ${editorShowTranslation && transStr ? `<p class="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed break-words pt-0.5 border-t border-slate-200/60">${escapeSearchHtml(transStr)}</p>` : ''}
             </div>
             <button type="button" onclick="speakEditorLine(${idx})" class="shrink-0 mt-1 p-2 rounded-xl bg-white border border-slate-200 hover:bg-indigo-50 hover:border-indigo-300 text-xs transition" title="Listen to this line">🔊</button>
           </div>
@@ -18281,6 +18437,8 @@
       const ta = document.getElementById('jp-editor-input');
       if (!ta) return;
       ta.value = '';
+      editorShowTranslation = false;
+      applyEditorLayoutState();
       try { localStorage.removeItem(EDITOR_STORAGE_KEY); } catch (e) {}
       updateEditorKanjiSuggestions();
       renderEditorPreview();
@@ -18772,8 +18930,8 @@
         ? 'Lessons 1–11 Final Comprehensive Review (33 Questions)'
         : 'Lessons 1–5 Midterm Review Worksheet (15 Questions)';
       document.getElementById('rev-header-desc').textContent = isFinal
-        ? '① Fill each ( ) with one particle/adverb/conjunction kana; ② Pick a word from the Word Bank for each ___ and conjugate it to fit. Accepts Hiragana, Kanji, or Romaji.'
-        : 'Fill each ( ) with one hiragana character and each ___ with the appropriate word to complete the dialogue. Accepts Hiragana, Kanji, or Romaji.';
+        ? 'Fill ( ) with 1 kana and ___ with a conjugated Word Bank word.'
+        : 'Fill ( ) with 1 hiragana and ___ with the matching word.';
 
       document.getElementById('rev-range-bar').classList.toggle('hidden', !isFinal);
       document.getElementById('rev-wordbank-box').classList.toggle('hidden', !isFinal);
