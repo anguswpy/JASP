@@ -796,6 +796,16 @@
                 </button>
               </div>
 
+              <!-- FSRS-5 Target Retention -->
+              <div class="space-y-1.5 pb-2 border-b border-slate-100">
+                <span class="block px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">FSRS-5 Retention</span>
+                <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+                  <button type="button" data-ret-opt="0.85" onclick="setFSRSTargetRetention(0.85)" class="ret-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition">85% Light</button>
+                  <button type="button" data-ret-opt="0.9" onclick="setFSRSTargetRetention(0.90)" class="ret-opt-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-[#4F46E5] shadow-2xs transition">90% Std</button>
+                  <button type="button" data-ret-opt="0.95" onclick="setFSRSTargetRetention(0.95)" class="ret-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition">95% Exam</button>
+                </div>
+              </div>
+
               <!-- Theme -->
               <div class="space-y-1.5 pb-2 border-b border-slate-100">
                 <span class="block px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Theme</span>
@@ -1009,15 +1019,12 @@
 
       <!-- SUB-BAR E: 口頭練習 (Oral Exam Practice) Sub-Activity Pills -->
       <div id="subbar-oral" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" onclick="setOralSubMode('sim')" id="pill-oral-sim" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white flex items-center gap-1.5">
+        <button type="button" onclick="setOralSubMode('notes')" id="pill-oral-notes" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white flex items-center gap-1.5">
+          <span>📝 Notes &amp; Question Bank</span>
+          <span class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold">47</span>
+        </button>
+        <button type="button" onclick="setOralSubMode('sim')" id="pill-oral-sim" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>🎤 Mock Exam Simulator</span>
-          <span class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold">48</span>
-        </button>
-        <button type="button" onclick="setOralSubMode('bank')" id="pill-oral-bank" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>📋 Full Question Bank (1–46)</span>
-        </button>
-        <button type="button" onclick="setOralSubMode('notes')" id="pill-oral-notes" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>📝 Complete Oral Notes</span>
         </button>
         <button type="button" onclick="setOralSubMode('rules')" id="pill-oral-rules" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
           <span>📖 Exam Rules (応答例 P8)</span>
@@ -1087,9 +1094,10 @@
             <!-- FRONT FACE -->
             <div id="card-front" class="card-front bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 min-h-[290px] flex flex-col justify-between gap-4">
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span id="card-lesson-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課</span>
                   <span id="card-pos-badge" class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500 text-xs font-semibold">名詞</span>
+                  <span id="card-fsrs-badge" class="hidden px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-mono font-bold" title="FSRS-5 Retrievability & Memory Stability"></span>
                 </div>
                 <button id="card-front-audio-btn" type="button" onclick="event.stopPropagation(); speakCurrentCard();" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition">
                   🔊 Listen
@@ -2089,31 +2097,20 @@
         </div>
       </div>
 
-      <!-- Subview 7B: Full 46-Question Bank -->
-      <div id="oral-bank-view" class="hidden space-y-4">
-        <div class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-800 text-xs font-extrabold">1450 上學期期終 口試練習題</span>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Complete Oral Exam Question Bank (Warm-ups + Q1–Q46)</h3>
-            </div>
-            <button type="button" id="btn-oral-hide-ans" onclick="toggleOralBankHideAnswers()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-              🙈 Hide Model Answers
-            </button>
-          </div>
-          <input id="oral-bank-search" oninput="debouncedOralBankSearch()" type="text" placeholder="Search oral questions, follow-ups, or topics (e.g. 図書館, 誕生日, 朝御飯, ニュース, 試験)..." class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-sky-500" />
+      <!-- Subview 7B: Combined Oral Exam Notes & Question Bank (Basis: Complete Oral Notes) -->
+      <div id="oral-notes-view" class="hidden max-w-4xl mx-auto space-y-4">
+        <div class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input id="oral-notes-search" oninput="debouncedOralNotesSearch()" type="text" placeholder="Search oral questions, answers, follow-ups, or topics (e.g. 図書館, 誕生日, 朝御飯, ニュース, 試験)..." class="flex-1 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-sky-500" />
+          <button type="button" id="btn-oral-hide-ans" onclick="toggleOralBankHideAnswers()" class="shrink-0 px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+            🙈 Hide Answers
+          </button>
         </div>
-        <div id="oral-bank-list" class="space-y-3"></div>
+        <div id="oral-notes-content" class="space-y-4"></div>
       </div>
 
       <!-- Subview 7C: Oral Exam Rules & Response Strategy (P8 参考資料) -->
       <div id="oral-rules-view" class="hidden max-w-3xl mx-auto space-y-4">
         <div id="oral-rules-content" class="space-y-4"></div>
-      </div>
-
-      <!-- Subview 7D: Complete Personalized Oral Exam Notes (HTML Sheet) -->
-      <div id="oral-notes-view" class="hidden max-w-4xl mx-auto space-y-4">
-        <div id="oral-notes-content" class="space-y-4"></div>
       </div>
     </section>
 
@@ -2256,7 +2253,7 @@
 
   <!-- Subtle Keyboard Shortcut Hint Footer -->
   <footer class="max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-    <span>JASP1450 Scientific Memory Lab • SuperMemo-2 Spaced Repetition</span>
+    <span>JASP1450 Scientific Memory Lab • FSRS-5 Spaced Repetition</span>
     <div class="hidden sm:flex items-center gap-3 font-mono">
       <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">/</kbd> Search</span>
       <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">Space</kbd> Flip</span>
@@ -2399,7 +2396,7 @@
   <div id="reset-modal" class="hidden animate-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="animate-modal bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl border border-slate-200">
       <h3 class="text-base font-bold text-slate-900">Reset All SRS Progress?</h3>
-      <p class="text-xs text-slate-600 leading-relaxed">This clears all SuperMemo-2 intervals and mastery states across your vocabulary cards. This action cannot be undone.</p>
+      <p class="text-xs text-slate-600 leading-relaxed">This clears all FSRS-5 memory intervals and mastery states across your vocabulary cards. This action cannot be undone.</p>
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button onclick="closeResetModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Cancel</button>
         <button onclick="executeResetProgress()" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">Yes, Reset</button>
@@ -9295,7 +9292,7 @@
     let kanaKanjiSubMode = 'chart';
     let counterSubMode = 'matrix';
     let categorySubMode = 'list';
-    let oralSubMode = 'sim';
+    let oralSubMode = 'notes';
     let reviewSubMode = 'r15';
     let catStatusFilter = 'ALL';
     let catAudioBlindMode = false;
@@ -9317,6 +9314,7 @@
     let skimMode = false;
     let cramMode = false;
     let speechRate = 1.0;
+    let fsrsTargetRetention = 0.90;
     let isRestoringPrefs = false;
     let routeLockState = { level: 'none', section: null, tab: null, part: null };
     let directLinkModalLockMode = 'none';
@@ -9395,8 +9393,8 @@
       debounceTask('counterSearch', filterCompleteCounters, 110);
     }
 
-    function debouncedOralBankSearch() {
-      debounceTask('oralBankSearch', renderOralBankView, 110);
+    function debouncedOralNotesSearch() {
+      debounceTask('oralNotesSearch', renderOralCompleteNotesView, 110);
     }
 
     function getTodayKey() {
@@ -9459,6 +9457,7 @@
           inputMode,
           quizDirectionMode,
           speechRate,
+          fsrsTargetRetention,
           activeSection,
           lessonSubMode
         }));
@@ -9527,6 +9526,10 @@
           if (btn) btn.textContent = labels[quizDirectionMode];
         }
         if (typeof p.speechRate === 'number') setAudioSpeed(p.speechRate, true);
+        if (typeof p.fsrsTargetRetention === 'number' && [0.85, 0.9, 0.95].includes(p.fsrsTargetRetention)) {
+          fsrsTargetRetention = p.fsrsTargetRetention;
+        }
+        updateFSRSRetentionButtons();
         if (p.lessonSubMode) lessonSubMode = p.lessonSubMode;
         if (p.activeSection && SECTION_META[p.activeSection]) activeSection = p.activeSection;
       } catch (e) {
@@ -9536,24 +9539,198 @@
     }
 
     function shuffleArray(arr) {
-      const copy = Array.isArray(arr) ? [...arr] : [];
-      for (let i = copy.length - 1; i > 0; i--) {
+      const a = Array.isArray(arr) ? [...arr] : [];
+      for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+        [a[i], a[j]] = [a[j], a[i]];
       }
-      return copy;
+      return a;
     }
 
-    function snapToDayBoundary(intervalDays) {
-      if (intervalDays < 1) {
-        return Date.now() + Math.round(intervalDays * 86400000);
+    function snapToDayBoundary(days) {
+      const now = Date.now();
+      if (!days || days < 1) {
+        return now + Math.round((days || 0) * 86400000);
       }
-      const target = new Date(Date.now() + Math.round(intervalDays) * 86400000);
-      target.setHours(4, 0, 0, 0);
-      return target.getTime();
+      const d = new Date(now + Math.round(days) * 86400000);
+      d.setHours(4, 0, 0, 0);
+      return d.getTime();
+    }
+
+    // ==================== FSRS-5 (FREE SPACED REPETITION SCHEDULER) ENGINE ====================
+    // Official FSRS-5 default 19-parameter weights (DSR: Difficulty, Stability, Retrievability)
+    const FSRS5_W = [
+      0.40255, 1.18385, 3.173, 15.69105,
+      7.1949, 0.5345, 1.4604, 0.0046,
+      1.54575, 0.1192, 1.01925, 1.9395,
+      0.11, 0.29605, 2.2698, 0.2315,
+      2.9898, 0.51655, 0.6621
+    ];
+    const FSRS_DECAY = -0.5;
+    const FSRS_FACTOR = 19 / 81; // Guarantees R(t = S, S) = 0.90
+
+    function fsrsClamp(val, min, max) {
+      return Math.min(max, Math.max(min, val));
+    }
+
+    function fsrsRetrievability(elapsedDays, stability) {
+      if (!stability || stability <= 0) return 0;
+      const t = Math.max(0, elapsedDays || 0);
+      return Math.pow(1 + FSRS_FACTOR * (t / stability), FSRS_DECAY);
+    }
+
+    function fsrsIntervalFromStability(stability, retention) {
+      const r = fsrsClamp(retention || 0.90, 0.70, 0.97);
+      const s = Math.max(0.05, stability || 0.1);
+      return (s / FSRS_FACTOR) * (Math.pow(r, 1 / FSRS_DECAY) - 1);
+    }
+
+    function migrateCardToFSRS5(st) {
+      if (!st || typeof st !== 'object') {
+        return { reps: 0, interval: 0, ease: 2.5, due: 0, lapses: 0, stability: 0, difficulty: 0, lastReview: 0 };
+      }
+      if (typeof st.stability === 'number' && typeof st.difficulty === 'number' && typeof st.lastReview === 'number') {
+        return st;
+      }
+      const reps = typeof st.reps === 'number' ? st.reps : 0;
+      const interval = typeof st.interval === 'number' ? st.interval : 0;
+      const ease = typeof st.ease === 'number' ? st.ease : 2.5;
+      const lapses = typeof st.lapses === 'number' ? st.lapses : 0;
+      const due = typeof st.due === 'number' ? st.due : 0;
+      const stability = reps > 0 ? Math.max(0.4, interval || 1) : 0;
+      const difficulty = reps > 0 ? Math.round(fsrsClamp(10 - (ease - 1.3) * 5.2, 1, 10) * 100) / 100 : 0;
+      const lastReview = (reps > 0 && due > 0) ? Math.max(0, due - Math.round((interval || 1) * 86400000)) : 0;
+      return {
+        ...st,
+        reps,
+        interval,
+        ease,
+        lapses,
+        due,
+        stability,
+        difficulty,
+        lastReview
+      };
+    }
+
+    function computeFSRS5(rawState, rating, applyFuzz = false) {
+      const st = migrateCardToFSRS5(rawState);
+      const now = Date.now();
+      let reps = st.reps || 0;
+      let lapses = st.lapses || 0;
+      let stability = st.stability || 0;
+      let difficulty = st.difficulty || 0;
+      const lastReview = st.lastReview || 0;
+      const isNew = !stability || stability <= 0 || !lastReview;
+      let interval = 1;
+
+      const initDifficulty = (g) => fsrsClamp(FSRS5_W[4] - Math.exp(FSRS5_W[5] * (g - 1)) + 1, 1, 10);
+      const initStability = (g) => Math.max(0.1, FSRS5_W[fsrsClamp(g - 1, 0, 3)]);
+
+      if (isNew) {
+        difficulty = initDifficulty(rating);
+        stability = initStability(rating);
+        if (rating === 1) {
+          reps = 0;
+          lapses += 1;
+          interval = 10 / 1440; // 10-minute learning step
+        } else if (rating === 2) {
+          reps = 1;
+          interval = Math.min(0.5, Math.max(0.25, fsrsIntervalFromStability(stability, fsrsTargetRetention)));
+        } else {
+          reps = 1;
+          interval = Math.max(1, fsrsIntervalFromStability(stability, fsrsTargetRetention));
+        }
+      } else {
+        const elapsedDays = Math.max(0, (now - lastReview) / 86400000);
+        const r = fsrsRetrievability(elapsedDays, stability);
+
+        // Linear damping + mean reversion prevents SM-2 "Ease Hell"
+        const deltaD = -FSRS5_W[6] * (rating - 3);
+        const dLinear = difficulty + deltaD * ((10 - difficulty) / 9);
+        const d0Easy = initDifficulty(4);
+        difficulty = fsrsClamp(FSRS5_W[7] * d0Easy + (1 - FSRS5_W[7]) * dLinear, 1, 10);
+
+        if (elapsedDays < 1) {
+          // FSRS-5 dedicated same-day review stability curve
+          stability = Math.max(0.1, stability * Math.exp(FSRS5_W[17] * (rating - 3 + FSRS5_W[18])));
+          if (rating === 1) {
+            reps = 0;
+            lapses += 1;
+            interval = 10 / 1440;
+          } else if (rating === 2) {
+            reps = Math.max(1, reps);
+            interval = Math.max(0.5, Math.min(1, fsrsIntervalFromStability(stability, fsrsTargetRetention)));
+          } else {
+            reps += 1;
+            interval = Math.max(1, fsrsIntervalFromStability(stability, fsrsTargetRetention));
+          }
+        } else if (rating === 1) {
+          // Post-lapse stability preserves partial memory trace
+          const sForget = FSRS5_W[11]
+            * Math.pow(difficulty, -FSRS5_W[12])
+            * (Math.pow(stability + 1, FSRS5_W[13]) - 1)
+            * Math.exp(FSRS5_W[14] * (1 - r));
+          stability = fsrsClamp(sForget, 0.1, stability);
+          reps = 0;
+          lapses += 1;
+          interval = 10 / 1440;
+        } else {
+          const hardPenalty = rating === 2 ? FSRS5_W[15] : 1;
+          const easyBonus = rating === 4 ? FSRS5_W[16] : 1;
+          const growth = Math.exp(FSRS5_W[8])
+            * (11 - difficulty)
+            * Math.pow(stability, -FSRS5_W[9])
+            * (Math.exp(FSRS5_W[10] * (1 - r)) - 1)
+            * hardPenalty
+            * easyBonus;
+          stability = Math.max(0.1, stability * (1 + Math.max(0, growth)));
+          reps += 1;
+          interval = Math.max(1, fsrsIntervalFromStability(stability, fsrsTargetRetention));
+        }
+      }
+
+      interval = Math.min(3650, interval);
+      if (applyFuzz && interval >= 2.5) {
+        const fuzz = 0.95 + Math.random() * 0.1;
+        interval = Math.round(interval * fuzz * 10) / 10;
+      } else if (interval >= 1) {
+        interval = Math.round(interval * 10) / 10;
+      }
+
+      const derivedEase = Math.round(fsrsClamp(3.0 - (difficulty - 1) * 0.18, 1.3, 2.8) * 100) / 100;
+      return {
+        reps,
+        interval,
+        ease: derivedEase,
+        lapses,
+        stability: Math.round(stability * 100) / 100,
+        difficulty: Math.round(difficulty * 100) / 100,
+        lastReview: now,
+        due: snapToDayBoundary(interval)
+      };
+    }
+
+    function updateFSRSRetentionButtons() {
+      document.querySelectorAll('.ret-opt-btn').forEach(btn => {
+        const val = parseFloat(btn.getAttribute('data-ret-opt') || '0.9');
+        const active = Math.abs(val - fsrsTargetRetention) < 0.005;
+        btn.className = active
+          ? 'ret-opt-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-[#4F46E5] shadow-2xs transition'
+          : 'ret-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition';
+      });
+    }
+
+    function setFSRSTargetRetention(val) {
+      fsrsTargetRetention = [0.85, 0.90, 0.95].includes(val) ? val : 0.90;
+      updateFSRSRetentionButtons();
+      saveStudyPreferences();
+      if (currentCard) renderCurrentSRSCard();
+      showAudioStatusNotice(`🧠 FSRS-5 target retention set to ${Math.round(fsrsTargetRetention * 100)}%`);
     }
 
     function loadSRSState() {
+      let migratedAny = false;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -9567,10 +9744,15 @@
         if (banner) banner.classList.remove('hidden');
       }
       VOCAB_CARDS.forEach(c => {
-        if (!srsData[c.id]) {
-          srsData[c.id] = { reps: 0, interval: 0, ease: 2.5, due: 0, lapses: 0 };
+        const existing = srsData[c.id];
+        if (!existing) {
+          srsData[c.id] = migrateCardToFSRS5(null);
+        } else if (typeof existing.stability !== 'number' || typeof existing.difficulty !== 'number') {
+          srsData[c.id] = migrateCardToFSRS5(existing);
+          migratedAny = true;
         }
       });
+      if (migratedAny) saveSRSState();
     }
 
     function saveSRSState() {
@@ -9580,37 +9762,6 @@
         const banner = document.getElementById('storage-warning-banner');
         if (banner) banner.classList.remove('hidden');
       }
-    }
-
-    function computeSM2(state, rating) {
-      let { reps, interval, ease, lapses } = { lapses: 0, ...state };
-      if (rating === 1) {
-        reps = 0;
-        interval = 10 / 1440; // 10-minute learning step
-        ease = Math.max(1.3, ease - 0.2);
-        lapses += 1;
-      } else if (rating === 2) {
-        reps = Math.max(1, reps);
-        interval = reps === 1 ? 0.5 : Math.max(1, interval * 1.2);
-        ease = Math.max(1.3, ease - 0.15);
-      } else if (rating === 3) {
-        if (reps === 0) interval = 1;
-        else if (reps === 1) interval = 3;
-        else interval = interval * ease;
-        reps += 1;
-      } else if (rating === 4) {
-        if (reps === 0) interval = 4;
-        else interval = interval * ease * 1.25;
-        reps += 1;
-        ease = Math.min(2.8, ease + 0.12);
-      }
-
-      if (interval >= 2) {
-        const fuzz = 0.95 + Math.random() * 0.1;
-        interval = Math.round(interval * fuzz * 10) / 10;
-      }
-
-      return { reps, interval, ease, lapses, due: snapToDayBoundary(interval) };
     }
 
     function formatInterval(days) {
@@ -9635,21 +9786,42 @@
     function isWeakCard(cardId) {
       const st = srsData[cardId];
       if (!st) return false;
-      return (st.lapses || 0) >= 1 || (st.ease && st.ease < 2.2);
+      return (st.lapses || 0) >= 1 || (st.difficulty && st.difficulty >= 7.5) || (!st.difficulty && st.ease && st.ease < 2.2);
     }
 
     function rebuildSRSQueue() {
       const now = Date.now();
       const scoped = getScopedCards();
-      let pool;
       if (weakOnlySession) {
-        pool = scoped.filter(c => isWeakCard(c.id));
+        const weakPool = scoped.filter(c => isWeakCard(c.id));
+        dueQueue = weakPool.sort((a, b) => {
+          const sa = srsData[a.id] || {};
+          const sb = srsData[b.id] || {};
+          const ra = sa.stability > 0 && sa.lastReview ? fsrsRetrievability((now - sa.lastReview) / 86400000, sa.stability) : 1;
+          const rb = sb.stability > 0 && sb.lastReview ? fsrsRetrievability((now - sb.lastReview) / 86400000, sb.stability) : 1;
+          return ra - rb;
+        });
       } else if (cramMode) {
-        pool = [...scoped];
+        dueQueue = shuffleArray([...scoped]);
       } else {
-        pool = scoped.filter(c => (srsData[c.id]?.due || 0) <= now);
+        const dueCards = scoped.filter(c => (srsData[c.id]?.due || 0) <= now);
+        const reviewedDue = [];
+        const newDue = [];
+        dueCards.forEach(c => {
+          const st = srsData[c.id];
+          if (st && st.stability > 0 && st.lastReview > 0) reviewedDue.push(c);
+          else newDue.push(c);
+        });
+        // Sort fading memories first by lowest FSRS-5 Retrievability R(t, S)
+        reviewedDue.sort((a, b) => {
+          const sa = srsData[a.id];
+          const sb = srsData[b.id];
+          const ra = fsrsRetrievability((now - sa.lastReview) / 86400000, sa.stability);
+          const rb = fsrsRetrievability((now - sb.lastReview) / 86400000, sb.stability);
+          return ra - rb;
+        });
+        dueQueue = [...reviewedDue, ...shuffleArray(newDue)];
       }
-      dueQueue = shuffleArray(pool);
       currentCard = dueQueue[0] || null;
       isFlipped = false;
       renderCurrentSRSCard();
@@ -9826,10 +9998,22 @@
 
       renderCustomCardNote();
 
-      const st = srsData[currentCard.id] || { reps: 0, interval: 0, ease: 2.5, due: Date.now(), lapses: 0 };
+      const st = migrateCardToFSRS5(srsData[currentCard.id]);
+      const fsrsBadge = document.getElementById('card-fsrs-badge');
+      if (fsrsBadge) {
+        if (st.stability > 0 && st.lastReview > 0) {
+          const elapsedDays = Math.max(0, (Date.now() - st.lastReview) / 86400000);
+          const rPct = Math.round(fsrsRetrievability(elapsedDays, st.stability) * 100);
+          const sLabel = st.stability < 1 ? `${Math.round(st.stability * 24)}h` : `${Math.round(st.stability * 10) / 10}d`;
+          fsrsBadge.textContent = `R ${rPct}% · S ${sLabel}`;
+          fsrsBadge.classList.remove('hidden');
+        } else {
+          fsrsBadge.classList.add('hidden');
+        }
+      }
       [1, 2, 3, 4].forEach(r => {
         const ivlEl = document.getElementById(`ivl-${r}`);
-        if (ivlEl) ivlEl.textContent = formatInterval(computeSM2(st, r).interval);
+        if (ivlEl) ivlEl.textContent = formatInterval(computeFSRS5(st, r, false).interval);
       });
 
       if (autoCardAudio && cardDirection === 'JP_EN') {
@@ -10008,7 +10192,7 @@
     function rateCard(rating) {
       if (!currentCard) return;
       playFeedbackSFX(rating >= 3 ? 'correct' : 'wrong');
-      const prevState = { ...(srsData[currentCard.id] || { reps: 0, interval: 0, ease: 2.5, due: Date.now(), lapses: 0 }) };
+      const prevState = { ...migrateCardToFSRS5(srsData[currentCard.id]) };
       const prevQueue = [...dueQueue];
       srsUndoStack.push({
         cardId: currentCard.id,
@@ -10017,7 +10201,7 @@
       });
       srsData[currentCard.id] = {
         ...prevState,
-        ...computeSM2(prevState, rating)
+        ...computeFSRS5(prevState, rating, true)
       };
       saveSRSState();
       recordDailyStudyAction();
@@ -10604,7 +10788,7 @@
           stopCounterTypingTimer();
           stopDialoguePlayback();
           if (subOral) subOral.classList.remove('hidden');
-          setOralSubMode(oralSubMode || 'sim');
+          setOralSubMode(oralSubMode || 'notes');
         } else if (sec === 'REVIEW') {
           stopTypingGameTimer();
           stopCounterTypingTimer();
@@ -14867,7 +15051,7 @@
           if (!imported || typeof imported !== 'object') throw new Error('Invalid format');
           VOCAB_CARDS.forEach(c => {
             if (imported[c.id] && typeof imported[c.id].reps === 'number') {
-              srsData[c.id] = imported[c.id];
+              srsData[c.id] = migrateCardToFSRS5(imported[c.id]);
             }
           });
           saveSRSState();
@@ -15716,8 +15900,8 @@
           const catNames = { list: 'Word List', srs: 'Cards', recall: 'Quiz', translate: 'Translate', cloze: 'Fill-in', qa: 'Q & A', typing: 'Typing Game' };
           pageName = catNames[categorySubMode] || 'Word List';
         } else if (activeSection === 'ORAL') {
-          const oralNames = { sim: 'Mock Simulator', bank: 'Question Bank', notes: 'Complete Notes', rules: 'Exam Rules' };
-          pageName = oralNames[oralSubMode] || 'Mock Simulator';
+          const oralNames = { notes: 'Notes & Question Bank', sim: 'Mock Simulator', rules: 'Exam Rules' };
+          pageName = oralNames[oralSubMode] || 'Notes & Question Bank';
         } else if (activeSection === 'REVIEW') {
           pageName = reviewSubMode === 'r111' ? '第1〜11課 期末総復習' : '第1〜5課 復習題';
         } else {
@@ -16419,14 +16603,15 @@
     }
 
     function setOralSubMode(mode) {
-      if ((routeLockState.level === 'page' || routeLockState.level === 'part') && routeLockState.tab && mode !== routeLockState.tab) {
+      let targetMode = mode === 'bank' ? 'notes' : (mode || 'notes');
+      if ((routeLockState.level === 'page' || routeLockState.level === 'part') && routeLockState.tab && targetMode !== routeLockState.tab) {
         return;
       }
-      oralSubMode = mode || 'sim';
+      oralSubMode = targetMode;
       hideAllMainViews();
       revealAnimatedView('view-oral');
 
-      const map = { sim: 'pill-oral-sim', bank: 'pill-oral-bank', notes: 'pill-oral-notes', rules: 'pill-oral-rules' };
+      const map = { notes: 'pill-oral-notes', sim: 'pill-oral-sim', rules: 'pill-oral-rules' };
       Object.entries(map).forEach(([k, id]) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -16435,14 +16620,14 @@
           ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white flex items-center gap-1.5'
           : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5';
         const badge = el.querySelector('span:last-child');
-        if (badge && k === 'sim') {
+        if (badge && k === 'notes') {
           badge.className = active
             ? 'px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold'
             : 'px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold';
         }
       });
 
-      ['oral-sim-view', 'oral-bank-view', 'oral-notes-view', 'oral-rules-view'].forEach(id => {
+      ['oral-notes-view', 'oral-sim-view', 'oral-rules-view'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -16451,15 +16636,12 @@
         revealAnimatedView('oral-sim-view');
         if (!oralSimQueue.length) startOralSimQueue();
         else renderOralSimQuestion();
-      } else if (oralSubMode === 'bank') {
-        revealAnimatedView('oral-bank-view');
-        renderOralBankView();
-      } else if (oralSubMode === 'notes') {
-        revealAnimatedView('oral-notes-view');
-        renderOralCompleteNotesView();
-      } else {
+      } else if (oralSubMode === 'rules') {
         revealAnimatedView('oral-rules-view');
         renderOralRulesView();
+      } else {
+        revealAnimatedView('oral-notes-view');
+        renderOralCompleteNotesView();
       }
     }
 
@@ -16667,60 +16849,8 @@
     function toggleOralBankHideAnswers() {
       oralBankHideAnswers = !oralBankHideAnswers;
       const btn = document.getElementById('btn-oral-hide-ans');
-      if (btn) btn.textContent = oralBankHideAnswers ? '👁️ Show Model Answers' : '🙈 Hide Model Answers';
-      renderOralBankView();
-    }
-
-    function renderOralBankView() {
-      const box = document.getElementById('oral-bank-list');
-      if (!box) return;
-      const q = (document.getElementById('oral-bank-search')?.value || '').trim().toLowerCase();
-      const filtered = ORAL_EXAM_QUESTIONS.filter(item => {
-        if (!q) return true;
-        const blob = [
-          item.num, item.topicLabel, item.q, item.en, item.zh,
-          ...(item.branches || []).map(b => `${b.a} ${(b.followUps || []).map(f => `${f.q} ${f.a}`).join(' ')}`)
-        ].join(' ').toLowerCase();
-        return blob.includes(q);
-      });
-
-      const maskCls = oralBankHideAnswers ? 'blur-sm select-none cursor-pointer transition-all duration-200' : '';
-      const maskAttr = oralBankHideAnswers ? 'onclick="this.classList.remove(\'blur-sm\',\'select-none\',\'cursor-pointer\')"' : '';
-
-      box.innerHTML = filtered.map(item => {
-        const speakQ = item.q.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
-        return `
-          <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-4 sm:p-5 space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="space-y-1 min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2 py-0.5 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold">Q${item.num}</span>
-                  <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold">${item.topicLabel}</span>
-                </div>
-                <p class="font-jp text-sm sm:text-base font-extrabold text-slate-900 leading-loose">${annotateJapaneseText(item.q)}</p>
-                <p class="text-xs text-slate-500">${item.en} • ${item.zh}</p>
-              </div>
-              <button type="button" onclick="speakJapanese('${speakQ}')" class="shrink-0 p-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold" title="Listen">🔊</button>
-            </div>
-            <div ${maskAttr} class="${maskCls} space-y-2 pt-2 border-t border-slate-100">
-              ${(item.branches || []).map(b => `
-                <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                  <div class="flex items-start justify-between gap-2">
-                    <p class="font-jp text-xs sm:text-sm font-bold text-slate-800"><span class="text-sky-700 font-extrabold mr-1">[${b.label}]</span> ${annotateJapaneseText(b.a)}</p>
-                    <button type="button" onclick="event.stopPropagation(); speakJapanese('${b.a.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'")}')" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-[11px]">🔊</button>
-                  </div>
-                  ${(b.followUps || []).map(f => `
-                    <div class="pl-3 border-l-2 border-indigo-200 space-y-0.5 text-xs">
-                      <p class="font-jp font-bold text-indigo-700">→ Q: ${annotateJapaneseText(f.q)}</p>
-                      <p class="font-jp font-semibold text-emerald-800">→ A: ${annotateJapaneseText(f.a)}</p>
-                    </div>
-                  `).join('')}
-                </div>
-              `).join('')}
-            </div>
-          </article>
-        `;
-      }).join('') || `<div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-xs text-slate-400">No matching oral questions found.</div>`;
+      if (btn) btn.textContent = oralBankHideAnswers ? '👁️ Show Answers' : '🙈 Hide Answers';
+      renderOralCompleteNotesView();
     }
 
     function renderOralRulesView() {
@@ -16963,6 +17093,10 @@
       const box = document.getElementById('oral-notes-content');
       if (!box) return;
 
+      const rawQ = (document.getElementById('oral-notes-search')?.value || '').trim().toLowerCase();
+      const maskCls = oralBankHideAnswers ? 'blur-sm select-none cursor-pointer transition-all duration-200' : '';
+      const maskAttr = oralBankHideAnswers ? 'onclick="this.classList.remove(\'blur-sm\',\'select-none\',\'cursor-pointer\')" title="Click to reveal answer"' : '';
+
       const topicGroups = [
         { key: 'INTRO', title: 'Part 1 — Self-Introduction & Study Routine (★1–★2, Q1–Q8)' },
         { key: 'ROUTINE', title: 'Part 2 — Daily Schedule, Meals & Canteen (Q9–Q16)' },
@@ -16985,7 +17119,7 @@
                       <p class="font-jp text-indigo-800 font-bold leading-relaxed">→ Q: ${annotateEditorText(f.q)}</p>
                       ${f.en ? `<p class="text-[11px] text-slate-400 pl-5">${f.en}</p>` : ''}
                     </div>
-                    <button type="button" onclick="speakJapanese('${fSpeakQ}')" class="shrink-0 px-1.5 py-0.5 rounded bg-indigo-50 text-[#4F46E5] text-[10px]">🔊</button>
+                    <button type="button" onclick="event.stopPropagation(); speakJapanese('${fSpeakQ}')" class="shrink-0 px-1.5 py-0.5 rounded bg-indigo-50 text-[#4F46E5] text-[10px]">🔊</button>
                   </div>
                   <div class="pl-3 space-y-0.5">
                     ${fAnsLines.map((line, lIdx) => `
@@ -16999,7 +17133,7 @@
         `;
       };
 
-      const vocabBankHtml = `
+      const vocabBankHtml = rawQ ? '' : `
         <article data-oral-part="VOCAB" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Core Vocabulary &amp; Oral Exam Phrases (基本単語・口試常用表現)</h4>
@@ -17028,115 +17162,124 @@
         </article>
       `;
 
-      box.innerHTML = `
-        ${vocabBankHtml}
+      const renderedGroupsHtml = topicGroups.map(grp => {
+        const items = ORAL_EXAM_QUESTIONS.filter(q => {
+          if (q.topic !== grp.key) return false;
+          if (!rawQ) return true;
+          const myAns = ORAL_PERSONAL_NOTES[q.id] || '';
+          const blob = [
+            q.num, `q${q.num}`, q.topicLabel, q.q, q.en, q.zh, myAns,
+            ...(q.branches || []).map(b => `${b.a} ${(b.followUps || []).map(f => `${f.q} ${f.a} ${f.en || ''}`).join(' ')}`)
+          ].join(' ').toLowerCase();
+          return blob.includes(rawQ);
+        });
+        if (!items.length) return '';
 
-        ${topicGroups.map(grp => {
-          const items = ORAL_EXAM_QUESTIONS.filter(q => q.topic === grp.key);
-          return `
-            <article data-oral-part="${grp.key}" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
-              <h4 class="text-xs sm:text-sm font-extrabold text-sky-800 border-b border-slate-100 pb-2">${grp.title}</h4>
-              <div class="space-y-2.5">
-                ${items.map(item => {
-                  let personalQ = item.q.replace(/〜さん/g, 'オさん');
-                  if (item.id === '18') personalQ = personalQ.replace(/^Xは/, '新亜書院の食堂は');
-                  const myAns = (ORAL_PERSONAL_NOTES[item.id] || '').trim();
-                  const hasPersonal = myAns.length > 0;
-                  const speakQ = personalQ.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
-                  const branches = item.branches || [];
+        return `
+          <article data-oral-part="${grp.key}" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
+            <h4 class="text-xs sm:text-sm font-extrabold text-sky-800 border-b border-slate-100 pb-2">${grp.title}</h4>
+            <div class="space-y-2.5">
+              ${items.map(item => {
+                let personalQ = item.q.replace(/〜さん/g, 'オさん');
+                if (item.id === '18') personalQ = personalQ.replace(/^Xは/, '新亜書院の食堂は');
+                const myAns = (ORAL_PERSONAL_NOTES[item.id] || '').trim();
+                const hasPersonal = myAns.length > 0;
+                const speakQ = personalQ.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+                const branches = item.branches || [];
 
-                  let answerBlockHtml = '';
-                  if (hasPersonal) {
-                    const ansLines = splitOralAnswerLines(myAns);
-                    const transArr = ORAL_PERSONAL_TRANS[item.id] || [];
-                    const matchedBranch = branches.find(b =>
-                      (myAns.startsWith('はい') || myAns.startsWith('ええ')) ? /A1|Yes/i.test(b.label)
-                      : myAns.startsWith('いいえ') ? /A2|No/i.test(b.label)
-                      : false
-                    ) || (branches.length === 1 ? branches[0] : null);
-                    const personalFollowUps = matchedBranch?.followUps || [];
+                let answerBlockHtml = '';
+                if (hasPersonal) {
+                  const ansLines = splitOralAnswerLines(myAns);
+                  const transArr = ORAL_PERSONAL_TRANS[item.id] || [];
+                  const matchedBranch = branches.find(b =>
+                    (myAns.startsWith('はい') || myAns.startsWith('ええ')) ? /A1|Yes/i.test(b.label)
+                    : myAns.startsWith('いいえ') ? /A2|No/i.test(b.label)
+                    : false
+                  ) || (branches.length === 1 ? branches[0] : null);
+                  const personalFollowUps = matchedBranch?.followUps || [];
 
-                    answerBlockHtml = `
-                      <div class="p-3 rounded-xl bg-white border border-slate-200/80 space-y-2">
-                        <div class="space-y-1.5">
-                          ${ansLines.map((line, lIdx) => {
-                            const speakLine = line.replace(/〜/g, '').replace(/'/g, "\\'");
-                            const dimTrans = transArr[lIdx] || (lIdx === 0 ? transArr[0] : '');
-                            return `
-                              <div class="flex items-start justify-between gap-2 ${lIdx > 0 ? 'pt-1.5 border-t border-slate-100' : ''}">
-                                <div class="min-w-0 flex-1 space-y-0.5">
-                                  <p class="font-jp text-sm sm:text-base font-extrabold text-slate-900 leading-loose">${annotateEditorText(line)}</p>
-                                  ${dimTrans ? `<p class="text-[11px] text-slate-400">${dimTrans}</p>` : ''}
-                                </div>
-                                <button type="button" onclick="speakJapanese('${speakLine}')" class="shrink-0 p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs" title="Listen">🔊</button>
-                              </div>
-                            `;
-                          }).join('')}
-                        </div>
-                        ${renderFollowUpsHtml(personalFollowUps)}
-                      </div>
-                    `;
-                  } else {
-                    answerBlockHtml = `
-                      <div class="space-y-2">
-                        ${branches.map((b, bIdx) => {
-                          const { badge, suffix } = parseOralBranchLabel(b.label);
-                          const ansLines = splitOralAnswerLines(b.a);
-                          const dimTrans = ORAL_BRANCH_TRANS[`${item.id}_${bIdx}`] || '';
-                          const fUps = b.followUps || [];
+                  answerBlockHtml = `
+                    <div ${maskAttr} class="${maskCls} p-3 rounded-xl bg-white border border-slate-200/80 space-y-2">
+                      <div class="space-y-1.5">
+                        ${ansLines.map((line, lIdx) => {
+                          const speakLine = line.replace(/〜/g, '').replace(/'/g, "\\'");
+                          const dimTrans = transArr[lIdx] || (lIdx === 0 ? transArr[0] : '');
                           return `
-                            <div class="p-3 rounded-xl bg-white border border-slate-200/80 space-y-2">
-                              <div class="space-y-1.5">
-                                ${ansLines.map((line, lIdx) => {
-                                  const speakLine = line.replace(/〜/g, '').replace(/'/g, "\\'");
-                                  const isLast = lIdx === ansLines.length - 1;
-                                  return `
-                                    <div class="flex items-start justify-between gap-2 ${lIdx > 0 ? 'pt-1.5 border-t border-slate-100' : ''}">
-                                      <div class="min-w-0 flex-1 space-y-0.5">
-                                        <div class="flex items-baseline gap-2 flex-wrap">
-                                          ${lIdx === 0 && badge ? `<span class="shrink-0 px-1.5 py-0.5 rounded-md bg-sky-50 border border-sky-200/80 text-sky-800 text-[10px] font-extrabold">${badge}</span>` : ''}
-                                          <span class="font-jp text-xs sm:text-sm font-bold text-slate-800 leading-loose">${annotateEditorText(line)}</span>
-                                          ${isLast && suffix ? `<span class="text-[11px] font-semibold text-slate-400">(${suffix})</span>` : ''}
-                                        </div>
-                                        ${isLast && dimTrans ? `<p class="text-[11px] text-slate-400">${dimTrans}</p>` : ''}
-                                        ${isLast && b.note ? `<p class="text-[11px] text-amber-800 font-semibold">💡 ${b.note}</p>` : ''}
-                                      </div>
-                                      <button type="button" onclick="speakJapanese('${speakLine}')" class="shrink-0 p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs" title="Listen">🔊</button>
-                                    </div>
-                                  `;
-                                }).join('')}
+                            <div class="flex items-start justify-between gap-2 ${lIdx > 0 ? 'pt-1.5 border-t border-slate-100' : ''}">
+                              <div class="min-w-0 flex-1 space-y-0.5">
+                                <p class="font-jp text-sm sm:text-base font-extrabold text-slate-900 leading-loose">${annotateEditorText(line)}</p>
+                                ${dimTrans ? `<p class="text-[11px] text-slate-400">${dimTrans}</p>` : ''}
                               </div>
-                              ${renderFollowUpsHtml(fUps)}
+                              <button type="button" onclick="event.stopPropagation(); speakJapanese('${speakLine}')" class="shrink-0 p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs" title="Listen">🔊</button>
                             </div>
                           `;
                         }).join('')}
                       </div>
-                    `;
-                  }
-
-                  return `
-                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
-                      <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0 flex-1 space-y-0.5">
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-extrabold">Q${item.num}</span>
-                            <span class="text-[11px] font-bold text-slate-500">${item.topicLabel}</span>
-                          </div>
-                          <p class="font-jp text-sm sm:text-base font-extrabold text-slate-900 leading-loose">${annotateEditorText(personalQ)}</p>
-                          <p class="text-[11px] text-slate-500">${item.en} • ${item.zh}</p>
-                        </div>
-                        <button type="button" onclick="speakJapanese('${speakQ}')" class="shrink-0 p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-sky-50 text-sky-700 text-xs" title="Listen to Question">🔊</button>
-                      </div>
-
-                      ${answerBlockHtml}
+                      ${renderFollowUpsHtml(personalFollowUps)}
                     </div>
                   `;
-                }).join('')}
-              </div>
-            </article>
-          `;
-        }).join('')}
-      `;
+                } else {
+                  answerBlockHtml = `
+                    <div ${maskAttr} class="${maskCls} space-y-2">
+                      ${branches.map((b, bIdx) => {
+                        const { badge, suffix } = parseOralBranchLabel(b.label);
+                        const ansLines = splitOralAnswerLines(b.a);
+                        const dimTrans = ORAL_BRANCH_TRANS[`${item.id}_${bIdx}`] || '';
+                        const fUps = b.followUps || [];
+                        return `
+                          <div class="p-3 rounded-xl bg-white border border-slate-200/80 space-y-2">
+                            <div class="space-y-1.5">
+                              ${ansLines.map((line, lIdx) => {
+                                const speakLine = line.replace(/〜/g, '').replace(/'/g, "\\'");
+                                const isLast = lIdx === ansLines.length - 1;
+                                return `
+                                  <div class="flex items-start justify-between gap-2 ${lIdx > 0 ? 'pt-1.5 border-t border-slate-100' : ''}">
+                                    <div class="min-w-0 flex-1 space-y-0.5">
+                                      <div class="flex items-baseline gap-2 flex-wrap">
+                                        ${lIdx === 0 && badge ? `<span class="shrink-0 px-1.5 py-0.5 rounded-md bg-sky-50 border border-sky-200/80 text-sky-800 text-[10px] font-extrabold">${badge}</span>` : ''}
+                                        <span class="font-jp text-xs sm:text-sm font-bold text-slate-800 leading-loose">${annotateEditorText(line)}</span>
+                                        ${isLast && suffix ? `<span class="text-[11px] font-semibold text-slate-400">(${suffix})</span>` : ''}
+                                      </div>
+                                      ${isLast && dimTrans ? `<p class="text-[11px] text-slate-400">${dimTrans}</p>` : ''}
+                                      ${isLast && b.note ? `<p class="text-[11px] text-amber-800 font-semibold">💡 ${b.note}</p>` : ''}
+                                    </div>
+                                    <button type="button" onclick="event.stopPropagation(); speakJapanese('${speakLine}')" class="shrink-0 p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs" title="Listen">🔊</button>
+                                  </div>
+                                `;
+                              }).join('')}
+                            </div>
+                            ${renderFollowUpsHtml(fUps)}
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  `;
+                }
+
+                return `
+                  <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0 flex-1 space-y-0.5">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-extrabold">Q${item.num}</span>
+                          <span class="text-[11px] font-bold text-slate-500">${item.topicLabel}</span>
+                        </div>
+                        <p class="font-jp text-sm sm:text-base font-extrabold text-slate-900 leading-loose">${annotateEditorText(personalQ)}</p>
+                        <p class="text-[11px] text-slate-500">${item.en} • ${item.zh}</p>
+                      </div>
+                      <button type="button" onclick="speakJapanese('${speakQ}')" class="shrink-0 p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-sky-50 text-sky-700 text-xs" title="Listen to Question">🔊</button>
+                    </div>
+
+                    ${answerBlockHtml}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      box.innerHTML = vocabBankHtml + (renderedGroupsHtml || `<div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-xs text-slate-400">No matching oral questions found.</div>`);
     }
 
     // =========================================================================
@@ -18340,7 +18483,7 @@
       if (sec === 'KANAKANJI') return ['chart', 'lookalike', 'kanji', 'typing'];
       if (sec === 'COUNTERS') return ['matrix', 'deck', 'srs', 'drill', 'typing'];
       if (sec === 'CATEGORIES') return ['list', 'srs', 'recall', 'translate', 'cloze', 'qa', 'typing'];
-      if (sec === 'ORAL') return ['sim', 'bank', 'notes', 'rules'];
+      if (sec === 'ORAL') return ['notes', 'sim', 'rules'];
       if (sec === 'REVIEW') return ['r15', 'r111'];
       if (sec === 'EDITOR') return [];
       return ['notes', 'dialogue', 'srs', 'recall', 'cloze', 'pattern', 'translate', 'qa', 'deck'];
@@ -18510,8 +18653,9 @@
 
       const targetSec = parsed.section || activeSection || 'ALL';
       const validTabs = getValidTabsForSection(targetSec);
-      const targetTab = (parsed.tab && validTabs.includes(parsed.tab))
-        ? parsed.tab
+      const normalizedTab = (targetSec === 'ORAL' && parsed.tab === 'bank') ? 'notes' : parsed.tab;
+      const targetTab = (normalizedTab && validTabs.includes(normalizedTab))
+        ? normalizedTab
         : (validTabs[0] || '');
 
       // Pre-set sub-mode before switching section
