@@ -605,6 +605,29 @@
     html.dark .typing-char-cursor {
       border-bottom-color: #818CF8;
     }
+    /* ==================== DIRECT LINK ISOLATED / LOCKED MODES ==================== */
+    html.lock-section #curriculum-bar,
+    html.lock-section #btn-global-search,
+    html.lock-section .chapter-pager-bar,
+    html.lock-section #pop-chapter-breakdown-wrap,
+    html.lock-section .hide-when-locked {
+      display: none !important;
+    }
+    html.lock-page nav[aria-label="Study Mode"],
+    html.lock-page #category-practice-context-bar,
+    html.lock-page #pop-jump-btn,
+    html.lock-page .cross-page-btn,
+    html.lock-page #btn-empty-to-quiz,
+    html.lock-page #pop-quick-study-bar {
+      display: none !important;
+    }
+    html.lock-part #oral-topic-pills,
+    html.lock-part #counter-filter-bar,
+    html.lock-part #cat-vocab-pills,
+    html.lock-part #rev-range-bar,
+    html.lock-part #counter-sheet-controls {
+      display: none !important;
+    }
     /* Tailwind v4 utility equivalents for Tailwind v3 CDN compatibility */
     .shadow-2xs {
       box-shadow: 0 1px 1px 0 rgba(15, 23, 42, 0.04);
@@ -713,7 +736,7 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-1.5">
+              <div id="pop-quick-study-bar" class="grid grid-cols-2 gap-1.5">
                 <button type="button" onclick="launchDueSessionFromPopover()" class="py-1.5 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[#4F46E5] text-[11px] font-extrabold transition">
                   📅 Study Due
                 </button>
@@ -722,7 +745,7 @@
                 </button>
               </div>
 
-              <div class="space-y-1.5 border-t border-slate-100 pt-2">
+              <div id="pop-chapter-breakdown-wrap" class="space-y-1.5 border-t border-slate-100 pt-2">
                 <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Chapter Breakdown (Click to Jump)</p>
                 <div id="pop-chapter-breakdown" class="max-h-48 overflow-y-auto space-y-1.5 pr-1"></div>
               </div>
@@ -785,6 +808,10 @@
 
               <!-- Backup & Reset -->
               <div class="space-y-1">
+                <button type="button" onclick="closeSettingsMenu(); openDirectLinkModal();" class="hide-when-locked w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-indigo-50 text-xs font-semibold text-slate-700 hover:text-[#4F46E5] flex items-center justify-between">
+                  <span>🔗 Direct / Locked Link...</span>
+                  <span class="text-[10px] font-mono text-slate-400">URL</span>
+                </button>
                 <button type="button" onclick="exportSRSProgress()" class="w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-indigo-50 text-xs font-semibold text-slate-700 hover:text-[#4F46E5] flex items-center justify-between">
                   <span>📤 Export Backup</span>
                   <span class="text-[10px] font-mono text-slate-400">.json</span>
@@ -1850,7 +1877,7 @@
       <div id="counter-matrix-view" class="hidden max-w-5xl mx-auto space-y-5">
 
         <!-- Sticky Search, Legend & Quick-Jump Control Card -->
-        <div class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-4">
+        <div id="counter-sheet-controls" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
@@ -2255,64 +2282,116 @@
           <span id="pop-pos" class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">名詞</span>
         </div>
         <h4 id="pop-jp" class="font-jp text-xl font-extrabold text-slate-900 mt-1.5 leading-snug"><ruby>単語<rt>たんご</rt></ruby></h4>
-        <p id="pop-romaji" class="text-xs font-mono font-semibold text-indigo-600 mt-0.5 truncate">tango</p>
+        <p id="pop-romaji" class="text-[11px] font-mono font-semibold text-indigo-600">tango</p>
       </div>
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" id="pop-audio-btn" class="p-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition" title="Pronounce word">🔊</button>
-        <button type="button" id="pop-jump-btn" class="px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white text-[10px] font-bold transition" title="Open in Flashcards">Card →</button>
+        <button type="button" id="pop-audio-btn" class="p-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition" title="Listen">🔊</button>
+        <button type="button" id="pop-jump-btn" class="px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-[#4F46E5] text-slate-700 hover:text-white text-[11px] font-extrabold transition" title="Open in Flashcards">Card →</button>
       </div>
     </div>
 
-    <div class="border-t border-slate-100 pt-1.5">
-      <p id="pop-en" class="text-xs font-extrabold text-slate-800">English meaning</p>
-      <p id="pop-zh" class="text-[11px] font-semibold text-slate-500">中文意思</p>
+    <div class="space-y-0.5 border-t border-slate-100 pt-2">
+      <p id="pop-en" class="text-xs font-extrabold text-slate-800 leading-snug"></p>
+      <p id="pop-zh" class="text-[11px] font-semibold text-slate-500"></p>
     </div>
 
-    <p id="pop-mnemonic" class="text-[11px] text-indigo-950 bg-indigo-50/70 border border-indigo-100 rounded-xl p-2 leading-relaxed">
-      🧠 Memory hook
-    </p>
+    <p id="pop-mnemonic" class="text-[11px] text-slate-600 leading-relaxed"></p>
+    <p id="pop-confusable" class="hidden text-[11px] text-rose-800 bg-rose-50 border border-rose-200/80 rounded-xl px-2.5 py-1.5 leading-relaxed font-semibold"></p>
+    <p id="pop-kanji-trap" class="hidden text-[11px] text-amber-900 bg-amber-50 border border-amber-200/80 rounded-xl px-2.5 py-1.5 leading-relaxed font-semibold"></p>
 
-    <p id="pop-confusable" class="hidden text-[11px] text-rose-950 bg-rose-50 border border-rose-200/80 rounded-xl p-2 leading-snug">
-      ⚡ Confusable contrast
-    </p>
-
-    <div id="pop-example-box" class="hidden text-[11px] bg-slate-50 border border-slate-200/80 rounded-xl p-2 space-y-0.5">
-      <div class="flex items-start justify-between gap-1.5">
-        <p id="pop-example-jp" class="font-jp font-bold text-slate-800 leading-relaxed"></p>
-        <button type="button" id="pop-example-audio-btn" class="shrink-0 px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-[10px]" title="Listen to example">🔊</button>
+    <div id="pop-example-box" class="hidden rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 flex items-start justify-between gap-2">
+      <div class="min-w-0 flex-1 space-y-0.5">
+        <p id="pop-example-jp" class="font-jp text-xs font-bold text-slate-800 leading-relaxed"></p>
+        <p id="pop-example-en" class="text-[11px] text-slate-500"></p>
       </div>
-      <p id="pop-example-en" class="text-[10px] text-slate-500"></p>
+      <button type="button" id="pop-example-audio-btn" class="shrink-0 p-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-[11px]" title="Listen example">🔊</button>
     </div>
-
-    <p id="pop-kanji-trap" class="hidden text-[11px] text-amber-950 bg-amber-50 border border-amber-200/80 rounded-xl p-2 leading-snug">
-      ⚠️ Kanji stroke alert
-    </p>
   </div>
 
   <!-- ==================== GLOBAL DICTIONARY & KNOWLEDGE SEARCH MODAL ==================== -->
   <div id="global-search-modal" onclick="if(event.target===this) closeGlobalSearchModal();" class="hidden animate-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 pt-10 sm:pt-16">
-    <div id="global-search-dialog" class="animate-modal bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[82vh]">
-      <div class="p-4 border-b border-slate-100 space-y-3">
+    <div class="animate-modal bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[82vh]">
+      <div class="p-4 sm:p-5 border-b border-slate-100 space-y-3">
         <div class="flex items-center gap-2">
-          <span class="text-base pl-1">🔍</span>
-          <input id="global-search-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="debouncedGlobalSearch()" placeholder="Search Japanese, kana, romaji (juu/jyu), English, Chinese, grammar, counters..." class="flex-1 bg-transparent text-sm sm:text-base font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none" />
-          <button type="button" onclick="closeGlobalSearchModal()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">Esc</button>
+          <span class="text-base">🔍</span>
+          <input id="global-search-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="debouncedGlobalSearch()" placeholder="Search Kanji, Hiragana, Romaji, English, or Chinese..." class="flex-1 bg-transparent text-sm sm:text-base font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none" />
+          <span id="global-search-count" class="text-[11px] font-mono font-bold text-slate-400 shrink-0"></span>
+          <button type="button" onclick="closeGlobalSearchModal()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">Esc</button>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5" id="global-search-filters">
-            <button type="button" data-gsf="ALL" onclick="setGlobalSearchFilter('ALL')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#4F46E5] text-white">All</button>
-            <button type="button" data-gsf="CHAPTER" id="gsf-chapter-pill" onclick="setGlobalSearchFilter('CHAPTER')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">📖 Current Chapter</button>
-            <button type="button" data-gsf="PAGE" id="gsf-page-pill" onclick="setGlobalSearchFilter('PAGE')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">📄 Current Page</button>
-            <span class="text-slate-200 select-none">|</span>
-            <button type="button" data-gsf="WORDS" onclick="setGlobalSearchFilter('WORDS')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Words &amp; Phrases</button>
-            <button type="button" data-gsf="NOTES" onclick="setGlobalSearchFilter('NOTES')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Grammar &amp; Notes</button>
-            <button type="button" data-gsf="DIALOGUES" onclick="setGlobalSearchFilter('DIALOGUES')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Dialogues</button>
-            <button type="button" data-gsf="COUNTERS" onclick="setGlobalSearchFilter('COUNTERS')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Counters &amp; Time</button>
-          </div>
-          <span id="global-search-count" class="text-[11px] font-mono font-bold text-slate-400">0 results</span>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-gsf="ALL" onclick="setGlobalSearchFilter('ALL')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#4F46E5] text-white">All</button>
+          <button type="button" id="gsf-chapter-pill" data-gsf="CHAPTER" onclick="setGlobalSearchFilter('CHAPTER')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">📖 All Chapters</button>
+          <button type="button" id="gsf-page-pill" data-gsf="PAGE" onclick="setGlobalSearchFilter('PAGE')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">📄 Notes</button>
+          <button type="button" data-gsf="WORDS" onclick="setGlobalSearchFilter('WORDS')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Words</button>
+          <button type="button" data-gsf="NOTES" onclick="setGlobalSearchFilter('NOTES')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Notes</button>
+          <button type="button" data-gsf="DIALOGUES" onclick="setGlobalSearchFilter('DIALOGUES')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Dialogues</button>
+          <button type="button" data-gsf="COUNTERS" onclick="setGlobalSearchFilter('COUNTERS')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Counters</button>
         </div>
       </div>
-      <div id="global-search-results" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2"></div>
+
+      <div id="global-search-results" class="p-3 sm:p-4 overflow-y-auto space-y-2 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== DIRECT & LOCKED LINK BUILDER MODAL ==================== -->
+  <div id="direct-link-modal" onclick="if(event.target===this) closeDirectLinkModal();" class="hidden animate-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="animate-modal bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">🔗 Direct &amp; Locked Link Builder</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Generate a shareable URL for this page, or lock it so other pages &amp; controls are hidden.</p>
+        </div>
+        <button type="button" onclick="closeDirectLinkModal()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Current Target Summary -->
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-slate-600">Target: <strong id="dl-target-summary" class="text-[#4F46E5]">ALL • notes</strong></span>
+          <span class="text-[10px] font-mono text-slate-400">Supports ?query &amp; #hash</span>
+        </div>
+
+        <!-- Optional Sub-Section Picker -->
+        <div id="dl-part-wrap" class="space-y-1">
+          <label for="dl-part-select" class="block text-[11px] font-extrabold text-slate-600">Sub-Section (Optional)</label>
+          <select id="dl-part-select" onchange="updateDirectLinkPreview()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#4F46E5]"></select>
+        </div>
+
+        <!-- Lock Variant Selector -->
+        <div class="space-y-1.5">
+          <span class="block text-[11px] font-extrabold text-slate-600">Access Variant</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-dllock="none" onclick="setDirectLinkLockMode('none')" class="dl-lock-btn p-2.5 rounded-2xl border-2 border-[#4F46E5] bg-indigo-50 text-left transition">
+              <div class="text-xs font-extrabold text-[#4F46E5]">🔓 Normal Direct Link</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Opens here; full navigation kept</div>
+            </button>
+            <button type="button" data-dllock="section" onclick="setDirectLinkLockMode('section')" class="dl-lock-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-left hover:bg-indigo-50/50 transition">
+              <div class="text-xs font-extrabold text-slate-800">🔒 Section Only</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Hides other chapters &amp; search</div>
+            </button>
+            <button type="button" data-dllock="page" onclick="setDirectLinkLockMode('page')" class="dl-lock-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-left hover:bg-indigo-50/50 transition">
+              <div class="text-xs font-extrabold text-slate-800">🔐 Page Only</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Removes all other tabs &amp; pages</div>
+            </button>
+            <button type="button" data-dllock="part" id="dl-lock-part-btn" onclick="setDirectLinkLockMode('part')" class="dl-lock-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-left hover:bg-indigo-50/50 disabled:opacity-40 disabled:pointer-events-none transition">
+              <div class="text-xs font-extrabold text-slate-800">🎯 Sub-Section Only</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Shows only the chosen part</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Generated URL Output -->
+        <div class="space-y-1">
+          <label for="dl-url-output" class="block text-[11px] font-extrabold text-slate-600">Generated Direct Link</label>
+          <input id="dl-url-output" type="text" readonly onclick="this.select()" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 font-mono text-[11px] font-semibold text-slate-700 focus:outline-none focus:border-[#4F46E5]" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="copyDirectLinkUrl()" class="py-2.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-extrabold transition">📋 Copy Link</button>
+        <button type="button" onclick="previewDirectLinkHere()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">👁️ Preview Here</button>
+      </div>
     </div>
   </div>
 
@@ -9239,6 +9318,8 @@
     let cramMode = false;
     let speechRate = 1.0;
     let isRestoringPrefs = false;
+    let routeLockState = { level: 'none', section: null, tab: null, part: null };
+    let directLinkModalLockMode = 'none';
 
     let dueQueue = [];
     let currentCard = null;
@@ -9366,7 +9447,7 @@
     }
 
     function saveStudyPreferences() {
-      if (isRestoringPrefs) return;
+      if (isRestoringPrefs || routeLockState.level !== 'none') return;
       try {
         localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({
           showFurigana,
@@ -9955,6 +10036,12 @@
     function jumpToFlashcardById(cardId) {
       const target = VOCAB_CARDS.find(c => c.id === cardId);
       if (!target) return;
+      if ((routeLockState.level === 'page' || routeLockState.level === 'part') && routeLockState.tab !== 'srs') {
+        return;
+      }
+      if (routeLockState.level === 'section' && routeLockState.section !== 'ALL' && routeLockState.section !== target.lesson && routeLockState.section !== 'COUNTERS' && routeLockState.section !== 'CATEGORIES') {
+        return;
+      }
       hideGlossPopover();
       if (activeSection === 'CATEGORIES') {
         setCategorySubMode('srs');
@@ -10439,6 +10526,9 @@
     }
 
     function selectCurriculumSection(sec) {
+      if (routeLockState.level !== 'none' && routeLockState.section && sec !== routeLockState.section) {
+        return;
+      }
       activeSection = sec;
       saveStudyPreferences();
       hideGlossPopover();
@@ -10560,6 +10650,9 @@
     }
 
     function setLessonSubMode(mode) {
+      if ((routeLockState.level === 'page' || routeLockState.level === 'part') && routeLockState.tab && mode !== routeLockState.tab) {
+        return;
+      }
       lessonSubMode = mode;
       saveStudyPreferences();
       stopDialoguePlayback();
@@ -10627,6 +10720,9 @@
     }
 
     function setKanaKanjiSubMode(mode) {
+      if ((routeLockState.level === 'page' || routeLockState.level === 'part') && routeLockState.tab && mode !== routeLockState.tab) {
+        return;
+      }
       kanaKanjiSubMode = mode;
       hideAllMainViews();
       revealAnimatedView('view-kanakanji');
@@ -10667,6 +10763,9 @@
     }
 
     function setCounterSubMode(mode) {
+      if ((routeLockState.level === 'page' || routeLockState.level === 'part') && routeLockState.tab && mode !== routeLockState.tab) {
+        return;
+      }
       counterSubMode = mode;
       hideAllMainViews();
       revealAnimatedView('view-counters');
@@ -10718,6 +10817,9 @@
     }
 
     function setCategorySubMode(mode) {
+      if ((routeLockState.level === 'page' || routeLockState.level === 'part') && routeLockState.tab && mode !== routeLockState.tab) {
+        return;
+      }
       categorySubMode = mode || 'list';
       hideAllMainViews();
       updateTelemetry();
@@ -12968,7 +13070,7 @@
       const oralItems = allOralItems.filter(it => !shownChipWords.has((it.jp || '').trim()));
       const oral2Items = ORAL_DRILL_2_BANKS[activeSection] || [];
       const oralBankHtml = (oralItems.length || oral2Items.length) ? `
-        <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3.5">
+        <article id="note-card-ORAL-BANK" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="flex items-center gap-2">
@@ -13044,7 +13146,7 @@
         : `selectCurriculumSection('${targetKey}')`;
 
       return `
-        <div class="pt-2 flex items-center justify-between gap-2">
+        <div class="chapter-pager-bar pt-2 flex items-center justify-between gap-2">
           ${prevMeta
             ? `<button type="button" onclick="${navAction(prevKey)}" class="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50 text-xs font-extrabold text-slate-700 hover:text-[#4F46E5] transition">← ${prevMeta.badge}</button>`
             : '<span></span>'}
@@ -13471,7 +13573,7 @@
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" onclick="speakJapanese('${(c.kana || c.jp).replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-indigo-50 text-xs" title="Listen">🔊</button>
-              <button type="button" onclick="jumpToFlashcardById('${c.id}')" class="px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-[#4F46E5] text-[#4F46E5] hover:text-white text-xs font-bold transition">Study</button>
+              <button type="button" onclick="jumpToFlashcardById('${c.id}')" class="cross-page-btn px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-[#4F46E5] text-[#4F46E5] hover:text-white text-xs font-bold transition">Study</button>
             </div>
           </div>
         `;
@@ -14297,16 +14399,10 @@
         if (lastDigit === 9) return baseWithoutLast + 'くじ';
         return baseWithoutLast + ones[lastDigit] + 'じ';
       }
-      if (counterUnit === '時半') {
-        return numberToJapaneseKana(num, '時') + 'はん';
-      }
       if (counterUnit === '時間') {
         if (lastDigit === 4) return baseWithoutLast + 'よじかん';
         if (lastDigit === 9) return baseWithoutLast + 'くじかん';
         return baseWithoutLast + ones[lastDigit] + 'じかん';
-      }
-      if (counterUnit === '時間半') {
-        return numberToJapaneseKana(num, '時間') + 'はん';
       }
       if (counterUnit === '分') {
         const minMap = { 0: 'じゅっぷん', 1: 'いっぷん', 2: 'にふん', 3: 'さんぷん', 4: 'よんぷん', 5: 'ごふん', 6: 'ろっぷん', 7: 'ななふん', 8: 'はっぷん', 9: 'きゅうふん' };
@@ -14351,14 +14447,6 @@
         if (lastDigit === 4) return baseWithoutLast + 'よねん';
         return baseWithoutLast + ones[lastDigit] + 'ねん';
       }
-      if (counterUnit === 'セント') {
-        if (lastDigit === 0 && num > 0 && baseWithoutLast.endsWith('じゅう')) {
-          return baseWithoutLast.replace(/じゅう$/, '') + 'じゅっセント';
-        }
-        if (lastDigit === 1) return baseWithoutLast + 'いっセント';
-        if (lastDigit === 8) return baseWithoutLast + 'はっセント';
-        return baseWithoutLast + ones[lastDigit] + 'セント';
-      }
 
       const unitSuffixMap = {
         '人': 'にん', '枚': 'まい', '台': 'だい', '日': 'にち', '度': 'ど',
@@ -14369,7 +14457,7 @@
 
     function matchDynamicNumberCounter(text, startIdx) {
       const sub = text.slice(startIdx).replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
-      const m = sub.match(/^(\d+)(つ|人|本|冊|枚|台|時間半|時間|週間|か月|時半|時|分|回|月|日|年生|年|課|度|万円|万ドル|円|ドル|セント)/);
+      const m = sub.match(/^(\d+)(つ|人|本|冊|枚|台|時間|週間|か月|時|分|回|月|日|年|年生|課|度|万円|万ドル|円|ドル|セント)/);
       if (!m) return null;
       const surface = text.slice(startIdx, startIdx + m[0].length);
       const num = parseInt(m[1], 10);
@@ -14382,11 +14470,9 @@
         '冊': [`${num} bound book${num > 1 ? 's' : ''}`, `${num}本（書冊）`, '6'],
         '枚': [`${num} flat object${num > 1 ? 's' : ''} (sheets/cards)`, `${num}張`, '6'],
         '台': [`${num} machine${num > 1 ? 's' : ''} / vehicle${num > 1 ? 's' : ''}`, `${num}台`, '6'],
-        '時間半': [`${num}.5 hours (duration)`, `${num}個半小時`, '8'],
         '時間': [`${num} hour${num > 1 ? 's' : ''} (duration)`, `${num}小時`, '8'],
         '週間': [`${num} week${num > 1 ? 's' : ''} (duration)`, `${num}個星期`, '8'],
         'か月': [`${num} month${num > 1 ? 's' : ''} (duration)`, `${num}個月`, '8'],
-        '時半': [`${num}:30 (half past ${num})`, `${num}點半`, '9'],
         '時': [`${num} o’clock`, `${num}點鐘`, '9'],
         '分': [`${num} minute${num > 1 ? 's' : ''}`, `${num}分鐘`, '9'],
         '回': [`${num} time${num > 1 ? 's' : ''}`, `${num}次`, '9'],
@@ -14548,13 +14634,16 @@
       if (!card || !pop) return;
       cancelHideGlossPopover();
 
-      document.getElementById('pop-lesson').textContent = card.lesson === 'ESS' ? '挨拶・教室' : `第${card.lesson}課`;
-      document.getElementById('pop-pos').textContent = card.pos;
-      document.getElementById('pop-jp').innerHTML = buildKanjiRubyHtml(card.jp, card.kana);
-      document.getElementById('pop-romaji').textContent = formatStandardRomaji(card.romaji);
-      document.getElementById('pop-en').textContent = card.en;
-      document.getElementById('pop-zh').textContent = card.zh;
-      document.getElementById('pop-mnemonic').textContent = `🧠 ${card.mnemonic}`;
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+
+      setText('pop-lesson', card.lesson === 'ESS' ? '挨拶・教室' : `第${card.lesson}課`);
+      setText('pop-pos', card.pos);
+      setHtml('pop-jp', buildKanjiRubyHtml(card.jp, card.kana));
+      setText('pop-romaji', formatStandardRomaji(card.romaji));
+      setText('pop-en', card.en);
+      setText('pop-zh', card.zh);
+      setText('pop-mnemonic', `🧠 ${card.mnemonic}`);
 
       const confEl = document.getElementById('pop-confusable');
       const confMsg = getConfusableWarningForCard(card);
@@ -14568,11 +14657,13 @@
       }
 
       const trapEl = document.getElementById('pop-kanji-trap');
-      if (card.kanjiTrap) {
-        trapEl.classList.remove('hidden');
-        trapEl.textContent = `⚠️ ${card.kanjiTrap}`;
-      } else {
-        trapEl.classList.add('hidden');
+      if (trapEl) {
+        if (card.kanjiTrap) {
+          trapEl.classList.remove('hidden');
+          trapEl.textContent = `⚠️ ${card.kanjiTrap}`;
+        } else {
+          trapEl.classList.add('hidden');
+        }
       }
 
       const exBox = document.getElementById('pop-example-box');
@@ -14581,8 +14672,8 @@
         const cleanCardJp = (card.jp || '').replace(/（.*?）/g, '').trim();
         if (cleanExJp && cleanExJp !== cleanCardJp) {
           exBox.classList.remove('hidden');
-          document.getElementById('pop-example-jp').innerHTML = applyKanjiFallbackRuby(cleanExJp);
-          document.getElementById('pop-example-en').textContent = card.exEn || '';
+          setHtml('pop-example-jp', applyKanjiFallbackRuby(cleanExJp));
+          setText('pop-example-en', card.exEn || '');
           const exAudioBtn = document.getElementById('pop-example-audio-btn');
           if (exAudioBtn) {
             exAudioBtn.onclick = (e) => {
@@ -14595,7 +14686,8 @@
         }
       }
 
-      document.getElementById('pop-audio-btn').onclick = () => speakJapanese(card.kana || card.jp);
+      const audioBtn = document.getElementById('pop-audio-btn');
+      if (audioBtn) audioBtn.onclick = () => speakJapanese(card.kana || card.jp);
       const jumpBtn = document.getElementById('pop-jump-btn');
       if (jumpBtn) {
         const targetId = card.parentCardId || (!card.isSupplementary ? card.id : null);
@@ -15256,8 +15348,8 @@
 
     function buildKanjiRubyHtml(jp, kana) {
       if (!jp) return '';
-      if (!kana || jp === kana || !/[\u4e00-\u9faf0-9０-９]/.test(jp)) return jp;
-      // Strip matching hiragana prefix & suffix so furigana sits cleanly over the kanji/number portion
+      if (!kana || jp === kana || !/[\u4e00-\u9faf]/.test(jp)) return jp;
+      // Strip matching hiragana prefix & suffix so furigana sits cleanly over the kanji portion
       let pre = 0;
       while (pre < jp.length && pre < kana.length && jp[pre] === kana[pre]) pre++;
       let suf = 0;
@@ -15668,6 +15760,7 @@
     }
 
     function openGlobalSearchModal() {
+      if (routeLockState.level !== 'none') return;
       hideGlossPopover();
       closeSettingsMenu();
       closeProgressPopover();
@@ -16060,10 +16153,10 @@
                 <p class="text-xs text-slate-500 mt-0.5">${cat.desc}</p>
               </div>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="activeVocabCategory='${cat.id}'; setCategorySubMode('translate');" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-[11px] font-extrabold transition">
+                <button type="button" onclick="activeVocabCategory='${cat.id}'; setCategorySubMode('translate');" class="cross-page-btn px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-[11px] font-extrabold transition">
                   ✍️ Translate
                 </button>
-                <button type="button" onclick="activeVocabCategory='${cat.id}'; setCategorySubMode('recall');" class="px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-600 text-purple-800 hover:text-white text-[11px] font-extrabold transition">
+                <button type="button" onclick="activeVocabCategory='${cat.id}'; setCategorySubMode('recall');" class="cross-page-btn px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-600 text-purple-800 hover:text-white text-[11px] font-extrabold transition">
                   ⚡ Quiz
                 </button>
               </div>
@@ -16102,7 +16195,7 @@
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
                       <button type="button" onclick="speakJapanese('${safeKana}')" class="p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-indigo-50 text-xs" title="Listen">🔊</button>
-                      <button type="button" onclick="jumpToFlashcardById('${safeId}')" class="px-2 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-600 text-purple-800 hover:text-white text-[11px] font-bold transition">Study</button>
+                      <button type="button" onclick="jumpToFlashcardById('${safeId}')" class="cross-page-btn px-2 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-600 text-purple-800 hover:text-white text-[11px] font-bold transition">Study</button>
                     </div>
                   </div>
                 `;
@@ -16326,6 +16419,9 @@
     }
 
     function setOralSubMode(mode) {
+      if ((routeLockState.level === 'page' || routeLockState.level === 'part') && routeLockState.tab && mode !== routeLockState.tab) {
+        return;
+      }
       oralSubMode = mode || 'sim';
       hideAllMainViews();
       revealAnimatedView('view-oral');
@@ -16904,7 +17000,7 @@
       };
 
       const vocabBankHtml = `
-        <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
+        <article data-oral-part="VOCAB" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Core Vocabulary &amp; Oral Exam Phrases (基本単語・口試常用表現)</h4>
             <button type="button" id="oral-vocab-bank-toggle" onclick="toggleOralVocabBank()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition">
@@ -16938,7 +17034,7 @@
         ${topicGroups.map(grp => {
           const items = ORAL_EXAM_QUESTIONS.filter(q => q.topic === grp.key);
           return `
-            <article class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
+            <article data-oral-part="${grp.key}" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3">
               <h4 class="text-xs sm:text-sm font-extrabold text-sky-800 border-b border-slate-100 pb-2">${grp.title}</h4>
               <div class="space-y-2.5">
                 ${items.map(item => {
@@ -17409,9 +17505,8 @@
       if (!raw) return '';
       return raw.split('\n').map(line => {
         const annotated = annotateJapaneseText(line);
-        // Skip existing <ruby>...</ruby> blocks and HTML tags so number+counter tokens are never double-wrapped
-        return annotated.replace(/(<ruby[\s\S]*?<\/ruby>|<[^>]+>)|([A-Za-z][0-9０-９]+)|([0-9０-９]+)/g, (match, tagOrRuby, alphaNum, numStr) => {
-          if (tagOrRuby || alphaNum) return match;
+        return annotated.replace(/(<[^>]+>)|([A-Za-z][0-9０-９]+)|([0-9０-９]+)/g, (match, tag, alphaNum, numStr) => {
+          if (tag || alphaNum) return match;
           const asciiNum = numStr.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
           const n = parseInt(asciiNum, 10);
           if (isNaN(n) || n > 999999) return numStr;
@@ -17958,6 +18053,9 @@
     }
 
     function setReviewSubMode(mode) {
+      if ((routeLockState.level === 'page' || routeLockState.level === 'part') && routeLockState.tab && mode !== routeLockState.tab) {
+        return;
+      }
       reviewSubMode = mode || 'r15';
       hideAllMainViews();
       revealAnimatedView('view-review');
@@ -18236,8 +18334,363 @@
     }
 
     // =========================================================================
-    // 17. INITIALIZATION
+    // 17. DIRECT LINKS, LOCKED ISOLATION MODES & INITIALIZATION
     // =========================================================================
+    function getValidTabsForSection(sec) {
+      if (sec === 'KANAKANJI') return ['chart', 'lookalike', 'kanji', 'typing'];
+      if (sec === 'COUNTERS') return ['matrix', 'deck', 'srs', 'drill', 'typing'];
+      if (sec === 'CATEGORIES') return ['list', 'srs', 'recall', 'translate', 'cloze', 'qa', 'typing'];
+      if (sec === 'ORAL') return ['sim', 'bank', 'notes', 'rules'];
+      if (sec === 'REVIEW') return ['r15', 'r111'];
+      if (sec === 'EDITOR') return [];
+      return ['notes', 'dialogue', 'srs', 'recall', 'cloze', 'pattern', 'translate', 'qa', 'deck'];
+    }
+
+    function getCurrentActiveTab() {
+      if (activeSection === 'KANAKANJI') return kanaKanjiSubMode;
+      if (activeSection === 'COUNTERS') return counterSubMode;
+      if (activeSection === 'CATEGORIES') return categorySubMode;
+      if (activeSection === 'ORAL') return oralSubMode;
+      if (activeSection === 'REVIEW') return reviewSubMode;
+      if (activeSection === 'EDITOR') return '';
+      return lessonSubMode;
+    }
+
+    function parseDirectLinkParams() {
+      const merged = new URLSearchParams();
+      try {
+        const searchParams = new URLSearchParams(window.location.search || '');
+        searchParams.forEach((v, k) => merged.set(k.toLowerCase(), v));
+      } catch (e) {}
+
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      if (rawHash && rawHash.includes('=')) {
+        try {
+          const hashParams = new URLSearchParams(rawHash);
+          hashParams.forEach((v, k) => merged.set(k.toLowerCase(), v));
+        } catch (e) {}
+      }
+
+      const rawSec = merged.get('section') || merged.get('s') || merged.get('chapter') || '';
+      const rawTab = merged.get('tab') || merged.get('page') || merged.get('mode') || '';
+      const rawPart = merged.get('part') || merged.get('note') || merged.get('topic') || merged.get('cat') || merged.get('range') || '';
+      const rawLock = (merged.get('lock') || '').toLowerCase();
+      const rawOnly = (merged.get('only') || '').toLowerCase();
+
+      let lock = 'none';
+      if (['section', 'page', 'part'].includes(rawLock)) {
+        lock = rawLock;
+      } else if (rawOnly === '1' || rawOnly === 'true' || rawOnly === 'yes') {
+        lock = rawPart ? 'part' : 'page';
+      } else if (['section', 'page', 'part'].includes(rawOnly)) {
+        lock = rawOnly;
+      }
+
+      // Normalize section key (case-insensitive match against SECTION_META)
+      let section = null;
+      if (rawSec) {
+        const upper = rawSec.trim().toUpperCase();
+        if (SECTION_META[upper]) section = upper;
+        else if (SECTION_META[rawSec.trim()]) section = rawSec.trim();
+      }
+
+      const tab = rawTab ? rawTab.trim().toLowerCase() : null;
+      const part = rawPart ? rawPart.trim() : null;
+      return { hasDirectLink: Boolean(section || tab || part || lock !== 'none'), section, tab, part, lock };
+    }
+
+    function applyLockCssClasses(level) {
+      const root = document.documentElement;
+      root.classList.remove('lock-section', 'lock-page', 'lock-part');
+      if (level === 'section') {
+        root.classList.add('lock-section');
+      } else if (level === 'page') {
+        root.classList.add('lock-section', 'lock-page');
+      } else if (level === 'part') {
+        root.classList.add('lock-section', 'lock-page', 'lock-part');
+      }
+    }
+
+    function applyDirectLinkPartFocus(sec, tab, part, isLockedPart) {
+      if (!part) return;
+      const pUpper = part.toUpperCase();
+      const pLower = part.toLowerCase();
+
+      // 1. Lesson Notes -> specific Note Card (e.g. 11-4B or ORAL-BANK)
+      if (!['KANAKANJI', 'COUNTERS', 'CATEGORIES', 'ORAL', 'REVIEW', 'EDITOR'].includes(sec) && tab === 'notes') {
+        const container = document.getElementById('notes-container');
+        if (!container) return;
+        const articles = Array.from(container.querySelectorAll('article'));
+        const target = document.getElementById(`note-card-${part}`) ||
+                       document.getElementById(`note-card-${pUpper}`) ||
+                       articles.find(a => (a.id || '').toLowerCase() === `note-card-${pLower}`);
+        if (target) {
+          if (isLockedPart) {
+            articles.forEach(a => { if (a !== target) a.classList.add('hidden'); });
+          } else {
+            highlightAndScrollTarget(target);
+          }
+        }
+        return;
+      }
+
+      // 2. Oral Complete Notes -> VOCAB / INTRO / ROUTINE / CAMPUS / TIME / EXAM
+      if (sec === 'ORAL' && tab === 'notes') {
+        const box = document.getElementById('oral-notes-content');
+        if (!box) return;
+        const articles = Array.from(box.querySelectorAll('article[data-oral-part]'));
+        const target = articles.find(a => (a.getAttribute('data-oral-part') || '').toUpperCase() === pUpper);
+        if (target) {
+          if (isLockedPart) {
+            articles.forEach(a => { if (a !== target) a.classList.add('hidden'); });
+          } else {
+            highlightAndScrollTarget(target);
+          }
+        }
+        return;
+      }
+
+      // 3. Oral Simulator -> topic filter
+      if (sec === 'ORAL' && tab === 'sim') {
+        if (['ALL', 'INTRO', 'ROUTINE', 'CAMPUS', 'TIME', 'EXAM'].includes(pUpper)) {
+          setOralTopicFilter(pUpper);
+        }
+        return;
+      }
+
+      // 4. Counters Master Table -> matrix / l6 / l8 / l9
+      if (sec === 'COUNTERS' && tab === 'matrix') {
+        const idMap = { matrix: 'cnt-sec-matrix', l6: 'cnt-sec-l6', l8: 'cnt-sec-l8', l9: 'cnt-sec-l9' };
+        const targetId = idMap[pLower];
+        if (targetId) {
+          const allIds = Object.values(idMap);
+          const target = document.getElementById(targetId);
+          if (target) {
+            if (isLockedPart) {
+              allIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && id !== targetId) el.classList.add('hidden');
+              });
+            } else {
+              highlightAndScrollTarget(target);
+            }
+          }
+        }
+        return;
+      }
+
+      // 5. Categories -> specific category (e.g. VERBS, IADJ, FOOD)
+      if (sec === 'CATEGORIES') {
+        if (VOCAB_CATEGORIES.some(c => c.id === pUpper)) {
+          activeVocabCategory = pUpper;
+          setCategorySubMode(tab || 'list');
+        }
+        return;
+      }
+
+      // 6. Review 1-11 -> range filter (1-11, 12-22, 23-33)
+      if (sec === 'REVIEW' && tab === 'r111') {
+        if (['ALL', '1-11', '12-22', '23-33', 'UNFINISHED'].includes(pUpper) || ['1-11', '12-22', '23-33'].includes(part)) {
+          setReviewRangeFilter(part);
+        }
+      }
+    }
+
+    function applyDirectLinkFromLocation() {
+      const parsed = parseDirectLinkParams();
+      if (!parsed.hasDirectLink) {
+        routeLockState = { level: 'none', section: null, tab: null, part: null };
+        applyLockCssClasses('none');
+        return false;
+      }
+
+      // Reset lock temporarily so navigation can execute cleanly
+      routeLockState = { level: 'none', section: null, tab: null, part: null };
+      applyLockCssClasses('none');
+
+      const targetSec = parsed.section || activeSection || 'ALL';
+      const validTabs = getValidTabsForSection(targetSec);
+      const targetTab = (parsed.tab && validTabs.includes(parsed.tab))
+        ? parsed.tab
+        : (validTabs[0] || '');
+
+      // Pre-set sub-mode before switching section
+      if (targetTab) {
+        if (targetSec === 'KANAKANJI') kanaKanjiSubMode = targetTab;
+        else if (targetSec === 'COUNTERS') counterSubMode = targetTab;
+        else if (targetSec === 'CATEGORIES') categorySubMode = targetTab;
+        else if (targetSec === 'ORAL') oralSubMode = targetTab;
+        else if (targetSec === 'REVIEW') reviewSubMode = targetTab;
+        else if (targetSec !== 'EDITOR') lessonSubMode = targetTab;
+      }
+
+      selectCurriculumSection(targetSec);
+
+      // Apply lock state after target view has rendered
+      const effectiveLock = parsed.lock === 'part' && !parsed.part ? 'page' : parsed.lock;
+      routeLockState = {
+        level: effectiveLock,
+        section: targetSec,
+        tab: targetTab || null,
+        part: parsed.part || null
+      };
+      applyLockCssClasses(effectiveLock);
+
+      if (parsed.part) {
+        setTimeout(() => {
+          applyDirectLinkPartFocus(targetSec, targetTab, parsed.part, effectiveLock === 'part');
+        }, 60);
+      }
+      return true;
+    }
+
+    function getDirectLinkPartOptions() {
+      const sec = activeSection;
+      const tab = getCurrentActiveTab();
+      const opts = [{ value: '', label: '— Entire Page (No Sub-Section Filter) —' }];
+
+      if (!['KANAKANJI', 'COUNTERS', 'CATEGORIES', 'ORAL', 'REVIEW', 'EDITOR'].includes(sec) && tab === 'notes' && sec !== 'ALL') {
+        CHAPTER_NOTES.filter(n => n.lesson === sec).forEach(n => {
+          opts.push({ value: n.id, label: `Note ${n.id}: ${n.title.slice(0, 48)}` });
+        });
+        if ((ORAL_DRILL_BANKS[sec] || []).length) {
+          opts.push({ value: 'ORAL-BANK', label: 'Repetition & Pitch-Accent Word Bank' });
+        }
+      } else if (sec === 'ORAL' && tab === 'notes') {
+        opts.push(
+          { value: 'VOCAB', label: 'Core Vocabulary & Oral Exam Phrases Bank' },
+          { value: 'INTRO', label: 'Part 1 — Self-Introduction & Study (★1–Q8)' },
+          { value: 'ROUTINE', label: 'Part 2 — Daily Schedule, Meals & Canteen (Q9–Q16)' },
+          { value: 'CAMPUS', label: 'Part 3 — Home, Shops & CUHK Campus (Q17–Q31)' },
+          { value: 'TIME', label: 'Part 4 — News, Weather, Dates & Birthday (Q32–Q43)' },
+          { value: 'EXAM', label: 'Part 5 — Weekend & Post-Exam Plans (Q44–Q46)' }
+        );
+      } else if (sec === 'ORAL' && tab === 'sim') {
+        opts.push(
+          { value: 'INTRO', label: 'Topic: Intro & Study (★1–Q8)' },
+          { value: 'ROUTINE', label: 'Topic: Routine & Meals (Q9–Q16)' },
+          { value: 'CAMPUS', label: 'Topic: Home, Shops & Campus (Q17–Q31)' },
+          { value: 'TIME', label: 'Topic: News, Weather & Dates (Q32–Q43)' },
+          { value: 'EXAM', label: 'Topic: Weekend & Post-Exam (Q44–Q46)' }
+        );
+      } else if (sec === 'COUNTERS' && tab === 'matrix') {
+        opts.push(
+          { value: 'matrix', label: '1. Master 1–10 Phonetic Shift Matrix' },
+          { value: 'l6', label: '2. Lesson 6 — Object & People Counters' },
+          { value: 'l8', label: '3. Lesson 8 — Calendar Dates 1–31 & Durations' },
+          { value: 'l9', label: '4. Lesson 9 — Days of Week & Clock Time' }
+        );
+      } else if (sec === 'CATEGORIES') {
+        VOCAB_CATEGORIES.filter(c => c.id !== 'ALL').forEach(c => {
+          opts.push({ value: c.id, label: `${c.icon} ${c.label}` });
+        });
+      } else if (sec === 'REVIEW' && tab === 'r111') {
+        opts.push(
+          { value: '1-11', label: 'Q1–11 (P6–7)' },
+          { value: '12-22', label: 'Q12–22 (P8–9)' },
+          { value: '23-33', label: 'Q23–33 (P9–10)' }
+        );
+      }
+      return opts;
+    }
+
+    function openDirectLinkModal() {
+      if (routeLockState.level !== 'none') return;
+      const modal = document.getElementById('direct-link-modal');
+      const partWrap = document.getElementById('dl-part-wrap');
+      const partSel = document.getElementById('dl-part-select');
+      const summary = document.getElementById('dl-target-summary');
+      if (!modal || !partSel) return;
+
+      const secBadge = SECTION_META[activeSection]?.badge || activeSection;
+      const curTab = getCurrentActiveTab();
+      if (summary) summary.textContent = curTab ? `${secBadge} • ${curTab}` : secBadge;
+
+      const opts = getDirectLinkPartOptions();
+      partSel.innerHTML = opts.map(o => `<option value="${escapeSearchHtml(o.value)}">${escapeSearchHtml(o.label)}</option>`).join('');
+      if (activeSection === 'CATEGORIES' && activeVocabCategory !== 'ALL') {
+        partSel.value = activeVocabCategory;
+      } else if (activeSection === 'ORAL' && oralSubMode === 'sim' && oralTopicFilter !== 'ALL') {
+        partSel.value = oralTopicFilter;
+      } else if (activeSection === 'REVIEW' && reviewSubMode === 'r111' && reviewRangeFilter !== 'ALL') {
+        partSel.value = reviewRangeFilter;
+      }
+      if (partWrap) partWrap.classList.toggle('hidden', opts.length <= 1);
+
+      directLinkModalLockMode = 'none';
+      setDirectLinkLockMode('none');
+      modal.classList.remove('hidden');
+    }
+
+    function closeDirectLinkModal() {
+      const modal = document.getElementById('direct-link-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function setDirectLinkLockMode(mode) {
+      directLinkModalLockMode = mode || 'none';
+      document.querySelectorAll('.dl-lock-btn').forEach(btn => {
+        const active = btn.getAttribute('data-dllock') === directLinkModalLockMode;
+        btn.className = active
+          ? 'dl-lock-btn p-2.5 rounded-2xl border-2 border-[#4F46E5] bg-indigo-50 text-left transition'
+          : 'dl-lock-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-left hover:bg-indigo-50/50 disabled:opacity-40 disabled:pointer-events-none transition';
+      });
+      updateDirectLinkPreview();
+    }
+
+    function buildDirectLinkString() {
+      const params = new URLSearchParams();
+      params.set('section', activeSection);
+      const curTab = getCurrentActiveTab();
+      if (curTab) params.set('tab', curTab);
+      const partVal = (document.getElementById('dl-part-select')?.value || '').trim();
+      if (partVal) params.set('part', partVal);
+      if (directLinkModalLockMode !== 'none') {
+        params.set('lock', directLinkModalLockMode === 'part' && !partVal ? 'page' : directLinkModalLockMode);
+      }
+      const base = `${window.location.origin === 'null' ? '' : window.location.origin}${window.location.pathname || ''}`;
+      return `${base}#${params.toString()}`;
+    }
+
+    function updateDirectLinkPreview() {
+      const partVal = (document.getElementById('dl-part-select')?.value || '').trim();
+      const partBtn = document.getElementById('dl-lock-part-btn');
+      if (partBtn) {
+        partBtn.disabled = !partVal;
+        if (!partVal && directLinkModalLockMode === 'part') {
+          directLinkModalLockMode = 'page';
+          setDirectLinkLockMode('page');
+          return;
+        }
+      }
+      const out = document.getElementById('dl-url-output');
+      if (out) out.value = buildDirectLinkString();
+    }
+
+    function copyDirectLinkUrl() {
+      const out = document.getElementById('dl-url-output');
+      if (!out) return;
+      out.select();
+      try {
+        document.execCommand('copy');
+        showAudioStatusNotice('📋 Copied direct link to clipboard!');
+      } catch (e) {}
+    }
+
+    function previewDirectLinkHere() {
+      const url = buildDirectLinkString();
+      const hashPart = url.includes('#') ? url.slice(url.indexOf('#')) : '';
+      closeDirectLinkModal();
+      if (hashPart) {
+        window.location.hash = hashPart;
+        applyDirectLinkFromLocation();
+      }
+    }
+
+    window.addEventListener('hashchange', () => {
+      applyDirectLinkFromLocation();
+    });
+
     window.addEventListener('scroll', () => {
       const topBtn = document.getElementById('btn-back-to-top');
       if (topBtn) topBtn.classList.toggle('hidden', window.scrollY < 420);
@@ -18253,7 +18706,9 @@
         loadDailyStats();
         loadStudyPreferences();
         pickBestJapaneseVoice();
-        selectCurriculumSection(activeSection || 'ALL');
+        if (!applyDirectLinkFromLocation()) {
+          selectCurriculumSection(activeSection || 'ALL');
+        }
       } catch (err) {
         console.error('Initialization error:', err);
       }
