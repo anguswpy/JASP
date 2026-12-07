@@ -2136,78 +2136,91 @@
 
     <!-- ==================== VIEW 9: JAPANESE TEXT EDITOR & AUTO-FURIGANA STUDIO ==================== -->
     <section id="view-editor" class="hidden max-w-4xl mx-auto space-y-4">
-      <div class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
+      <div id="editor-studio-grid" class="space-y-4">
+        <!-- Compose Card -->
+        <div id="editor-input-card" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-3.5">
+          <!-- Top Control Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5" id="editor-mode-bar">
+              <div class="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100 border border-slate-200/80">
+                <button type="button" data-edmode="hira" onclick="setEditorInputMode('hira')" class="edmode-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#4F46E5] text-white shadow-2xs transition">あ Hiragana</button>
+                <button type="button" data-edmode="kata" onclick="setEditorInputMode('kata')" class="edmode-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">ア Katakana</button>
+                <button type="button" data-edmode="direct" onclick="setEditorInputMode('direct')" class="edmode-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition" title="Native OS IME / Direct input (click only — not activated by shortcut)">⌨️ Direct / IME</button>
+              </div>
+              <span class="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-400 font-medium pl-1">
+                <kbd class="px-1.5 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-500">Shift+Tab</kbd>
+                <span>/</span>
+                <kbd class="px-1.5 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-500">Alt+K</kbd>
+                <span>あ↔ア</span>
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="copyEditorText()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] text-xs font-bold transition">
+                📋 Copy
+              </button>
+              <button type="button" onclick="clearEditorText()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition">
+                🧹 Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Automatic Kanji Suggestions Strip (Always active in Hiragana mode, with English glosses) -->
+          <div id="editor-kanji-suggestions" class="hidden flex flex-wrap items-center gap-1.5 px-3 py-2 rounded-2xl bg-indigo-50/70 border border-indigo-200/80"></div>
+
+          <!-- Textarea Input -->
+          <div class="space-y-2">
+            <textarea id="jp-editor-input" rows="4" oninput="handleEditorInput(event)" onkeydown="handleEditorKeydown(event)" placeholder="Type Romaji, Hiragana, Katakana, Kanji, or numbers (e.g. watashi wa toshokan de benkyou shimasu. 11ji, 2008nen)..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#4F46E5] focus:outline-none font-jp text-base sm:text-lg font-bold text-slate-900 bg-slate-50 focus:bg-white transition leading-relaxed"></textarea>
+
+            <!-- Quick Symbol Bar & Templates -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-0.5">Insert:</span>
+                <button type="button" onmousedown="event.preventDefault()" onclick="insertEditorSymbol('。')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] font-jp text-xs font-bold transition">。</button>
+                <button type="button" onmousedown="event.preventDefault()" onclick="insertEditorSymbol('、')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] font-jp text-xs font-bold transition">、</button>
+                <button type="button" onmousedown="event.preventDefault()" onclick="insertEditorSymbol('「」', 1)" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] font-jp text-xs font-bold transition">「」</button>
+                <button type="button" onmousedown="event.preventDefault()" onclick="insertEditorSymbol('〜')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] font-jp text-xs font-bold transition">〜</button>
+                <button type="button" onmousedown="event.preventDefault()" onclick="insertEditorSymbol('ー')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] font-jp text-xs font-bold transition">ー</button>
+                <button type="button" onmousedown="event.preventDefault()" onclick="insertEditorSymbol('っ')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] font-jp text-xs font-bold transition" title="Small tsu (also: ltu / xtu / double consonant)">っ</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <button type="button" onclick="loadEditorSample('oral')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#4F46E5] font-bold transition">Self-Intro</button>
+                <button type="button" onclick="loadEditorSample('numbers')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#4F46E5] font-bold transition">Numbers &amp; Time</button>
+                <button type="button" onclick="loadEditorSample('routine')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#4F46E5] font-bold transition">Daily Routine</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 px-1 pt-0.5 border-t border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="editor-char-count" class="font-mono font-bold text-slate-500">0 chars • 0 lines</span>
+                <span>•</span>
+                <span>Kanji: <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Tab</kbd> #1 / <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Alt+1–6</kbd></span>
+              </div>
+              <span>Audio: <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Ctrl+Enter</kbd> Play • <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Esc</kbd> Stop</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Single-Box Live Furigana & Romaji Manuscript Preview -->
+        <div id="editor-preview-card" class="bg-white rounded-3xl border border-indigo-200/90 shadow-xs p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-extrabold">自由作文・ふりがなスタジオ</span>
-              <span class="text-xs font-semibold text-slate-400">Auto-convert Romaji • Auto-Furigana on Kanji &amp; Numbers</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-extrabold">Auto-Furigana Preview</span>
+              <button type="button" id="btn-editor-romaji-toggle" onclick="toggleEditorRomajiLine()" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-[#4F46E5] text-[11px] font-extrabold transition">
+                Romaji: ON
+              </button>
             </div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Japanese Text Editor &amp; Pronunciation Lab</h3>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="speakEditorText()" class="px-3.5 py-2 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition flex items-center gap-1.5">
-              <span>🔊</span><span>Pronounce All</span>
-            </button>
-            <button type="button" onclick="stopAllJapaneseAudio()" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="Stop audio">
-              ⏹️
-            </button>
-            <button type="button" onclick="copyEditorText()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] text-xs font-bold transition">
-              📋 Copy
-            </button>
-            <button type="button" onclick="clearEditorText()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition">
-              🧹 Clear
-            </button>
-          </div>
-        </div>
-
-        <!-- Conversion Mode Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-          <div class="flex flex-wrap items-center gap-1.5" id="editor-mode-bar">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Auto-Convert EN:</span>
-            <button type="button" data-edmode="hira" onclick="setEditorInputMode('hira')" class="edmode-pill px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#4F46E5] text-white">あ Hiragana</button>
-            <button type="button" data-edmode="kata" onclick="setEditorInputMode('kata')" class="edmode-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">ア Katakana</button>
-            <button type="button" data-edmode="kanji" onclick="setEditorInputMode('kanji')" class="edmode-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">漢 Smart Kanji</button>
-            <button type="button" data-edmode="direct" onclick="setEditorInputMode('direct')" class="edmode-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">⌨️ Direct / IME</button>
-          </div>
-          <span id="editor-char-count" class="text-[11px] font-mono font-bold text-slate-400">0 chars</span>
-        </div>
-
-        <!-- Live Kanji Conversion Suggestions Bar -->
-        <div id="editor-kanji-suggestions" class="hidden flex flex-wrap items-center gap-1.5 p-2.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80"></div>
-
-        <!-- Textarea Input -->
-        <div class="space-y-1.5">
-          <textarea id="jp-editor-input" rows="5" oninput="handleEditorInput(event)" onkeydown="handleEditorKeydown(event)" placeholder="Type Japanese (ひらがな・カタカナ・漢字), numbers (11時, 2008年, 3本), or English/Romaji (e.g. watashi wa toshokan de benkyou shimasu)..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#4F46E5] focus:outline-none font-jp text-base sm:text-lg font-bold text-slate-900 bg-slate-50 focus:bg-white transition leading-relaxed"></textarea>
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 px-1">
-            <span>Tip: Type Romaji like <code class="font-mono text-slate-600">toshokan</code>, <code class="font-mono text-slate-600">nanjikan</code>, or <code class="font-mono text-slate-600">11ji</code> • Press <kbd class="px-1 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono">Space</kbd> in Smart Kanji mode to convert!</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="loadEditorSample('oral')" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#4F46E5] font-bold transition">Sample: Self-Intro</button>
-              <button type="button" onclick="loadEditorSample('numbers')" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#4F46E5] font-bold transition">Sample: Numbers &amp; Time</button>
+              <button type="button" onclick="speakEditorText()" class="px-3.5 py-1.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition flex items-center gap-1.5">
+                <span>🔊</span><span>Pronounce All</span>
+              </button>
+              <button type="button" onclick="stopAllJapaneseAudio()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 text-xs font-bold transition" title="Stop audio (Esc)">
+                ⏹️ Stop
+              </button>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Auto-Furigana & Pronunciation Preview Card -->
-      <div class="bg-white rounded-3xl border border-indigo-200/90 shadow-xs p-5 sm:p-6 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-extrabold">Auto-Furigana Preview</span>
-            <span class="text-xs text-slate-400">Hover any word for meaning • Click line 🔊 to listen</span>
-          </div>
-          <button type="button" onclick="speakEditorText()" class="px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-extrabold transition">
-            🔊 Listen Preview
-          </button>
-        </div>
-
-        <div id="jp-editor-preview" class="min-h-[120px] p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 font-jp text-lg sm:text-2xl font-bold text-slate-900 leading-[2.6] whitespace-pre-wrap break-words"></div>
-
-        <div id="jp-editor-romaji-box" class="hidden p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Full Kana &amp; Romaji Reading</span>
-          <p id="jp-editor-kana-out" class="font-jp text-xs sm:text-sm font-bold text-indigo-700 leading-relaxed"></p>
-          <p id="jp-editor-romaji-out" class="text-xs font-mono text-slate-500 leading-relaxed"></p>
+          <div id="jp-editor-preview" class="min-h-[132px] space-y-2.5"></div>
         </div>
       </div>
     </section>
@@ -14284,10 +14297,16 @@
         if (lastDigit === 9) return baseWithoutLast + 'くじ';
         return baseWithoutLast + ones[lastDigit] + 'じ';
       }
+      if (counterUnit === '時半') {
+        return numberToJapaneseKana(num, '時') + 'はん';
+      }
       if (counterUnit === '時間') {
         if (lastDigit === 4) return baseWithoutLast + 'よじかん';
         if (lastDigit === 9) return baseWithoutLast + 'くじかん';
         return baseWithoutLast + ones[lastDigit] + 'じかん';
+      }
+      if (counterUnit === '時間半') {
+        return numberToJapaneseKana(num, '時間') + 'はん';
       }
       if (counterUnit === '分') {
         const minMap = { 0: 'じゅっぷん', 1: 'いっぷん', 2: 'にふん', 3: 'さんぷん', 4: 'よんぷん', 5: 'ごふん', 6: 'ろっぷん', 7: 'ななふん', 8: 'はっぷん', 9: 'きゅうふん' };
@@ -14332,6 +14351,14 @@
         if (lastDigit === 4) return baseWithoutLast + 'よねん';
         return baseWithoutLast + ones[lastDigit] + 'ねん';
       }
+      if (counterUnit === 'セント') {
+        if (lastDigit === 0 && num > 0 && baseWithoutLast.endsWith('じゅう')) {
+          return baseWithoutLast.replace(/じゅう$/, '') + 'じゅっセント';
+        }
+        if (lastDigit === 1) return baseWithoutLast + 'いっセント';
+        if (lastDigit === 8) return baseWithoutLast + 'はっセント';
+        return baseWithoutLast + ones[lastDigit] + 'セント';
+      }
 
       const unitSuffixMap = {
         '人': 'にん', '枚': 'まい', '台': 'だい', '日': 'にち', '度': 'ど',
@@ -14342,7 +14369,7 @@
 
     function matchDynamicNumberCounter(text, startIdx) {
       const sub = text.slice(startIdx).replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
-      const m = sub.match(/^(\d+)(つ|人|本|冊|枚|台|時間|週間|か月|時|分|回|月|日|年|年生|課|度|万円|万ドル|円|ドル|セント)/);
+      const m = sub.match(/^(\d+)(つ|人|本|冊|枚|台|時間半|時間|週間|か月|時半|時|分|回|月|日|年生|年|課|度|万円|万ドル|円|ドル|セント)/);
       if (!m) return null;
       const surface = text.slice(startIdx, startIdx + m[0].length);
       const num = parseInt(m[1], 10);
@@ -14355,9 +14382,11 @@
         '冊': [`${num} bound book${num > 1 ? 's' : ''}`, `${num}本（書冊）`, '6'],
         '枚': [`${num} flat object${num > 1 ? 's' : ''} (sheets/cards)`, `${num}張`, '6'],
         '台': [`${num} machine${num > 1 ? 's' : ''} / vehicle${num > 1 ? 's' : ''}`, `${num}台`, '6'],
+        '時間半': [`${num}.5 hours (duration)`, `${num}個半小時`, '8'],
         '時間': [`${num} hour${num > 1 ? 's' : ''} (duration)`, `${num}小時`, '8'],
         '週間': [`${num} week${num > 1 ? 's' : ''} (duration)`, `${num}個星期`, '8'],
         'か月': [`${num} month${num > 1 ? 's' : ''} (duration)`, `${num}個月`, '8'],
+        '時半': [`${num}:30 (half past ${num})`, `${num}點半`, '9'],
         '時': [`${num} o’clock`, `${num}點鐘`, '9'],
         '分': [`${num} minute${num > 1 ? 's' : ''}`, `${num}分鐘`, '9'],
         '回': [`${num} time${num > 1 ? 's' : ''}`, `${num}次`, '9'],
@@ -15227,8 +15256,8 @@
 
     function buildKanjiRubyHtml(jp, kana) {
       if (!jp) return '';
-      if (!kana || jp === kana || !/[\u4e00-\u9faf]/.test(jp)) return jp;
-      // Strip matching hiragana prefix & suffix so furigana sits cleanly over the kanji portion
+      if (!kana || jp === kana || !/[\u4e00-\u9faf0-9０-９]/.test(jp)) return jp;
+      // Strip matching hiragana prefix & suffix so furigana sits cleanly over the kanji/number portion
       let pre = 0;
       while (pre < jp.length && pre < kana.length && jp[pre] === kana[pre]) pre++;
       let suf = 0;
@@ -17018,8 +17047,13 @@
     // 16F. JAPANESE TEXT EDITOR & AUTO-FURIGANA STUDIO (ROMAJI → KANA/KANJI + NUMBERS)
     // =========================================================================
     const EDITOR_STORAGE_KEY = 'jasp1450_editor_draft_v1';
-    let editorInputMode = 'hira'; // 'hira' | 'kata' | 'kanji' | 'direct'
+    const EDITOR_PREFS_KEY = 'jasp1450_editor_prefs_v2';
+    let editorInputMode = 'hira'; // 'hira' | 'kata' | 'direct'
+    let editorShowRomaji = true;  // Romaji ON by default
+    let editorCurrentCandidates = [];
+    let editorRenderedLines = [];
     let editorKanaToKanjiMap = null;
+    let editorGlossLookupMap = null;
 
     const ROMAJI_TO_HIRA_TABLE = {
       'kya':'きゃ','kyu':'きゅ','kyo':'きょ','sha':'しゃ','shu':'しゅ','sho':'しょ','sya':'しゃ','syu':'しゅ','syo':'しょ',
@@ -17036,7 +17070,8 @@
       'ga':'が','gi':'ぎ','gu':'ぐ','ge':'げ','go':'ご','za':'ざ','zi':'じ','zu':'ず','ze':'ぜ','zo':'ぞ',
       'da':'だ','de':'で','do':'ど','ba':'ば','bi':'び','bu':'ぶ','be':'べ','bo':'ぼ','pa':'ぱ','pi':'ぴ','pu':'ぷ','pe':'ぺ','po':'ぽ',
       'fa':'ふぁ','fi':'ふぃ','fe':'ふぇ','fo':'ふぉ','la':'ぁ','li':'ぃ','lu':'ぅ','le':'ぇ','lo':'ぉ','xa':'ぁ','xi':'ぃ','xu':'ぅ','xe':'ぇ','xo':'ぉ',
-      'lya':'ゃ','lyu':'ゅ','lyo':'ょ','xya':'ゃ','xyu':'ゅ','xyo':'ょ','ltsu':'っ','xtu':'っ',
+      'lya':'ゃ','lyu':'ゅ','lyo':'ょ','xya':'ゃ','xyu':'ゅ','xyo':'ょ','lwa':'ゎ','xwa':'ゎ',
+      'ltsu':'っ','ltu':'っ','xtsu':'っ','xtu':'っ',
       'a':'あ','i':'い','u':'う','e':'え','o':'お'
     };
 
@@ -17060,8 +17095,14 @@
           i += 1;
           continue;
         }
-        // Double consonant -> っ (except nn -> ん)
-        if (i + 1 < str.length && ch === lower[i + 1] && /[bcdfghjklmpqrstvwxyz]/.test(ch)) {
+        // 'tc' before 'h' (e.g. matcha -> まっちゃ, kotchi -> こっち)
+        if (ch === 't' && i + 2 < str.length && lower[i + 1] === 'c' && lower[i + 2] === 'h') {
+          out += toKatakana ? 'ッ' : 'っ';
+          i += 1;
+          continue;
+        }
+        // Double consonant -> っ (except nn -> ん, ll/xx)
+        if (i + 1 < str.length && ch === lower[i + 1] && /[bcdfghjkmpqrstvwyz]/.test(ch)) {
           out += toKatakana ? 'ッ' : 'っ';
           i += 1;
           continue;
@@ -17105,23 +17146,30 @@
     function buildEditorKanjiIndex() {
       if (editorKanaToKanjiMap) return editorKanaToKanjiMap;
       editorKanaToKanjiMap = new Map();
-      const addCand = (kana, kanji) => {
+      editorGlossLookupMap = new Map();
+
+      const addCand = (kana, kanji, gloss) => {
         if (!kana || !kanji || kana === kanji) return;
         const k = kana.replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60)).trim();
         if (!k || k.length < 2) return;
         if (!editorKanaToKanjiMap.has(k)) editorKanaToKanjiMap.set(k, []);
         const arr = editorKanaToKanjiMap.get(k);
         if (!arr.includes(kanji)) arr.push(kanji);
+        if (gloss && !editorGlossLookupMap.has(kanji)) {
+          const shortGloss = gloss.split(/[/(]/)[0].trim();
+          if (shortGloss) editorGlossLookupMap.set(kanji, shortGloss);
+        }
       };
+
       VOCAB_CARDS.forEach(c => {
         const cleanJp = (c.jp || '').replace(/（.*?）/g, '').trim();
-        if (/[\u4e00-\u9faf]/.test(cleanJp)) addCand(c.kana, cleanJp);
+        if (/[\u4e00-\u9faf]/.test(cleanJp)) addCand(c.kana, cleanJp, c.en);
       });
       Object.entries(SUPPLEMENTARY_VOCAB_GLOSSES).forEach(([jp, info]) => {
-        if (/[\u4e00-\u9faf]/.test(jp)) addCand(info.kana, jp);
+        if (/[\u4e00-\u9faf]/.test(jp)) addCand(info.kana, jp, info.en);
       });
       Object.entries(KANJI_READING_FALLBACK).forEach(([jp, rd]) => {
-        if (/[\u4e00-\u9faf]/.test(jp)) addCand(rd, jp);
+        if (/[\u4e00-\u9faf]/.test(jp)) addCand(rd, jp, '');
       });
       return editorKanaToKanjiMap;
     }
@@ -17134,40 +17182,113 @@
         try {
           const saved = localStorage.getItem(EDITOR_STORAGE_KEY);
           if (saved) ta.value = saved;
+          const prefs = JSON.parse(localStorage.getItem(EDITOR_PREFS_KEY) || '{}');
+          if (typeof prefs.showRomaji === 'boolean') editorShowRomaji = prefs.showRomaji;
         } catch (e) {}
       }
+      applyEditorLayoutState();
+      setEditorInputMode(editorInputMode, true);
       renderEditorPreview();
       setTimeout(() => ta.focus(), 40);
     }
 
-    function setEditorInputMode(mode) {
-      editorInputMode = mode || 'hira';
+    function saveEditorPrefs() {
+      try {
+        localStorage.setItem(EDITOR_PREFS_KEY, JSON.stringify({
+          showRomaji: editorShowRomaji
+        }));
+      } catch (e) {}
+    }
+
+    function applyEditorLayoutState() {
+      const romBtn = document.getElementById('btn-editor-romaji-toggle');
+      if (romBtn) {
+        romBtn.textContent = editorShowRomaji ? 'Romaji: ON' : 'Romaji: OFF';
+        romBtn.className = editorShowRomaji
+          ? 'px-2.5 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-[#4F46E5] text-[11px] font-extrabold transition'
+          : 'px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#4F46E5] text-[11px] font-bold transition';
+      }
+    }
+
+    function toggleEditorRomajiLine() {
+      editorShowRomaji = !editorShowRomaji;
+      saveEditorPrefs();
+      applyEditorLayoutState();
+      renderEditorPreview();
+    }
+
+    function setEditorInputMode(mode, silent) {
+      editorInputMode = ['hira', 'kata', 'direct'].includes(mode) ? mode : 'hira';
       document.querySelectorAll('.edmode-pill').forEach(btn => {
         const act = btn.getAttribute('data-edmode') === editorInputMode;
         btn.className = act
-          ? 'edmode-pill px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#4F46E5] text-white'
-          : 'edmode-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+          ? 'edmode-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#4F46E5] text-white shadow-2xs transition'
+          : 'edmode-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
       });
       updateEditorKanjiSuggestions();
+      if (!silent) {
+        const ta = document.getElementById('jp-editor-input');
+        if (ta) ta.focus();
+      }
+    }
+
+    function toggleEditorHiraKataShortcut() {
+      // Strictly toggles Hiragana <-> Katakana; never activates Direct / IME
+      const next = editorInputMode === 'hira' ? 'kata' : 'hira';
+      setEditorInputMode(next);
+      showAudioStatusNotice(next === 'kata' ? 'ア Katakana mode' : 'あ Hiragana mode');
+    }
+
+    function insertEditorSymbol(sym, cursorBack) {
       const ta = document.getElementById('jp-editor-input');
-      if (ta) ta.focus();
+      if (!ta) return;
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      const nextVal = ta.value.slice(0, start) + sym + ta.value.slice(end);
+      ta.value = nextVal;
+      const nextPos = start + sym.length - (cursorBack || 0);
+      ta.selectionStart = ta.selectionEnd = nextPos;
+      try { localStorage.setItem(EDITOR_STORAGE_KEY, ta.value); } catch (e) {}
+      updateEditorKanjiSuggestions();
+      renderEditorPreview();
+      ta.focus();
     }
 
     function handleEditorInput(e) {
       const ta = e.target;
       if (editorInputMode !== 'direct' && !e.isComposing) {
-        const pos = ta.selectionStart;
-        const before = ta.value.slice(0, pos);
+        let pos = ta.selectionStart;
+        let before = ta.value.slice(0, pos);
         const after = ta.value.slice(pos);
+        let changed = false;
+
+        // Smart Japanese punctuation (. -> 。 unless decimal like 1.5, , -> 、) + flush trailing 'n' before punctuation/space/newline
+        if (/n([.,\s\n。、])$/i.test(before)) {
+          const punct = before.slice(-1);
+          const jpPunct = punct === '.' ? '。' : punct === ',' ? '、' : punct;
+          before = before.slice(0, -2) + (editorInputMode === 'kata' ? 'ン' : 'ん') + jpPunct;
+          changed = true;
+        } else if (before.endsWith('.') && !/\d\.$/.test(before)) {
+          before = before.slice(0, -1) + '。';
+          changed = true;
+        } else if (before.endsWith(',')) {
+          before = before.slice(0, -1) + '、';
+          changed = true;
+        }
+
         const m = before.match(/[a-zA-Z'-]+$/);
         if (m) {
           const romChunk = m[0];
           const converted = convertRomajiChunkToKana(romChunk, editorInputMode === 'kata');
           if (converted !== romChunk) {
-            const newBefore = before.slice(0, before.length - romChunk.length) + converted;
-            ta.value = newBefore + after;
-            ta.selectionStart = ta.selectionEnd = newBefore.length;
+            before = before.slice(0, before.length - romChunk.length) + converted;
+            changed = true;
           }
+        }
+
+        if (changed) {
+          ta.value = before + after;
+          ta.selectionStart = ta.selectionEnd = before.length;
         }
       }
       try {
@@ -17179,36 +17300,54 @@
 
     function handleEditorKeydown(e) {
       if (e.isComposing || e.keyCode === 229) return;
-      if (editorInputMode === 'kanji' && e.code === 'Space') {
-        const ta = e.target;
-        const pos = ta.selectionStart;
-        const before = ta.value.slice(0, pos);
-        const kMatch = before.match(/[\u3041-\u3096]+$/);
-        if (kMatch) {
-          const idxMap = buildEditorKanjiIndex();
-          const tail = kMatch[0];
-          for (let len = Math.min(tail.length, 8); len >= 2; len--) {
-            const sub = tail.slice(tail.length - len);
-            const cands = idxMap.get(sub);
-            if (cands && cands.length) {
-              e.preventDefault();
-              applyEditorKanjiCandidate(sub, cands[0]);
-              return;
-            }
-          }
+
+      // Fast Hiragana <-> Katakana toggle: Shift+Tab or Alt+K (never activates Direct/IME)
+      if ((e.key === 'Tab' && e.shiftKey) || (e.altKey && e.code === 'KeyK')) {
+        e.preventDefault();
+        toggleEditorHiraKataShortcut();
+        return;
+      }
+
+      // Quick-accept top automatic Kanji suggestion with Tab
+      if (e.key === 'Tab' && !e.shiftKey && editorCurrentCandidates.length > 0) {
+        e.preventDefault();
+        applyEditorKanjiCandidateByIndex(0);
+        return;
+      }
+
+      // Quick-accept specific Kanji suggestion #1-#6 with Alt+1 .. Alt+6
+      if (e.altKey && /^Digit[1-6]$/.test(e.code) && editorCurrentCandidates.length > 0) {
+        const idx = parseInt(e.code.replace('Digit', ''), 10) - 1;
+        if (editorCurrentCandidates[idx]) {
+          e.preventDefault();
+          applyEditorKanjiCandidateByIndex(idx);
+          return;
         }
+      }
+
+      // Ctrl+Enter / Cmd+Enter -> Pronounce All
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        speakEditorText();
+        return;
+      }
+
+      // Esc -> Stop audio playback
+      if (e.key === 'Escape') {
+        stopAllJapaneseAudio();
       }
     }
 
     function updateEditorKanjiSuggestions() {
       const box = document.getElementById('editor-kanji-suggestions');
       const ta = document.getElementById('jp-editor-input');
+      editorCurrentCandidates = [];
       if (!box || !ta) return;
       if (editorInputMode === 'direct') {
         box.classList.add('hidden');
         return;
       }
-      const pos = ta.selectionStart || ta.value.length;
+      const pos = ta.selectionStart ?? ta.value.length;
       const before = ta.value.slice(0, pos);
       const kMatch = before.match(/[\u3041-\u3096]+$/);
       if (!kMatch) {
@@ -17223,32 +17362,40 @@
         const cands = idxMap.get(sub);
         if (cands) {
           cands.forEach(kj => {
-            if (!hits.some(h => h.kj === kj)) hits.push({ sub, kj });
+            if (!hits.some(h => h.kj === kj)) {
+              const gloss = editorGlossLookupMap ? (editorGlossLookupMap.get(kj) || '') : '';
+              hits.push({ sub, kj, gloss });
+            }
           });
         }
-        if (hits.length >= 8) break;
+        if (hits.length >= 6) break;
       }
       if (!hits.length) {
         box.classList.add('hidden');
         return;
       }
+      editorCurrentCandidates = hits.slice(0, 6);
       box.classList.remove('hidden');
-      box.innerHTML = `<span class="text-[10px] font-extrabold uppercase tracking-wider text-[#4F46E5] mr-1">Kanji Candidates:</span>` +
-        hits.slice(0, 8).map(h => `
-          <button type="button" onmousedown="event.preventDefault()" onclick="applyEditorKanjiCandidate('${h.sub}', '${h.kj}')" class="px-2.5 py-1 rounded-xl bg-white border border-indigo-200 hover:bg-[#4F46E5] hover:text-white font-jp text-xs font-extrabold text-slate-800 transition">
-            ${h.kj} <span class="text-[10px] opacity-70">(${h.sub})</span>
+      box.innerHTML = `<span class="text-[10px] font-extrabold uppercase tracking-wider text-[#4F46E5] mr-0.5">Kanji:</span>` +
+        editorCurrentCandidates.map((h, idx) => `
+          <button type="button" onmousedown="event.preventDefault()" onclick="applyEditorKanjiCandidateByIndex(${idx})" class="px-2.5 py-1 rounded-xl ${idx === 0 ? 'bg-[#4F46E5] text-white border border-[#4F46E5]' : 'bg-white border border-indigo-200 text-slate-800 hover:bg-[#4F46E5] hover:text-white'} font-jp text-xs font-extrabold transition flex items-center gap-1.5">
+            <kbd class="px-1 py-0.2 rounded text-[9px] font-mono ${idx === 0 ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${idx === 0 ? 'Tab' : `Alt+${idx + 1}`}</kbd>
+            <span>${escapeSearchHtml(h.kj)}</span>
+            ${h.gloss ? `<span class="font-sans text-[10px] font-semibold opacity-75">· ${escapeSearchHtml(h.gloss)}</span>` : `<span class="text-[10px] opacity-75">(${escapeSearchHtml(h.sub)})</span>`}
           </button>
         `).join('');
     }
 
-    function applyEditorKanjiCandidate(kanaSub, kanjiStr) {
+    function applyEditorKanjiCandidateByIndex(idx) {
+      const cand = editorCurrentCandidates[idx];
+      if (!cand) return;
       const ta = document.getElementById('jp-editor-input');
       if (!ta) return;
-      const pos = ta.selectionStart || ta.value.length;
+      const pos = ta.selectionStart ?? ta.value.length;
       const before = ta.value.slice(0, pos);
       const after = ta.value.slice(pos);
-      if (before.endsWith(kanaSub)) {
-        const newBefore = before.slice(0, before.length - kanaSub.length) + kanjiStr;
+      if (before.endsWith(cand.sub)) {
+        const newBefore = before.slice(0, before.length - cand.sub.length) + cand.kj;
         ta.value = newBefore + after;
         ta.selectionStart = ta.selectionEnd = newBefore.length;
         try { localStorage.setItem(EDITOR_STORAGE_KEY, ta.value); } catch (e) {}
@@ -17260,13 +17407,11 @@
 
     function annotateEditorText(raw) {
       if (!raw) return '';
-      // Split by newlines so multi-line notes preserve structure cleanly
       return raw.split('\n').map(line => {
-        // First annotate all textbook vocabulary, Kanji compounds, and Number+Counter tokens
         const annotated = annotateJapaneseText(line);
-        // Then add pronunciation ruby above any remaining standalone numbers (skipping HTML tags & alphanumeric labels like A1/A2)
-        return annotated.replace(/(<[^>]+>)|([A-Za-z][0-9０-９]+)|([0-9０-９]+)/g, (match, tag, alphaNum, numStr) => {
-          if (tag || alphaNum) return match;
+        // Skip existing <ruby>...</ruby> blocks and HTML tags so number+counter tokens are never double-wrapped
+        return annotated.replace(/(<ruby[\s\S]*?<\/ruby>|<[^>]+>)|([A-Za-z][0-9０-９]+)|([0-9０-９]+)/g, (match, tagOrRuby, alphaNum, numStr) => {
+          if (tagOrRuby || alphaNum) return match;
           const asciiNum = numStr.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
           const n = parseInt(asciiNum, 10);
           if (isNaN(n) || n > 999999) return numStr;
@@ -17276,34 +17421,54 @@
       }).join('\n');
     }
 
+    function lineToEditorRomaji(line) {
+      const asciiLine = (line || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+      const kana = japaneseToKana(asciiLine).replace(/\d+/g, m => numberToJapaneseKana(parseInt(m, 10), '') || m);
+      return sentenceKanaToRomaji(asciiLine, kana);
+    }
+
     function renderEditorPreview() {
       const ta = document.getElementById('jp-editor-input');
       const prev = document.getElementById('jp-editor-preview');
       const cnt = document.getElementById('editor-char-count');
-      const romBox = document.getElementById('jp-editor-romaji-box');
-      const kanaOut = document.getElementById('jp-editor-kana-out');
-      const romOut = document.getElementById('jp-editor-romaji-out');
       if (!ta || !prev) return;
 
       const text = ta.value || '';
-      if (cnt) cnt.textContent = `${text.length} char${text.length === 1 ? '' : 's'}`;
+      const nonEmptyLines = text.split('\n').filter(l => l.trim().length > 0);
+      if (cnt) {
+        cnt.textContent = `${text.length} char${text.length === 1 ? '' : 's'} • ${nonEmptyLines.length} line${nonEmptyLines.length === 1 ? '' : 's'}`;
+      }
 
       if (!text.trim()) {
-        prev.innerHTML = `<span class="text-sm font-sans font-medium text-slate-400">Your formatted Japanese with automatic furigana over Kanji &amp; numbers will appear here...</span>`;
-        if (romBox) romBox.classList.add('hidden');
+        editorRenderedLines = [];
+        prev.innerHTML = `<div class="py-8 text-center text-sm font-sans font-medium text-slate-400">Start typing above — each line will appear here with automatic Furigana (Kanji &amp; numbers), inline Romaji, word hover meanings, and per-line audio.</div>`;
         return;
       }
 
-      prev.innerHTML = annotateEditorText(text);
+      editorRenderedLines = text.split('\n');
+      prev.innerHTML = editorRenderedLines.map((line, idx) => {
+        if (!line.trim()) {
+          return `<div class="h-2"></div>`;
+        }
+        const rubyHtml = annotateEditorText(line);
+        const romStr = editorShowRomaji ? lineToEditorRomaji(line) : '';
+        return `
+          <div class="group p-3 sm:p-3.5 rounded-2xl bg-slate-50/70 hover:bg-indigo-50/40 border border-slate-200/70 hover:border-indigo-200/80 transition flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1 space-y-1">
+              <div id="ed-line-jp-${idx}" class="font-jp text-lg sm:text-2xl font-bold text-slate-900 leading-[2.45] break-words">${rubyHtml}</div>
+              ${editorShowRomaji && romStr ? `<p class="text-xs sm:text-sm font-mono font-semibold text-indigo-600/90 leading-relaxed break-words">${escapeSearchHtml(romStr)}</p>` : ''}
+            </div>
+            <button type="button" onclick="speakEditorLine(${idx})" class="shrink-0 mt-1 p-2 rounded-xl bg-white border border-slate-200 hover:bg-indigo-50 hover:border-indigo-300 text-xs transition" title="Listen to this line">🔊</button>
+          </div>
+        `;
+      }).join('');
+    }
 
-      // Compute full kana + romaji reading line
-      const fullKana = japaneseToKana(text.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)))
-        .replace(/\d+/g, m => numberToJapaneseKana(parseInt(m, 10), '') || m);
-      if (romBox && kanaOut && romOut) {
-        romBox.classList.remove('hidden');
-        kanaOut.textContent = fullKana;
-        romOut.textContent = sentenceKanaToRomaji(text, fullKana);
-      }
+    function speakEditorLine(idx) {
+      const line = (editorRenderedLines[idx] || '').trim();
+      if (!line) return;
+      const el = document.getElementById(`ed-line-jp-${idx}`);
+      speakJapanese(line, null, el);
     }
 
     function speakEditorText() {
@@ -17342,10 +17507,13 @@
       if (!ta) return;
       if (kind === 'oral') {
         ta.value = 'はじめまして。わたしの名前はオです。\n今一年生です。専攻は医学です。\nいつも図書館で勉強をします。';
+      } else if (kind === 'routine') {
+        ta.value = '毎朝9時に起きます。それから、食堂で昼御飯を食べます。\n夜は寮で日本語の勉強をします。時々音楽も聞きます。';
       } else {
         ta.value = '今日は11時ごろ来ました。今朝9時に起きました。\nわたしは2008年生まれです。\n何時間ぐらい勉強をしましたか。';
       }
       try { localStorage.setItem(EDITOR_STORAGE_KEY, ta.value); } catch (e) {}
+      updateEditorKanjiSuggestions();
       renderEditorPreview();
     }
 
