@@ -10,25 +10,173 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* ==================== TASTE-SKILL DESIGN SYSTEM TOKENS ==================== */
+    /* Software Study Studio — Opaque Tone Steps, Architectural Radii & Quiet Motion */
     :root {
-      --bg-canvas: #FAF9F6;
+      --bg-canvas: #F7F6F2;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #F3F4F6;
-      --border-hairline: #E5E7EB;
-      --accent-primary: #4F46E5;
-      --accent-primary-hover: #4338CA;
-      --accent-kanji: #D97706;
-      --accent-counter: #059669;
+      --bg-subtle: #EFECE4;
+      --bg-elevated: #FCFBF8;
+      --text-primary: #14171F;
+      --text-secondary: #3B4252;
+      --text-muted: #616B7C;
+      --border-hairline: #E3DFD4;
+      --border-strong: #C9C3B4;
+      --accent-primary: #1D3E78;
+      --accent-primary-hover: #142E5C;
+      --accent-soft: #EDF2FA;
+      --accent-border: #C4D5F0;
+      --accent-ink: #173466;
+      --accent-kanji: #A16207;
+      --accent-counter: #166534;
+      --accent-danger: #B91C1C;
+      --radius-panel: 12px;
+      --radius-card: 14px;
+      --radius-control: 8px;
+      --radius-badge: 6px;
+      --shadow-popover: 0 12px 28px -8px rgba(20, 23, 31, 0.14), 0 0 0 1px rgba(20, 23, 31, 0.05);
     }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.58;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
+
+    h1, h2, h3, h4 {
+      letter-spacing: -0.02em;
+    }
+
     .font-jp {
-      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      font-family: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
     }
+    .font-jp-display {
+      font-family: 'Noto Serif JP', 'Noto Sans JP', serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Crisp inline SVG icon discipline */
+    .ui-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ui-icon-sm {
+      width: 13px;
+      height: 13px;
+    }
+    .ui-icon-lg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Accessible keyboard focus rings */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+    html.dark button:focus-visible,
+    html.dark a:focus-visible,
+    html.dark input:focus-visible,
+    html.dark textarea:focus-visible,
+    html.dark select:focus-visible {
+      outline-color: #6B9BFF;
+    }
+
+    /* Map legacy Tailwind indigo utilities to Ai-iro studio tokens */
+    .bg-\[\#FAF9F6\] { background-color: var(--bg-canvas) !important; }
+    .bg-\[\#FAF9F6\]\/95 { background-color: var(--bg-canvas) !important; }
+    .bg-\[\#4F46E5\] { background-color: var(--accent-primary) !important; }
+    .hover\:bg-\[\#4F46E5\]:hover { background-color: var(--accent-primary) !important; }
+    .hover\:bg-indigo-700:hover { background-color: var(--accent-primary-hover) !important; }
+    .text-\[\#4F46E5\], .text-indigo-600, .text-indigo-700 { color: var(--accent-primary) !important; }
+    .hover\:text-\[\#4F46E5\]:hover { color: var(--accent-primary) !important; }
+    .border-\[\#4F46E5\], .focus\:border-\[\#4F46E5\]:focus { border-color: var(--accent-primary) !important; }
+    .border-\[\#E2E8F0\] { border-color: var(--border-hairline) !important; }
+    .ring-\[\#4F46E5\] { --tw-ring-color: var(--accent-primary) !important; }
+    .bg-indigo-50, .bg-indigo-50\/70, .bg-indigo-50\/80 { background-color: var(--accent-soft) !important; }
+    .border-indigo-200, .border-indigo-200\/80, .border-indigo-200\/90 { border-color: var(--accent-border) !important; }
+    .hover\:bg-indigo-50:hover { background-color: var(--accent-soft) !important; }
+    .hover\:bg-indigo-100:hover { background-color: #DCE7F8 !important; }
+    .hover\:border-indigo-300:hover, .hover\:border-indigo-400:hover { border-color: #8BAEE5 !important; }
+
+    /* Taste-Skill: Opaque tone steps & explicit architectural radius hierarchy (no static card shadows) */
+    .bg-white.rounded-3xl {
+      border-radius: var(--radius-panel) !important;
+      box-shadow: none !important;
+    }
+    .rounded-2xl {
+      border-radius: 10px !important;
+    }
+    .rounded-xl {
+      border-radius: var(--radius-control) !important;
+    }
+    header {
+      background-color: var(--bg-canvas) !important;
+      border-bottom: 1px solid var(--border-hairline);
+      box-shadow: none;
+    }
+    #settings-menu-popover,
+    #progress-menu-popover,
+    #jp-word-popover {
+      box-shadow: var(--shadow-popover) !important;
+      background-color: var(--bg-surface) !important;
+    }
+
+    /* Single orchestrated page-load entrance (Taste-Skill data-enter) */
+    @keyframes tasteEnter {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    [data-enter] {
+      animation: tasteEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Comfortable touch targets on navigation & controls */
+    #curriculum-bar button,
+    nav[aria-label="Study Mode"] button {
+      min-height: 36px;
+    }
+    @media (max-width: 640px) {
+      #curriculum-bar button,
+      nav[aria-label="Study Mode"] button {
+        min-height: 40px;
+      }
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -36,16 +184,17 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* True 3D Flip Card Architecture with CSS Grid auto-sizing */
+
+    /* True 3D Flip Card Architecture — Tactile Index Card Silhouette */
     .card-scene {
-      perspective: 1200px;
+      perspective: 1400px;
       touch-action: pan-y;
     }
     .card-inner {
       display: grid;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .card-inner.swiping {
       transition: none !important;
@@ -58,51 +207,75 @@
       grid-area: 1 / 1;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-card) !important;
+      border-color: var(--border-strong) !important;
+      box-shadow: 0 2px 0 rgba(20, 23, 31, 0.04) !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-front::before,
+    .card-back::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent-primary);
+    }
+    .card-back::before {
+      background: #166534;
     }
     .card-back {
       transform: rotateY(180deg);
     }
+
     /* Smooth ruby furigana toggle without vertical layout jump */
     ruby {
       ruby-align: center;
-      line-height: 2.05;
+      line-height: 2.1;
     }
     ruby rt {
-      font-size: 0.42em;
+      font-size: 0.44em;
       font-weight: 700;
-      color: #4F46E5;
-      letter-spacing: 0.02em;
+      color: var(--accent-primary);
+      letter-spacing: 0.03em;
       line-height: 1.15;
       transition: opacity 0.2s ease;
     }
     .furigana-hidden ruby rt {
       opacity: 0;
     }
-    html {
-      scroll-behavior: smooth;
-    }
-    /* Subtle tactile button press feedback */
+
+    /* Taste-Skill Micro-Interactions: Buttons step on hover and press on click */
     button {
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
     button:active:not(:disabled) {
-      transform: scale(0.98);
+      transform: scale(0.985);
     }
-    /* Interactive Vocabulary Hover/Tap Highlights */
+
+    /* Interactive Vocabulary Hover/Tap Highlights with smooth underline draw */
     .jp-gloss {
       display: inline;
-      border-bottom: 1.5px dotted #818CF8;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-position: 0% 100%;
+      background-repeat: no-repeat;
+      background-size: 100% 1px;
+      border-bottom: 1px dotted #7895C9;
       border-radius: 3px;
-      padding: 0;
+      padding: 0 1px;
       cursor: help;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, background-size 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .jp-gloss:hover,
     .jp-gloss.active-gloss {
-      background-color: #EEF2FF;
-      color: #4338CA;
-      border-bottom-color: #4F46E5;
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      border-bottom-color: transparent;
+      background-size: 100% 1.5px;
     }
+
     /* Real-time word-by-word karaoke highlight during sentence playback */
     .jp-word-token {
       display: inline;
@@ -112,37 +285,50 @@
     }
     .jp-word-token.speaking-word {
       background-color: #FEF08A !important;
-      color: #1E1B4B !important;
-      box-shadow: 0 0 0 2px #FACC15;
+      color: #14171F !important;
+      box-shadow: 0 0 0 2px #EAB308;
     }
     html.dark .jp-word-token.speaking-word {
       background-color: #EAB308 !important;
-      color: #0F172A !important;
+      color: #0B1120 !important;
       box-shadow: 0 0 0 2px #FDE047;
     }
+
     /* Subtle crosshair (row + column) highlight for Master Counter Matrix */
     .matrix-cross-highlight {
-      background-color: rgba(99, 102, 241, 0.08) !important;
+      background-color: rgba(29, 62, 120, 0.07) !important;
     }
     html.dark .matrix-cross-highlight {
-      background-color: rgba(129, 140, 248, 0.11) !important;
+      background-color: rgba(107, 155, 255, 0.11) !important;
     }
     .matrix-cell-active {
-      background-color: rgba(99, 102, 241, 0.18) !important;
-      box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.45);
+      background-color: rgba(29, 62, 120, 0.15) !important;
+      box-shadow: inset 0 0 0 1px rgba(29, 62, 120, 0.45);
     }
     html.dark .matrix-cell-active {
-      background-color: rgba(129, 140, 248, 0.24) !important;
-      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.55);
+      background-color: rgba(107, 155, 255, 0.24) !important;
+      box-shadow: inset 0 0 0 1px rgba(107, 155, 255, 0.55);
     }
+
+    /* Taste-Skill: Linked cards lift 2px with crisp border shift */
     .syllabus-card {
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, background-color 0.16s ease;
     }
     .syllabus-card:hover {
       transform: translateY(-2px);
+      border-color: var(--accent-primary) !important;
     }
 
-    /* ==================== FLUID UI & SEARCH ANIMATIONS ==================== */
+    /* Semantic dot markers for lab modules in curriculum bar */
+    .lab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* ==================== QUIET UI & SEARCH TRANSITIONS ==================== */
     @keyframes backdropFadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -150,7 +336,7 @@
     @keyframes modalPopIn {
       from {
         opacity: 0;
-        transform: translateY(-14px) scale(0.96);
+        transform: translateY(-8px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -160,7 +346,7 @@
     @keyframes popoverDropIn {
       from {
         opacity: 0;
-        transform: translateY(-6px) scale(0.97);
+        transform: translateY(-5px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -170,7 +356,7 @@
     @keyframes viewFadeSlide {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(4px);
       }
       to {
         opacity: 1;
@@ -178,42 +364,36 @@
       }
     }
     @keyframes resultCardIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes feedbackPopIn {
       from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(4px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-    @keyframes feedbackPopIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
     .animate-backdrop {
-      animation: backdropFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: backdropFadeIn 0.14s ease forwards;
     }
     .animate-modal {
-      animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: modalPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .animate-popover {
       transform-origin: top right;
-      animation: popoverDropIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: popoverDropIn 0.14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .animate-view {
-      animation: viewFadeSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: viewFadeSlide 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .animate-result-item {
       opacity: 0;
-      animation: resultCardIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      animation: resultCardIn 0.14s ease forwards;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease, border-color 0.14s ease;
     }
     .animate-result-item:hover {
       transform: translateY(-1px);
@@ -227,55 +407,85 @@
     #lookalike-feedback:not(.hidden),
     #counter-drill-feedback:not(.hidden),
     #srs-rating-bar:not(.hidden) {
-      animation: feedbackPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: feedbackPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes searchJumpPulse {
       0% {
-        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.55);
+        box-shadow: 0 0 0 0 rgba(30, 64, 124, 0.5);
       }
       40% {
-        box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.22);
+        box-shadow: 0 0 0 6px rgba(30, 64, 124, 0.2);
       }
       100% {
-        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.42);
+        box-shadow: 0 0 0 3px rgba(30, 64, 124, 0.38);
       }
     }
     .search-jump-highlight {
-      border-color: #4F46E5 !important;
-      background-color: #EEF2FF !important;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35) !important;
+      border-color: var(--accent-primary) !important;
+      background-color: var(--accent-soft) !important;
+      box-shadow: 0 0 0 3px rgba(30, 64, 124, 0.32) !important;
       animation: searchJumpPulse 0.85s ease-out 2;
     }
     html.dark .search-jump-highlight {
-      border-color: #818CF8 !important;
-      background-color: rgba(79, 70, 229, 0.28) !important;
-      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.45) !important;
+      border-color: #7AA2F7 !important;
+      background-color: rgba(59, 103, 183, 0.28) !important;
+      box-shadow: 0 0 0 3px rgba(122, 162, 247, 0.42) !important;
     }
 
-    /* ==================== COMPREHENSIVE DARK MODE THEME ==================== */
+    /* Priority #7: Respect prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==================== COMPREHENSIVE DARK MODE THEME (SUMI SLATE) ==================== */
     html.dark {
-      --bg-canvas: #0B1120;
-      --bg-surface: #111827;
-      --bg-subtle: #1E293B;
-      --border-hairline: #1E293B;
+      --bg-canvas: #0D1017;
+      --bg-surface: #141923;
+      --bg-subtle: #1B2230;
+      --bg-elevated: #181E2B;
+      --text-primary: #F1F4F9;
+      --text-secondary: #C8D1E0;
+      --text-muted: #8E99AD;
+      --border-hairline: #232C3D;
+      --border-strong: #323F56;
+      --accent-primary: #3D6BC2;
+      --accent-primary-hover: #3058A5;
+      --accent-soft: rgba(61, 107, 194, 0.2);
+      --accent-border: rgba(107, 155, 255, 0.36);
+      --shadow-popover: 0 14px 32px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
     }
     html.dark body {
-      background-color: #0B1120;
-      color: #E2E8F0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
     }
     html.dark header {
-      background-color: rgba(15, 23, 42, 0.94);
-      border-color: #1E293B;
+      background-color: var(--bg-canvas) !important;
+      border-color: var(--border-hairline);
+      box-shadow: none;
+    }
+    html.dark body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+    html.dark header {
+      background-color: rgba(12, 17, 27, 0.92) !important;
+      border-color: var(--border-hairline);
+      box-shadow: 0 1px 0 var(--border-hairline);
     }
     html.dark footer {
-      border-color: #1E293B;
-      color: #64748B;
+      border-color: var(--border-hairline);
+      color: #94A3B8;
     }
     html.dark .bg-white,
     html.dark .bg-white\/95,
     html.dark .bg-white\/98 {
-      background-color: #111827 !important;
+      background-color: var(--bg-surface) !important;
     }
     html.dark .bg-slate-50,
     html.dark .bg-slate-50\/40,
@@ -283,25 +493,25 @@
     html.dark .bg-slate-50\/60,
     html.dark .bg-slate-50\/70,
     html.dark .bg-slate-50\/90 {
-      background-color: #1E293B !important;
+      background-color: var(--bg-subtle) !important;
     }
     html.dark .bg-slate-100 {
-      background-color: #1E293B !important;
+      background-color: var(--bg-subtle) !important;
     }
     html.dark .bg-slate-200 {
-      background-color: #334155 !important;
+      background-color: #2A3A54 !important;
     }
     html.dark .hover\:bg-slate-50:hover,
     html.dark .hover\:bg-slate-50\/70:hover,
     html.dark .hover\:bg-slate-100:hover,
     html.dark .hover\:bg-slate-200:hover {
-      background-color: #334155 !important;
+      background-color: #26364F !important;
     }
     html.dark .hover\:bg-indigo-50:hover {
-      background-color: rgba(79, 70, 229, 0.24) !important;
+      background-color: rgba(59, 103, 183, 0.26) !important;
     }
     html.dark .hover\:bg-indigo-100:hover {
-      background-color: rgba(79, 70, 229, 0.34) !important;
+      background-color: rgba(59, 103, 183, 0.36) !important;
     }
     html.dark .hover\:bg-rose-50:hover {
       background-color: rgba(244, 63, 94, 0.22) !important;
@@ -322,23 +532,23 @@
       background-color: rgba(16, 185, 129, 0.18) !important;
     }
     html.dark .hover\:bg-sky-50:hover {
-      background-color: rgba(2, 132, 199, 0.2) !important;
+      background-color: rgba(2, 132, 199, 0.22) !important;
     }
     html.dark .hover\:border-indigo-300:hover,
     html.dark .hover\:border-indigo-400:hover {
-      border-color: rgba(129, 140, 248, 0.55) !important;
+      border-color: rgba(122, 162, 247, 0.55) !important;
     }
     html.dark .hover\:text-slate-900:hover {
       color: #F8FAFC !important;
     }
     html.dark .hover\:text-\[\#4F46E5\]:hover {
-      color: #A5B4FC !important;
+      color: #93B4F5 !important;
     }
     html.dark .bg-gradient-to-r.from-indigo-50\/70 {
-      background-image: linear-gradient(to right, rgba(49, 46, 129, 0.35), #111827, #0F172A) !important;
+      background-image: linear-gradient(to right, rgba(30, 64, 124, 0.32), #131B2A, #0F172A) !important;
     }
     html.dark .bg-gradient-to-r.from-indigo-50\/80 {
-      background-image: linear-gradient(to right, rgba(49, 46, 129, 0.35), #111827) !important;
+      background-image: linear-gradient(to right, rgba(30, 64, 124, 0.32), #131B2A) !important;
     }
     html.dark .border-slate-100,
     html.dark .border-slate-200,
@@ -346,10 +556,10 @@
     html.dark .border-slate-200\/80,
     html.dark .border-slate-200\/90,
     html.dark .border-\[\#E2E8F0\] {
-      border-color: #1E293B !important;
+      border-color: var(--border-hairline) !important;
     }
     html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-      border-color: #1E293B !important;
+      border-color: var(--border-hairline) !important;
     }
     html.dark .text-slate-900 {
       color: #F8FAFC !important;
@@ -361,45 +571,46 @@
       color: #CBD5E1 !important;
     }
     html.dark .text-slate-600 {
-      color: #94A3B8 !important;
+      color: #A8B5C8 !important;
     }
     html.dark .text-slate-500 {
       color: #94A3B8 !important;
     }
     html.dark .text-slate-400 {
-      color: #64748B !important;
+      color: #7E8FA6 !important;
     }
-    /* Indigo accents in dark mode */
+    /* Indigo accents in dark mode (WCAG AA compliant) */
     html.dark .bg-indigo-50,
     html.dark .bg-indigo-50\/40,
     html.dark .bg-indigo-50\/70,
     html.dark .bg-indigo-50\/80,
     html.dark .bg-indigo-50\/90 {
-      background-color: rgba(79, 70, 229, 0.18) !important;
+      background-color: rgba(59, 103, 183, 0.2) !important;
     }
     html.dark .bg-indigo-100 {
-      background-color: rgba(79, 70, 229, 0.28) !important;
+      background-color: rgba(59, 103, 183, 0.32) !important;
     }
     html.dark .border-indigo-100,
     html.dark .border-indigo-200,
     html.dark .border-indigo-200\/80,
     html.dark .border-indigo-200\/90 {
-      border-color: rgba(99, 102, 241, 0.35) !important;
+      border-color: rgba(122, 162, 247, 0.35) !important;
     }
     html.dark .text-\[\#4F46E5\],
     html.dark .text-indigo-600,
+    html.dark .text-indigo-700,
     html.dark .text-indigo-900,
     html.dark .text-indigo-950 {
-      color: #A5B4FC !important;
+      color: #93B4F5 !important;
     }
     html.dark ruby rt {
-      color: #A5B4FC;
+      color: #93B4F5;
     }
     html.dark .jp-gloss:hover,
     html.dark .jp-gloss.active-gloss {
-      background-color: rgba(79, 70, 229, 0.28);
-      color: #C7D2FE;
-      border-bottom-color: #818CF8;
+      background-color: rgba(59, 103, 183, 0.28);
+      color: #C7DBFF;
+      border-bottom-color: #7AA2F7;
     }
     /* Amber & Emerald badges/alerts in dark mode */
     html.dark .bg-amber-50,
@@ -446,7 +657,8 @@
     html.dark .bg-rose-100 {
       background-color: rgba(244, 63, 94, 0.26) !important;
     }
-    html.dark .border-rose-200 {
+    html.dark .border-rose-200,
+    html.dark .border-rose-200\/80 {
       border-color: rgba(244, 63, 94, 0.35) !important;
     }
     html.dark .text-rose-600,
@@ -500,41 +712,38 @@
     }
     /* Conjugation Comparison Table light/dark row & highlight tones */
     .comp-row-indigo {
-      background-color: rgba(238, 242, 255, 0.55);
+      background-color: rgba(235, 241, 250, 0.65);
     }
     .comp-row-amber {
-      background-color: rgba(255, 251, 235, 0.65);
+      background-color: rgba(255, 251, 235, 0.72);
     }
     .comp-row-emerald {
-      background-color: rgba(236, 253, 245, 0.55);
+      background-color: rgba(236, 253, 245, 0.62);
     }
     .comp-cell-irr {
-      background-color: rgba(254, 243, 199, 0.65);
+      background-color: rgba(254, 243, 199, 0.7);
       color: #92400E;
     }
     html.dark .comp-row-indigo {
-      background-color: rgba(79, 70, 229, 0.14);
+      background-color: rgba(59, 103, 183, 0.16);
     }
     html.dark .comp-row-amber {
-      background-color: rgba(217, 119, 6, 0.12);
+      background-color: rgba(217, 119, 6, 0.14);
     }
     html.dark .comp-row-emerald {
-      background-color: rgba(16, 185, 129, 0.12);
+      background-color: rgba(16, 185, 129, 0.14);
     }
     html.dark .comp-cell-irr {
-      background-color: rgba(217, 119, 6, 0.22);
+      background-color: rgba(217, 119, 6, 0.24);
       color: #FDE68A;
-    }
-    html.dark .border-rose-200\/80 {
-      border-color: rgba(244, 63, 94, 0.35) !important;
     }
     .review-blank-input {
       display: inline-block;
       vertical-align: baseline;
-      border-bottom: 2px solid #818CF8;
-      background-color: rgba(79, 70, 229, 0.06);
+      border-bottom: 2px solid #6889C4;
+      background-color: rgba(30, 64, 124, 0.06);
       border-radius: 6px;
-      padding: 1px 6px;
+      padding: 2px 6px;
       margin: 2px 2px;
       font-weight: 700;
       text-align: center;
@@ -542,12 +751,12 @@
     }
     .review-blank-input:focus {
       outline: none;
-      border-bottom-color: #4F46E5;
-      background-color: rgba(79, 70, 229, 0.12);
+      border-bottom-color: var(--accent-primary);
+      background-color: rgba(30, 64, 124, 0.12);
     }
     html.dark .review-blank-input {
-      background-color: rgba(99, 102, 241, 0.18);
-      border-bottom-color: #818CF8;
+      background-color: rgba(59, 103, 183, 0.2);
+      border-bottom-color: #7AA2F7;
       color: #F8FAFC !important;
     }
     .review-blank-correct {
@@ -566,44 +775,43 @@
     html.dark .review-blank-wrong {
       color: #FDA4AF !important;
     }
-    html.dark .text-indigo-700 {
-      color: #A5B4FC !important;
-    }
     html.dark input,
-    html.dark textarea {
+    html.dark textarea,
+    html.dark select {
       color: #F8FAFC !important;
     }
     html.dark input:focus,
-    html.dark textarea:focus {
+    html.dark textarea:focus,
+    html.dark select:focus {
       background-color: #0F172A !important;
     }
     html.dark #srs-rating-bar {
-      background-color: rgba(11, 17, 32, 0.95) !important;
+      background-color: rgba(12, 17, 27, 0.95) !important;
     }
     /* Arcade typing character states */
     .typing-char-pending {
       color: #64748B;
     }
-    html.dark .typing-char-pending {
-      color: #64748B;
-    }
     .typing-char-correct {
-      color: #10B981;
+      color: #059669;
       background-color: rgba(16, 185, 129, 0.14);
       border-radius: 4px;
     }
+    html.dark .typing-char-correct {
+      color: #34D399;
+    }
     .typing-char-wrong {
-      color: #F43F5E;
+      color: #DC2626;
       background-color: rgba(244, 63, 94, 0.18);
       border-radius: 4px;
       text-decoration: underline;
     }
     .typing-char-cursor {
-      border-bottom: 2.5px solid #4F46E5;
+      border-bottom: 2.5px solid var(--accent-primary);
       padding-bottom: 1px;
     }
     html.dark .typing-char-cursor {
-      border-bottom-color: #818CF8;
+      border-bottom-color: #7AA2F7;
     }
     /* ==================== DIRECT LINK ISOLATED / LOCKED MODES ==================== */
     html.lock-section #curriculum-bar,
@@ -630,10 +838,10 @@
     }
     /* Tailwind v4 utility equivalents for Tailwind v3 CDN compatibility */
     .shadow-2xs {
-      box-shadow: 0 1px 1px 0 rgba(15, 23, 42, 0.04);
+      box-shadow: 0 1px 1px 0 rgba(21, 25, 34, 0.04);
     }
     .shadow-xs {
-      box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+      box-shadow: 0 1px 2px 0 rgba(21, 25, 34, 0.06);
     }
     .backdrop-blur-xs {
       -webkit-backdrop-filter: blur(4px);
@@ -659,109 +867,119 @@
 </head>
 <body class="bg-[#FAF9F6] text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
 
+  <!-- Skip to Main Content (Accessibility Priority #1) -->
+  <a href="#main-workspace" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-xl focus:bg-[#4F46E5] focus:text-white focus:text-xs focus:font-bold">Skip to study workspace</a>
+
   <!-- Storage Warning Banner (shown only if localStorage is blocked/full) -->
   <div id="storage-warning-banner" class="hidden bg-amber-950 text-amber-50 text-xs px-4 py-2 text-center font-medium">
-    ⚠️ Browser storage is restricted (Private Mode / sandbox). Use <strong>⚙️ Settings → Export Backup</strong> to save your progress.
+    Browser storage is restricted (Private Mode / sandbox). Use <strong>Options &rarr; Export Backup</strong> to save your progress.
   </div>
 
   <!-- ==================== TIER 1 & TIER 2 HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-slate-200/90">
-    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2 space-y-2">
+  <header data-enter class="sticky top-0 z-30 border-b border-slate-200/90">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 space-y-2.5">
 
-      <!-- ROW 1: Compact Top Header -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-7 h-7 rounded-lg bg-[#4F46E5] text-white flex items-center justify-center font-jp font-bold text-xs shrink-0">
+      <!-- ROW 1: Compact Studio Brand Header -->
+      <div class="flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-[#4F46E5] text-white flex items-center justify-center font-jp-display font-bold text-sm shrink-0 shadow-xs ring-1 ring-inset ring-white/20" aria-hidden="true">
             日
           </div>
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 truncate">
-            JASP1450 Memory Lab
-          </h1>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 truncate leading-tight">
+              JASP1450 Memory Lab
+            </h1>
+            <p class="hidden sm:block text-[11px] font-medium text-slate-500 leading-tight">
+              Japanese Study Studio &middot; FSRS-5 Spaced Repetition
+            </p>
+          </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
           <!-- Global Dictionary & Knowledge Search Trigger -->
-          <button type="button" id="btn-global-search" onclick="openGlobalSearchModal()" title="Search words, grammar, dialogues & counters (/ or Ctrl+K)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 border border-slate-200/70 hover:border-indigo-300 text-slate-700 hover:text-[#4F46E5] text-xs font-bold transition cursor-pointer">
-            <span>🔍</span>
+          <button type="button" id="btn-global-search" onclick="openGlobalSearchModal()" aria-label="Search words, grammar, dialogues, and counters" title="Search words, grammar, dialogues &amp; counters (/ or Ctrl+K)" class="min-h-[36px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-slate-700 hover:text-[#4F46E5] text-xs font-semibold shadow-2xs transition cursor-pointer">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <span class="hidden sm:inline">Search</span>
-            <kbd class="hidden md:inline-block px-1.5 py-0.2 rounded bg-white border border-slate-200 text-[10px] font-mono text-slate-400">/</kbd>
+            <kbd class="hidden md:inline-block px-1.5 py-0.2 rounded bg-slate-100 border border-slate-200 text-[10px] font-mono text-slate-500">/</kbd>
           </button>
 
           <!-- Interactive Mastery Progress Meter & Breakdown Popover -->
           <div class="relative shrink-0">
-            <button type="button" id="btn-progress-toggle" onclick="toggleProgressPopover(event)" title="View mastery breakdown" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200/70 transition cursor-pointer">
-              <span class="text-[11px] font-bold text-slate-600">
-                <span id="header-mastered-count" class="text-[#4F46E5] font-extrabold">0</span>/<span id="header-total-count">0</span>
+            <button type="button" id="btn-progress-toggle" onclick="toggleProgressPopover(event)" aria-label="View SRS mastery breakdown" title="View mastery breakdown" class="min-h-[36px] flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 shadow-2xs transition cursor-pointer tabular-nums">
+              <span class="text-xs font-bold text-slate-700">
+                <span id="header-mastered-count" class="text-[#4F46E5] font-extrabold">0</span><span class="text-slate-400 font-normal">/</span><span id="header-total-count">0</span>
               </span>
-              <div class="w-14 sm:w-20 h-1.5 rounded-full bg-slate-200 overflow-hidden">
+              <div class="w-14 sm:w-20 h-1.5 rounded-full bg-slate-200 overflow-hidden" aria-hidden="true">
                 <div id="mastery-progress-bar" class="h-full bg-[#4F46E5] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
-              <span id="header-mastery-pct" class="hidden sm:inline text-[10px] font-extrabold text-slate-500">0%</span>
+              <span id="header-mastery-pct" class="hidden sm:inline text-[11px] font-mono font-bold text-slate-500">0%</span>
             </button>
 
-            <div id="progress-menu-popover" class="hidden animate-popover absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl border border-slate-200 shadow-xl p-3.5 z-50 space-y-3 text-left">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <div id="progress-menu-popover" class="hidden animate-popover absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl border border-slate-200 shadow-xl p-4 z-50 space-y-3 text-left">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                 <h4 class="text-xs font-extrabold text-slate-900">SRS Mastery Overview</h4>
-                <span id="pop-overall-pct" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-extrabold">0%</span>
+                <span id="pop-overall-pct" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-mono font-extrabold">0%</span>
               </div>
 
-              <div class="grid grid-cols-3 gap-1.5 text-center">
+              <div class="grid grid-cols-3 gap-2 text-center tabular-nums">
                 <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200/80">
                   <div id="pop-stat-mastered" class="text-sm font-extrabold text-emerald-700">0</div>
-                  <div class="text-[10px] font-bold text-emerald-800">Mastered</div>
+                  <div class="text-[11px] font-bold text-emerald-800">Mastered</div>
                 </div>
                 <div class="p-2 rounded-xl bg-amber-50 border border-amber-200/80">
                   <div id="pop-stat-learning" class="text-sm font-extrabold text-amber-800">0</div>
-                  <div class="text-[10px] font-bold text-amber-900">Learning</div>
+                  <div class="text-[11px] font-bold text-amber-900">Learning</div>
                 </div>
                 <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
                   <div id="pop-stat-new" class="text-sm font-extrabold text-slate-700">0</div>
-                  <div class="text-[10px] font-bold text-slate-500">New</div>
+                  <div class="text-[11px] font-bold text-slate-500">New</div>
                 </div>
               </div>
 
-              <div class="flex items-center justify-between gap-2 text-[11px] px-1">
-                <span class="text-slate-600 font-semibold">📅 Due Now: <strong id="pop-stat-due" class="text-[#4F46E5]">0</strong></span>
-                <span class="text-slate-600 font-semibold">🩹 Weak/Lapsed: <strong id="pop-stat-weak" class="text-rose-600">0</strong></span>
+              <div class="flex items-center justify-between gap-2 text-xs px-1 tabular-nums">
+                <span class="text-slate-600 font-semibold">Due Now: <strong id="pop-stat-due" class="text-[#4F46E5]">0</strong></span>
+                <span class="text-slate-600 font-semibold">Weak / Lapsed: <strong id="pop-stat-weak" class="text-rose-600">0</strong></span>
               </div>
 
               <!-- Daily Review Goal & Study Streak -->
-              <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 space-y-1.5">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-extrabold text-slate-800">🎯 Today’s Goal: <span id="pop-daily-count" class="text-[#4F46E5]">0</span>/20</span>
-                  <span class="font-extrabold text-amber-700">🔥 <span id="pop-streak-days">0</span>d streak</span>
+              <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200/80 space-y-1.5 tabular-nums">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-800">Today’s Goal: <span id="pop-daily-count" class="text-[#4F46E5] font-extrabold">0</span>/20</span>
+                  <span class="font-extrabold text-amber-700"><span id="pop-streak-days">0</span>d streak</span>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-white overflow-hidden">
                   <div id="pop-daily-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
                 </div>
               </div>
 
-              <div id="pop-quick-study-bar" class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="launchDueSessionFromPopover()" class="py-1.5 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[#4F46E5] text-[11px] font-extrabold transition">
-                  📅 Study Due
+              <div id="pop-quick-study-bar" class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="launchDueSessionFromPopover()" class="py-2 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[#4F46E5] text-xs font-bold transition flex items-center justify-center gap-1.5">
+                  <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <span>Study Due</span>
                 </button>
-                <button type="button" onclick="closeProgressPopover(); startWeakCardsSession();" class="py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-extrabold transition">
-                  🩹 Drill Weak
+                <button type="button" onclick="closeProgressPopover(); startWeakCardsSession();" class="py-2 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                  <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+                  <span>Drill Weak</span>
                 </button>
               </div>
 
-              <div id="pop-chapter-breakdown-wrap" class="space-y-1.5 border-t border-slate-100 pt-2">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Chapter Breakdown (Click to Jump)</p>
+              <div id="pop-chapter-breakdown-wrap" class="space-y-1.5 border-t border-slate-100 pt-2.5">
+                <p class="text-[11px] font-bold text-slate-500">Chapter Breakdown (Click to Jump)</p>
                 <div id="pop-chapter-breakdown" class="max-h-48 overflow-y-auto space-y-1.5 pr-1"></div>
               </div>
             </div>
           </div>
 
           <div class="relative shrink-0">
-          <button type="button" id="btn-settings-toggle" onclick="toggleSettingsMenu(event)" title="Study Preferences & Backup" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1">
-            <span>⚙️</span>
-            <span class="hidden sm:inline">Options</span>
-          </button>
+            <button type="button" id="btn-settings-toggle" onclick="toggleSettingsMenu(event)" aria-label="Study preferences and backup options" title="Study Preferences &amp; Backup" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 shadow-2xs text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+              <span class="hidden sm:inline">Options</span>
+            </button>
 
-          <div id="settings-menu-popover" class="hidden animate-popover absolute right-0 mt-2 w-64 bg-white rounded-2xl border border-slate-200 shadow-xl p-2.5 z-50 space-y-2 text-left">
+            <div id="settings-menu-popover" class="hidden animate-popover absolute right-0 mt-2 w-68 sm:w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-3 z-50 space-y-2.5 text-left">
               <!-- Voice Speed -->
-              <div class="space-y-1.5 pb-2 border-b border-slate-100">
-                <span class="block px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Voice Speed</span>
+              <div class="space-y-1.5 pb-2.5 border-b border-slate-100">
+                <span class="block px-1 text-[11px] font-bold text-slate-500">Voice Speed</span>
                 <div class="grid grid-cols-5 gap-1 bg-slate-100 p-1 rounded-xl">
                   <button type="button" data-speed-opt="0.6" onclick="setAudioSpeed(0.6)" class="speed-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition">0.6x</button>
                   <button type="button" data-speed-opt="0.8" onclick="setAudioSpeed(0.8)" class="speed-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition">0.8x</button>
@@ -771,34 +989,42 @@
                 </div>
               </div>
 
+              <!-- Reader Voice (ja-JP) -->
+              <div class="space-y-1.5 pb-2.5 border-b border-slate-100">
+                <label for="tts-voice-select" class="block px-1 text-[11px] font-bold text-slate-500">Reader Voice (ja-JP)</label>
+                <select id="tts-voice-select" onchange="setPreferredJpVoice(this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#4F46E5] cursor-pointer">
+                  <option value="">Auto (Best Japanese)</option>
+                </select>
+              </div>
+
               <!-- Study Display & Mode Toggles -->
-              <div class="space-y-1.5 pb-2 border-b border-slate-100">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Study Preferences</p>
-                <button type="button" onclick="toggleFurigana()" id="btn-furigana" class="w-full text-left px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-between">
+              <div class="space-y-1.5 pb-2.5 border-b border-slate-100">
+                <p class="text-[11px] font-bold text-slate-500 px-1">Study Preferences</p>
+                <button type="button" onclick="toggleFurigana()" id="btn-furigana" class="w-full text-left px-2.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-between">
                   <span>Furigana Readings</span>
                   <span class="font-bold text-[#4F46E5]">ON</span>
                 </button>
-                <button type="button" onclick="toggleSkimMode()" id="btn-skim-mode" class="w-full text-left px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-between">
+                <button type="button" onclick="toggleSkimMode()" id="btn-skim-mode" class="w-full text-left px-2.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-between">
                   <span>Notes Skim Mode</span>
                   <span class="font-bold text-slate-500">OFF</span>
                 </button>
-                <button type="button" onclick="toggleCardDirection()" id="btn-card-dir" class="w-full text-left px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-between">
+                <button type="button" onclick="toggleCardDirection()" id="btn-card-dir" class="w-full text-left px-2.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-between">
                   <span>Card Direction</span>
-                  <span class="font-bold text-emerald-700">EN → JP</span>
+                  <span class="font-bold text-emerald-700">EN &rarr; JP</span>
                 </button>
-                <button type="button" onclick="toggleSRSRecallMethod()" id="btn-srs-recall-method" class="w-full text-left px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-between">
+                <button type="button" onclick="toggleSRSRecallMethod()" id="btn-srs-recall-method" class="w-full text-left px-2.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-between">
                   <span>Flashcard Check</span>
                   <span class="font-bold text-[#4F46E5]">Self-Check</span>
                 </button>
-                <button type="button" onclick="toggleCramMode()" id="btn-cram-toggle" class="w-full text-left px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-between">
+                <button type="button" onclick="toggleCramMode()" id="btn-cram-toggle" class="w-full text-left px-2.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-between">
                   <span>Flashcard Queue</span>
                   <span class="font-bold text-slate-700">Due Queue</span>
                 </button>
               </div>
 
               <!-- FSRS-5 Target Retention -->
-              <div class="space-y-1.5 pb-2 border-b border-slate-100">
-                <span class="block px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">FSRS-5 Retention</span>
+              <div class="space-y-1.5 pb-2.5 border-b border-slate-100">
+                <span class="block px-1 text-[11px] font-bold text-slate-500">FSRS-5 Target Retention</span>
                 <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
                   <button type="button" data-ret-opt="0.85" onclick="setFSRSTargetRetention(0.85)" class="ret-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition">85% Light</button>
                   <button type="button" data-ret-opt="0.9" onclick="setFSRSTargetRetention(0.90)" class="ret-opt-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-[#4F46E5] shadow-2xs transition">90% Std</button>
@@ -807,32 +1033,42 @@
               </div>
 
               <!-- Theme -->
-              <div class="space-y-1.5 pb-2 border-b border-slate-100">
-                <span class="block px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Theme</span>
+              <div class="space-y-1.5 pb-2.5 border-b border-slate-100">
+                <span class="block px-1 text-[11px] font-bold text-slate-500">Appearance</span>
                 <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
-                  <button type="button" data-theme-opt="light" onclick="setThemePreference('light')" class="theme-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition">☀️ Light</button>
-                  <button type="button" data-theme-opt="dark" onclick="setThemePreference('dark')" class="theme-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition">🌙 Dark</button>
-                  <button type="button" data-theme-opt="system" onclick="setThemePreference('system')" class="theme-opt-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-[#4F46E5] shadow-2xs transition">💻 Auto</button>
+                  <button type="button" data-theme-opt="light" onclick="setThemePreference('light')" class="theme-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition flex items-center justify-center gap-1">
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+                    <span>Light</span>
+                  </button>
+                  <button type="button" data-theme-opt="dark" onclick="setThemePreference('dark')" class="theme-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 transition flex items-center justify-center gap-1">
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span>Dark</span>
+                  </button>
+                  <button type="button" data-theme-opt="system" onclick="setThemePreference('system')" class="theme-opt-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-[#4F46E5] shadow-2xs transition flex items-center justify-center gap-1">
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                    <span>Auto</span>
+                  </button>
                 </div>
               </div>
 
               <!-- Backup & Reset -->
               <div class="space-y-1">
-                <button type="button" onclick="closeSettingsMenu(); openDirectLinkModal();" class="hide-when-locked w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-indigo-50 text-xs font-semibold text-slate-700 hover:text-[#4F46E5] flex items-center justify-between">
-                  <span>🔗 Direct / Locked Link...</span>
+                <button type="button" onclick="closeSettingsMenu(); openDirectLinkModal();" class="hide-when-locked w-full text-left px-2.5 py-2 rounded-xl hover:bg-indigo-50 text-xs font-semibold text-slate-700 hover:text-[#4F46E5] flex items-center justify-between">
+                  <span class="flex items-center gap-2"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Direct / Locked Link</span></span>
                   <span class="text-[10px] font-mono text-slate-400">URL</span>
                 </button>
-                <button type="button" onclick="exportSRSProgress()" class="w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-indigo-50 text-xs font-semibold text-slate-700 hover:text-[#4F46E5] flex items-center justify-between">
-                  <span>📤 Export Backup</span>
+                <button type="button" onclick="exportSRSProgress()" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-indigo-50 text-xs font-semibold text-slate-700 hover:text-[#4F46E5] flex items-center justify-between">
+                  <span class="flex items-center gap-2"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Export Backup</span></span>
                   <span class="text-[10px] font-mono text-slate-400">.json</span>
                 </button>
-                <button type="button" onclick="triggerImportProgress()" class="w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-indigo-50 text-xs font-semibold text-slate-700 hover:text-[#4F46E5] flex items-center justify-between">
-                  <span>📥 Import Backup</span>
+                <button type="button" onclick="triggerImportProgress()" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-indigo-50 text-xs font-semibold text-slate-700 hover:text-[#4F46E5] flex items-center justify-between">
+                  <span class="flex items-center gap-2"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Import Backup</span></span>
                   <span class="text-[10px] font-mono text-slate-400">.json</span>
                 </button>
                 <input id="import-progress-input" type="file" accept=".json,application/json" onchange="handleImportProgressFile(event)" class="hidden" />
-                <button type="button" onclick="closeSettingsMenu(); openResetModal();" class="w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-rose-50 text-xs font-bold text-rose-600">
-                  🗑️ Reset Progress...
+                <button type="button" onclick="closeSettingsMenu(); openResetModal();" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-rose-50 text-xs font-bold text-rose-600 flex items-center gap-2">
+                  <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  <span>Reset Progress</span>
                 </button>
               </div>
             </div>
@@ -841,69 +1077,70 @@
       </div>
 
       <!-- ROW 2: Single-Row Scrollable Curriculum Strip -->
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="curriculum-bar">
-        <button type="button" data-section="ALL" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-[#4F46E5] text-white">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="curriculum-bar" role="navigation" aria-label="Curriculum Units">
+        <button type="button" data-section="ALL" class="curriculum-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white">
           All (1–12)
         </button>
-        <button type="button" data-section="ESS" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="ESS" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           挨拶・教室
         </button>
-        <button type="button" data-section="1" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="1" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第1課
         </button>
-        <button type="button" data-section="2" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="2" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第2課
         </button>
-        <button type="button" data-section="3" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="3" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第3課
         </button>
-        <button type="button" data-section="4" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="4" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第4課
         </button>
-        <button type="button" data-section="5" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="5" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第5課
         </button>
-        <button type="button" data-section="6" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="6" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第6課
         </button>
-        <button type="button" data-section="7" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="7" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第7課
         </button>
-        <button type="button" data-section="8" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="8" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第8課
         </button>
-        <button type="button" data-section="9" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="9" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第9課
         </button>
-        <button type="button" data-section="10" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="10" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第10課
         </button>
-        <button type="button" data-section="11" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="11" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第11課
         </button>
-        <button type="button" data-section="12" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button type="button" data-section="12" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
           第12課
         </button>
 
-        <span class="text-slate-200 mx-0.5 select-none shrink-0">|</span>
+        <span class="h-4 w-px bg-slate-300 dark:bg-slate-700 mx-1 shrink-0" aria-hidden="true"></span>
 
-        <button type="button" data-section="KANAKANJI" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 border border-amber-200/80 text-amber-900 hover:bg-amber-100">
-          仮名・漢字
+        <button type="button" data-section="KANAKANJI" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-amber-300/80 text-amber-900 hover:bg-amber-50 flex items-center gap-1.5">
+          <span class="lab-dot bg-amber-500"></span><span>仮名・漢字</span>
         </button>
-        <button type="button" data-section="COUNTERS" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-200/80 text-emerald-900 hover:bg-emerald-100">
-          助数詞
+        <button type="button" data-section="COUNTERS" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-emerald-300/80 text-emerald-900 hover:bg-emerald-50 flex items-center gap-1.5">
+          <span class="lab-dot bg-emerald-600"></span><span>助数詞</span>
         </button>
-        <button type="button" data-section="CATEGORIES" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-50 border border-purple-200/80 text-purple-900 hover:bg-purple-100">
-          語彙分類
+        <button type="button" data-section="CATEGORIES" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-purple-300/80 text-purple-900 hover:bg-purple-50 flex items-center gap-1.5">
+          <span class="lab-dot bg-purple-600"></span><span>語彙分類</span>
         </button>
-        <button type="button" data-section="ORAL" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 border border-sky-200/80 text-sky-900 hover:bg-sky-100">
-          口頭練習
+        <button type="button" data-section="ORAL" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-sky-300/80 text-sky-900 hover:bg-sky-50 flex items-center gap-1.5">
+          <span class="lab-dot bg-sky-600"></span><span>口頭練習</span>
         </button>
-        <button type="button" data-section="REVIEW" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 border border-rose-200/80 text-rose-900 hover:bg-rose-100">
-          復習問題
+        <button type="button" data-section="REVIEW" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-rose-300/80 text-rose-900 hover:bg-rose-50 flex items-center gap-1.5">
+          <span class="lab-dot bg-rose-600"></span><span>復習問題</span>
         </button>
-        <button type="button" data-section="EDITOR" class="curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 border border-indigo-200/80 text-indigo-900 hover:bg-indigo-100">
-          ✏️ Editor
+        <button type="button" data-section="EDITOR" class="curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-indigo-300/80 text-indigo-900 hover:bg-indigo-50 flex items-center gap-1.5">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Editor</span>
         </button>
       </div>
 
@@ -911,135 +1148,164 @@
   </header>
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 space-y-4">
+  <main id="main-workspace" data-enter class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
 
-    <!-- Clean Activity Tab Strip -->
+    <!-- Clean Activity Tab Strip (SVG Icons — Zero UI Emojis) -->
     <nav aria-label="Study Mode" class="space-y-2.5">
       <!-- SUB-BAR A: Lesson / All Activity Pills -->
-      <div id="subbar-lessons" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div id="subbar-lessons" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
         <button type="button" onclick="setLessonSubMode('notes')" id="pill-lesson-notes" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white flex items-center gap-1.5">
-          <span>📖 Notes</span>
-          <span id="badge-notes-count" class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold">13</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Notes</span>
+          <span id="badge-notes-count" class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-mono font-extrabold">13</span>
         </button>
         <button type="button" onclick="setLessonSubMode('dialogue')" id="pill-lesson-dialogue" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>📜 Dialogue</span>
-          <span id="badge-dialogue-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">13</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Dialogue</span>
+          <span id="badge-dialogue-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-bold">13</span>
         </button>
         <button type="button" onclick="setLessonSubMode('srs')" id="pill-lesson-srs" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>🗂️ Cards</span>
-          <span id="badge-due-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+          <span>Cards</span>
+          <span id="badge-due-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-bold">0</span>
         </button>
         <button type="button" onclick="setLessonSubMode('recall')" id="pill-lesson-recall" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>⚡ Quiz</span>
-          <span id="badge-recall-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Quiz</span>
+          <span id="badge-recall-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-bold">0</span>
         </button>
         <button type="button" onclick="setLessonSubMode('cloze')" id="pill-lesson-cloze" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>💬 Fill-in</span>
-          <span id="badge-cloze-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h7m4 0h5M4 17h12"/></svg>
+          <span>Fill-in</span>
+          <span id="badge-cloze-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-bold">0</span>
         </button>
         <button type="button" onclick="setLessonSubMode('pattern')" id="pill-lesson-pattern" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>🧩 Drills</span>
-          <span id="badge-pattern-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Drills</span>
+          <span id="badge-pattern-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-bold">0</span>
         </button>
         <button type="button" onclick="setLessonSubMode('translate')" id="pill-lesson-translate" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>✍️ Translate</span>
-          <span id="badge-translate-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1"/><path d="m22 22-5-10-5 10M14 18h6"/></svg>
+          <span>Translate</span>
+          <span id="badge-translate-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-bold">0</span>
         </button>
         <button type="button" onclick="setLessonSubMode('qa')" id="pill-lesson-qa" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>🗣️ Q &amp; A</span>
-          <span id="badge-qa-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+          <span>Q &amp; A</span>
+          <span id="badge-qa-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-bold">0</span>
         </button>
         <button type="button" onclick="setLessonSubMode('deck')" id="pill-lesson-deck" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>📋 Words</span>
-          <span id="badge-deck-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+          <span>Words</span>
+          <span id="badge-deck-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-bold">0</span>
         </button>
       </div>
 
       <!-- SUB-BAR B: 仮名・漢字 (Kana & Kanji) Sub-Activity Pills -->
-      <div id="subbar-kanakanji" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" onclick="setKanaKanjiSubMode('chart')" id="pill-kk-chart" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white">
-          あ 50-On Chart
+      <div id="subbar-kanakanji" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" onclick="setKanaKanjiSubMode('chart')" id="pill-kk-chart" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white flex items-center gap-1.5">
+          <span class="font-jp font-black">あ</span><span>50-On Chart</span>
         </button>
-        <button type="button" onclick="setKanaKanjiSubMode('lookalike')" id="pill-kk-lookalike" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
-          👀 Similar Kana
+        <button type="button" onclick="setKanaKanjiSubMode('lookalike')" id="pill-kk-lookalike" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Similar Kana</span>
         </button>
-        <button type="button" onclick="setKanaKanjiSubMode('kanji')" id="pill-kk-kanji" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
-          🆚 Kanji Traps
+        <button type="button" onclick="setKanaKanjiSubMode('kanji')" id="pill-kk-kanji" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
+          <span>Kanji Traps</span>
         </button>
-        <button type="button" onclick="setKanaKanjiSubMode('typing')" id="pill-kk-typing" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
-          ⌨️ Typing Game
+        <button type="button" onclick="setKanaKanjiSubMode('typing')" id="pill-kk-typing" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 15h8"/></svg>
+          <span>Typing Game</span>
         </button>
       </div>
 
       <!-- SUB-BAR C: 助数詞 (Counters & Time) Sub-Activity Pills -->
-      <div id="subbar-counters" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" onclick="setCounterSubMode('matrix')" id="pill-cnt-matrix" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white">
-          📊 Master Table
+      <div id="subbar-counters" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" onclick="setCounterSubMode('matrix')" id="pill-cnt-matrix" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white flex items-center gap-1.5">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+          <span>Master Table</span>
         </button>
-        <button type="button" onclick="setCounterSubMode('deck')" id="pill-cnt-deck" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
-          📋 Word List
+        <button type="button" onclick="setCounterSubMode('deck')" id="pill-cnt-deck" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+          <span>Word List</span>
         </button>
-        <button type="button" onclick="setCounterSubMode('srs')" id="pill-cnt-srs" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
-          🗂️ Counter Cards
+        <button type="button" onclick="setCounterSubMode('srs')" id="pill-cnt-srs" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+          <span>Counter Cards</span>
         </button>
-        <button type="button" onclick="setCounterSubMode('drill')" id="pill-cnt-drill" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
-          🎯 Practice Drill
+        <button type="button" onclick="setCounterSubMode('drill')" id="pill-cnt-drill" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+          <span>Practice Drill</span>
         </button>
-        <button type="button" onclick="setCounterSubMode('typing')" id="pill-cnt-typing" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100">
-          ⌨️ Typing Game
+        <button type="button" onclick="setCounterSubMode('typing')" id="pill-cnt-typing" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 15h8"/></svg>
+          <span>Typing Game</span>
         </button>
       </div>
 
       <!-- SUB-BAR D: 語彙分類 (Categorized Vocabulary) Sub-Activity Pills -->
-      <div id="subbar-categories" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div id="subbar-categories" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
         <button type="button" onclick="setCategorySubMode('list')" id="pill-cat-list" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white flex items-center gap-1.5">
-          <span>📚 Word List</span>
-          <span id="badge-cat-list-count" class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold">0</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Word List</span>
+          <span id="badge-cat-list-count" class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-mono font-extrabold">0</span>
         </button>
         <button type="button" onclick="setCategorySubMode('srs')" id="pill-cat-srs" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>🗂️ Cards</span>
-          <span id="badge-cat-due-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">0</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+          <span>Cards</span>
+          <span id="badge-cat-due-count" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-bold">0</span>
         </button>
         <button type="button" onclick="setCategorySubMode('recall')" id="pill-cat-recall" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>⚡ Quiz</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Quiz</span>
         </button>
         <button type="button" onclick="setCategorySubMode('translate')" id="pill-cat-translate" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>✍️ Translate</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1"/><path d="m22 22-5-10-5 10M14 18h6"/></svg>
+          <span>Translate</span>
         </button>
         <button type="button" onclick="setCategorySubMode('cloze')" id="pill-cat-cloze" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>💬 Fill-in</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h7m4 0h5M4 17h12"/></svg>
+          <span>Fill-in</span>
         </button>
         <button type="button" onclick="setCategorySubMode('qa')" id="pill-cat-qa" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>🗣️ Q &amp; A</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+          <span>Q &amp; A</span>
         </button>
         <button type="button" onclick="setCategorySubMode('typing')" id="pill-cat-typing" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>⌨️ Typing Game</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 15h8"/></svg>
+          <span>Typing Game</span>
         </button>
       </div>
 
       <!-- SUB-BAR E: 口頭練習 (Oral Exam Practice) Sub-Activity Pills -->
-      <div id="subbar-oral" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div id="subbar-oral" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
         <button type="button" onclick="setOralSubMode('notes')" id="pill-oral-notes" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white flex items-center gap-1.5">
-          <span>📝 Notes &amp; Question Bank</span>
-          <span class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold">47</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Notes &amp; Question Bank</span>
+          <span class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-mono font-extrabold">47</span>
         </button>
         <button type="button" onclick="setOralSubMode('sim')" id="pill-oral-sim" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>🎤 Mock Exam Simulator</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+          <span>Mock Exam Simulator</span>
         </button>
         <button type="button" onclick="setOralSubMode('rules')" id="pill-oral-rules" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>📖 Exam Rules (応答例 P8)</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Exam Rules (応答例 P8)</span>
         </button>
       </div>
 
       <!-- SUB-BAR F: 復習問題 (Exam Review Worksheets 1–5 & 1–11) Sub-Activity Pills -->
-      <div id="subbar-review" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div id="subbar-review" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
         <button type="button" onclick="setReviewSubMode('r15')" id="pill-rev-r15" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white flex items-center gap-1.5">
-          <span>📘 第1〜5課 復習題</span>
-          <span class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-extrabold">15問</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>第1〜5課 復習題</span>
+          <span class="px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[11px] font-mono font-extrabold">15問</span>
         </button>
         <button type="button" onclick="setReviewSubMode('r111')" id="pill-rev-r111" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
-          <span>📙 第1〜11課 期末総復習</span>
-          <span class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">33問</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+          <span>第1〜11課 期末総復習</span>
+          <span class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-600 text-[11px] font-mono font-bold">33問</span>
         </button>
       </div>
     </nav>
@@ -1047,7 +1313,7 @@
     <!-- Compact Active Category Switcher Bar (shown when practicing inside 語彙分類) -->
     <div id="category-practice-context-bar" class="hidden max-w-2xl mx-auto px-3.5 py-2 rounded-2xl bg-purple-50 border border-purple-200/80 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-xs font-extrabold text-purple-900">
-        <span>📚 Category Scope:</span>
+        <span>Category Scope:</span>
         <select id="cat-practice-select" onchange="setActiveVocabCategory(this.value)" class="px-2.5 py-1 rounded-xl bg-white border border-purple-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-purple-500 cursor-pointer"></select>
       </div>
       <span id="cat-practice-count" class="text-[11px] font-mono font-bold text-purple-800">0 words</span>
@@ -1057,24 +1323,24 @@
     <section id="view-srs" class="hidden space-y-4">
       <div id="srs-card-stage" class="max-w-2xl mx-auto space-y-3">
         <!-- Flashcard Control Toolbar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="toggleCardDirection()" id="card-inline-dir-btn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-emerald-700 hover:bg-emerald-50">
-              🔄 EN → JP
+            <button type="button" onclick="toggleCardDirection()" id="card-inline-dir-btn" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-emerald-700 hover:bg-emerald-50">
+              EN &rarr; JP
             </button>
-            <button type="button" onclick="toggleSRSRecallMethod()" id="card-front-method-btn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#4F46E5] hover:bg-indigo-50">
-              👁️ Self-Check
+            <button type="button" onclick="toggleSRSRecallMethod()" id="card-front-method-btn" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#4F46E5] hover:bg-indigo-50">
+              Self-Check
             </button>
-            <button type="button" onclick="toggleAutoCardAudio()" id="card-auto-audio-btn" title="Automatically speak Japanese when flipping/advancing cards" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">
-              🔇 Auto-Audio
+            <button type="button" onclick="toggleAutoCardAudio()" id="card-auto-audio-btn" title="Automatically speak Japanese when flipping/advancing cards" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">
+              Auto-Audio: OFF
             </button>
           </div>
           <div class="flex items-center gap-1.5">
             <span id="card-queue-remaining" class="px-2 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-[11px] font-mono font-extrabold">0 left</span>
-            <button type="button" onclick="undoLastSRSRating()" id="btn-srs-undo" disabled title="Undo last card rating (Z)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none">
-              ↩ Undo
+            <button type="button" onclick="undoLastSRSRating()" id="btn-srs-undo" disabled title="Undo last card rating (Z)" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none">
+              Undo
             </button>
-            <button type="button" onclick="toggleCramMode()" id="card-inline-queue-btn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            <button type="button" onclick="toggleCramMode()" id="card-inline-queue-btn" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
               Due Queue
             </button>
           </div>
@@ -1092,15 +1358,16 @@
           <div id="card-inner" onclick="flipCard()" class="card-inner cursor-pointer select-none">
 
             <!-- FRONT FACE -->
-            <div id="card-front" class="card-front bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 min-h-[290px] flex flex-col justify-between gap-4">
+            <div id="card-front" class="card-front bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 min-h-[290px] flex flex-col justify-between gap-4">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span id="card-lesson-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課</span>
                   <span id="card-pos-badge" class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500 text-xs font-semibold">名詞</span>
-                  <span id="card-fsrs-badge" class="hidden px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-mono font-bold" title="FSRS-5 Retrievability & Memory Stability"></span>
+                  <span id="card-fsrs-badge" class="hidden px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-mono font-bold" title="FSRS-5 Retrievability &amp; Memory Stability"></span>
                 </div>
-                <button id="card-front-audio-btn" type="button" onclick="event.stopPropagation(); speakCurrentCard();" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition">
-                  🔊 Listen
+                <button id="card-front-audio-btn" type="button" onclick="event.stopPropagation(); speakCurrentCard();" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition flex items-center gap-1.5">
+                  <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span>Listen</span>
                 </button>
               </div>
 
@@ -1127,11 +1394,12 @@
             </div>
 
             <!-- BACK FACE -->
-            <div id="card-back" class="card-back pointer-events-none bg-white rounded-3xl border border-indigo-200 shadow-xs p-6 sm:p-8 min-h-[290px] flex flex-col justify-between gap-4">
+            <div id="card-back" class="card-back pointer-events-none bg-white rounded-3xl border border-indigo-200 p-6 sm:p-8 min-h-[290px] flex flex-col justify-between gap-4">
               <div class="flex items-center justify-between gap-2">
                 <p id="card-back-jp" class="font-jp text-xs sm:text-sm font-bold text-[#4F46E5]"></p>
-                <button type="button" onclick="event.stopPropagation(); speakCurrentCard();" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition">
-                  🔊 Listen
+                <button type="button" onclick="event.stopPropagation(); speakCurrentCard();" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition flex items-center gap-1.5">
+                  <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span>Listen</span>
                 </button>
               </div>
 
@@ -1145,7 +1413,19 @@
                     <span class="font-bold text-indigo-600">Note:</span> <span id="card-mnemonic"></span>
                   </p>
                   <div id="card-kanji-trap-box" class="hidden text-xs text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-xl px-3 py-2">
-                    <span class="font-bold">⚠️ Kanji:</span> <span id="card-kanji-trap-text"></span>
+                    <span class="font-bold">Kanji Trap:</span> <span id="card-kanji-trap-text"></span>
+                  </div>
+                  <div id="card-confusable-box" class="hidden text-xs text-rose-800 bg-rose-50/90 border border-rose-200/80 rounded-xl px-3 py-2">
+                    <span class="font-bold">Compare:</span> <span id="card-confusable-text"></span>
+                  </div>
+                  <div class="bg-slate-50 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-jp text-xs sm:text-sm font-bold text-slate-800 leading-relaxed" id="card-example-jp"></p>
+                      <p class="text-xs text-slate-500 mt-0.5" id="card-example-en"></p>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); speakExampleSentence(this);" aria-label="Listen to example" class="shrink-0 p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-[#4F46E5]" title="Listen">
+                      <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    </button>
                   </div>
                   <div id="card-confusable-box" class="hidden text-xs text-rose-800 bg-rose-50/90 border border-rose-200/80 rounded-xl px-3 py-2">
                     <span class="font-bold">⚡ Compare:</span> <span id="card-confusable-text"></span>
@@ -1179,38 +1459,40 @@
 
         <!-- SuperMemo-2 Confidence Rating Buttons -->
         <div id="srs-rating-bar" class="hidden sticky bottom-2 sm:static z-20 bg-[#FAF9F6]/95 dark:bg-[#0B1120]/95 backdrop-blur-xs p-1.5 sm:p-0 rounded-2xl grid grid-cols-4 gap-2">
-          <button type="button" onclick="rateCard(1)" class="p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 transition text-center">
+          <button type="button" onclick="rateCard(1)" class="p-3 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 border-t-[3px] border-t-rose-500 text-rose-800 shadow-2xs transition text-center">
             <div class="text-xs font-bold">1 Again</div>
-            <div id="ivl-1" class="text-[10px] font-semibold text-rose-600 mt-0.5">10m</div>
+            <div id="ivl-1" class="text-[11px] font-mono font-semibold text-rose-600 mt-0.5">10m</div>
           </button>
-          <button type="button" onclick="rateCard(2)" class="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 transition text-center">
+          <button type="button" onclick="rateCard(2)" class="p-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-200 border-t-[3px] border-t-amber-500 text-amber-800 shadow-2xs transition text-center">
             <div class="text-xs font-bold">2 Hard</div>
-            <div id="ivl-2" class="text-[10px] font-semibold text-amber-600 mt-0.5">12h</div>
+            <div id="ivl-2" class="text-[11px] font-mono font-semibold text-amber-600 mt-0.5">12h</div>
           </button>
-          <button type="button" onclick="rateCard(3)" class="p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 transition text-center">
+          <button type="button" onclick="rateCard(3)" class="p-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-200 border-t-[3px] border-t-emerald-600 text-emerald-800 shadow-2xs transition text-center">
             <div class="text-xs font-bold">3 Good</div>
-            <div id="ivl-3" class="text-[10px] font-semibold text-emerald-600 mt-0.5">1d</div>
+            <div id="ivl-3" class="text-[11px] font-mono font-semibold text-emerald-600 mt-0.5">1d</div>
           </button>
-          <button type="button" onclick="rateCard(4)" class="p-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 transition text-center">
+          <button type="button" onclick="rateCard(4)" class="p-3 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-200 border-t-[3px] border-t-[#1E407C] text-indigo-800 shadow-2xs transition text-center">
             <div class="text-xs font-bold">4 Easy</div>
-            <div id="ivl-4" class="text-[10px] font-semibold text-indigo-600 mt-0.5">4d</div>
+            <div id="ivl-4" class="text-[11px] font-mono font-semibold text-indigo-600 mt-0.5">4d</div>
           </button>
         </div>
       </div>
 
       <!-- Queue Complete Empty State -->
       <div id="srs-all-done" class="hidden max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-8 text-center space-y-4">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#10B981] mx-auto flex items-center justify-center text-2xl">🎉</div>
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 mx-auto flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
         <div class="space-y-1">
-          <h3 class="text-lg font-bold text-slate-900">Due Queue Complete!</h3>
-          <p class="text-xs sm:text-sm text-slate-500">All scheduled cards in this module are reviewed for now.</p>
+          <h3 class="text-lg font-bold text-slate-900">Due Queue Complete</h3>
+          <p class="text-xs sm:text-sm text-slate-500">All scheduled FSRS-5 cards in this module are reviewed for now.</p>
         </div>
         <div class="flex flex-wrap justify-center gap-2 pt-2">
           <button onclick="toggleCramMode()" class="px-4 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-bold transition">
             Browse &amp; Practice All Cards
           </button>
           <button id="btn-empty-to-quiz" onclick="setLessonSubMode('recall')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-            Test with Active Recall Quiz →
+            Test with Active Recall Quiz &rarr;
           </button>
         </div>
       </div>
@@ -1218,28 +1500,29 @@
 
     <!-- ==================== VIEW 2: ACTIVE RECALL QUIZ ==================== -->
     <section id="view-recall" class="hidden space-y-4">
-      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span id="quiz-lesson-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第6課</span>
             <button type="button" onclick="toggleInputMode()" id="quiz-input-mode-btn" title="Switch between Multiple Choice and Typed Recall" class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#4F46E5] hover:bg-indigo-100 transition">
-              🔘 MCQ
+              MCQ
             </button>
             <button type="button" onclick="cycleQuizDirectionMode()" id="quiz-direction-btn" title="Click to switch quiz direction" class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 transition">
-              🔄 EN → JP Only
+              EN &rarr; JP Only
             </button>
           </div>
-          <div class="flex items-center gap-2 text-xs font-bold">
-            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">🔥 Streak: <span id="quiz-streak">0</span></span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"><span id="quiz-score">0/0</span></span>
+          <div class="flex items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">Streak <span id="quiz-streak">0</span></span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono"><span id="quiz-score">0/0</span></span>
           </div>
         </div>
 
         <div class="text-center space-y-2 py-2">
           <p id="quiz-subtitle" class="text-xs text-slate-500">Select the matching meaning:</p>
-          <h2 id="quiz-prompt" class="font-jp text-2xl sm:text-4xl font-bold text-slate-900">冷蔵庫</h2>
+          <h2 id="quiz-prompt" class="font-jp-display text-2xl sm:text-4xl font-bold text-slate-900">冷蔵庫</h2>
           <button id="quiz-audio-btn" onclick="speakQuizPrompt()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] text-xs font-semibold transition">
-            <span>🔊</span><span>Pronounce</span>
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span>Pronounce</span>
           </button>
         </div>
 
@@ -1268,12 +1551,12 @@
 
     <!-- ==================== VIEW 3: CONTEXTUAL DIALOGUE CLOZE (本文) ==================== -->
     <section id="view-cloze" class="hidden space-y-4">
-      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span id="cloze-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第9課 • 本文</span>
+            <span id="cloze-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第9課 &middot; 本文</span>
             <button type="button" onclick="toggleInputMode()" id="cloze-input-mode-btn" title="Switch between Multiple Choice and Typed Recall" class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#4F46E5] hover:bg-indigo-100 transition">
-              🔘 MCQ
+              MCQ
             </button>
           </div>
           <span id="cloze-gp" class="text-xs font-semibold text-slate-500 truncate">Grammar Point</span>
@@ -1285,8 +1568,9 @@
             <span id="cloze-before">いいえ、わたしは 昨日は どこ</span><span id="cloze-blank" class="inline-block min-w-[3.5rem] px-2.5 py-0.5 mx-1 text-center rounded-lg bg-indigo-100 border-b-2 border-[#4F46E5] text-[#4F46E5]">＿＿</span><span id="cloze-after"> 行きませんでした。</span>
           </div>
           <div class="flex justify-end">
-            <button onclick="speakClozeSentence()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition">
-              🔊 Listen Full Sentence
+            <button onclick="speakClozeSentence()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition flex items-center gap-1.5">
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Listen Full Sentence</span>
             </button>
           </div>
         </div>
@@ -1315,12 +1599,12 @@
 
     <!-- ==================== VIEW 3B: INTERACTIVE TEXTBOOK PATTERN DRILLS (口頭練習) ==================== -->
     <section id="view-pattern" class="hidden space-y-4">
-      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span id="pattern-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課 • 口頭練習</span>
+            <span id="pattern-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課 &middot; 口頭練習</span>
             <button type="button" onclick="toggleInputMode()" id="pattern-input-mode-btn" title="Switch between Multiple Choice and Typed Japanese" class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#4F46E5] hover:bg-indigo-100 transition">
-              🔘 MCQ
+              MCQ
             </button>
           </div>
           <span id="pattern-gp" class="text-xs font-semibold text-slate-500 truncate">Pattern Transformation</span>
@@ -1348,11 +1632,14 @@
         <div id="pattern-feedback" class="hidden rounded-2xl p-4 bg-slate-50 border border-slate-200 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <p id="pattern-fb-title" class="text-sm font-bold"></p>
-            <button type="button" onclick="speakPatternAnswer()" class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 hover:bg-indigo-50 text-xs font-bold text-[#4F46E5]">🔊 Listen</button>
+            <button type="button" onclick="speakPatternAnswer()" class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 hover:bg-indigo-50 text-xs font-bold text-[#4F46E5] flex items-center gap-1">
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Listen</span>
+            </button>
           </div>
           <p id="pattern-fb-exp" class="text-xs text-slate-700 leading-relaxed"></p>
           <button type="button" onclick="nextPatternDrill()" class="w-full py-2.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-bold transition">
-            Next Pattern Drill →
+            Next Pattern Drill &rarr;
           </button>
         </div>
       </div>
@@ -1360,23 +1647,23 @@
 
     <!-- ==================== VIEW 3C: ENGLISH -> JAPANESE SENTENCE TRANSLATION ==================== -->
     <section id="view-translate" class="hidden space-y-4">
-      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span id="trans-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課 • EN → JP</span>
+            <span id="trans-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課 &middot; EN &rarr; JP</span>
             <span id="trans-gp" class="text-xs font-semibold text-slate-500 truncate">Sentence Translation</span>
           </div>
-          <div class="flex items-center gap-2 text-xs font-bold">
-            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">🔥 <span id="trans-streak">0</span></span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"><span id="trans-score">0/0</span></span>
+          <div class="flex items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">Streak <span id="trans-streak">0</span></span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono"><span id="trans-score">0/0</span></span>
           </div>
         </div>
 
         <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4F46E5]">Translate into Japanese</span>
+            <span class="text-[11px] font-bold text-[#4F46E5]">Translate into Japanese</span>
             <button type="button" id="trans-hint-btn" onclick="toggleTranslateHint()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-[11px] font-bold text-slate-600 hover:text-[#4F46E5] transition">
-              💡 Show Hint
+              Show Hint
             </button>
           </div>
           <p id="trans-en" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">I am a student at The Chinese University.</p>
@@ -1416,13 +1703,26 @@
 
     <!-- ==================== VIEW 3D: JAPANESE Q & A PRACTICE (質疑応答) ==================== -->
     <section id="view-qa" class="hidden space-y-4">
-      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-5">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span id="qa-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課 • Q &amp; A</span>
-            <span id="qa-type-badge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-extrabold">🎯 Auto-Check</span>
+            <span id="qa-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-xs font-bold">第1課 &middot; Q &amp; A</span>
+            <span id="qa-type-badge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-extrabold">Auto-Check</span>
             <span id="qa-gp" class="text-xs font-semibold text-slate-500 truncate">Grammar Point</span>
           </div>
+          <div class="flex items-center gap-2 text-xs font-bold tabular-nums">
+            <span id="qa-remaining" class="px-2 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-[11px] font-mono font-extrabold">0 left</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">Streak <span id="qa-streak">0</span></span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono"><span id="qa-score">0/0</span></span>
+          </div>
+        </div>
+
+        <!-- Q&A Mode Filter Strip -->
+        <div class="flex items-center gap-1.5 flex-wrap" id="qa-mode-filters">
+          <button type="button" data-qafilter="ALL" onclick="setQaModeFilter('ALL')" class="qaf-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#4F46E5] text-white">All Q&amp;A</button>
+          <button type="button" data-qafilter="auto" onclick="setQaModeFilter('auto')" class="qaf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Auto-Check Only</button>
+          <button type="button" data-qafilter="open" onclick="setQaModeFilter('open')" class="qaf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Open Self-Check Only</button>
+        </div>
           <div class="flex items-center gap-2 text-xs font-bold">
             <span id="qa-remaining" class="px-2 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] text-[11px] font-mono font-extrabold">0 left</span>
             <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">🔥 <span id="qa-streak">0</span></span>
@@ -1538,20 +1838,20 @@
 
     <!-- ==================== VIEW 1C: INLINE VOCABULARY DECK LIST ==================== -->
     <section id="view-deck" class="hidden space-y-4">
-      <div class="w-full bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 space-y-4">
+      <div class="w-full bg-white rounded-3xl border border-[#E2E8F0] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Chapter Word List &amp; Mastery Status</h3>
-            <p id="deck-list-subtitle" class="text-xs text-slate-500">Showing active module cards • Click Study to jump straight to any card</p>
+            <p id="deck-list-subtitle" class="text-xs text-slate-500">Showing active module cards &middot; Click Study to jump straight to any card</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5" id="deck-status-filters">
             <button type="button" data-dstatus="ALL" onclick="setDeckStatusFilter('ALL')" class="dstatus-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-[#4F46E5] text-white">All</button>
-            <button type="button" data-dstatus="WEAK" onclick="setDeckStatusFilter('WEAK')" class="dstatus-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100">🩹 Weak (<span id="weak-count-badge">0</span>)</button>
+            <button type="button" data-dstatus="WEAK" onclick="setDeckStatusFilter('WEAK')" class="dstatus-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100">Weak (<span id="weak-count-badge">0</span>)</button>
             <button type="button" data-dstatus="NEW" onclick="setDeckStatusFilter('NEW')" class="dstatus-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">New</button>
             <button type="button" data-dstatus="LEARNING" onclick="setDeckStatusFilter('LEARNING')" class="dstatus-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Learning</button>
             <button type="button" data-dstatus="MASTERED" onclick="setDeckStatusFilter('MASTERED')" class="dstatus-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Mastered</button>
-            <button type="button" id="btn-deck-audio-blind" onclick="toggleDeckAudioBlindMode()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-[#4F46E5] hover:bg-indigo-100 border border-indigo-200/80 transition" title="Blur word text to practice pure listening comprehension">🎧 Audio Test</button>
-            <button type="button" id="btn-drill-weak-queue" onclick="startWeakCardsSession()" class="hidden px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white shadow-2xs">🎯 Drill Weak</button>
+            <button type="button" id="btn-deck-audio-blind" onclick="toggleDeckAudioBlindMode()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-[#4F46E5] hover:bg-indigo-100 border border-indigo-200/80 transition" title="Blur word text to practice pure listening comprehension">Audio Test</button>
+            <button type="button" id="btn-drill-weak-queue" onclick="startWeakCardsSession()" class="hidden px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white">Drill Weak</button>
           </div>
         </div>
 
@@ -2099,10 +2399,10 @@
 
       <!-- Subview 7B: Combined Oral Exam Notes & Question Bank (Basis: Complete Oral Notes) -->
       <div id="oral-notes-view" class="hidden max-w-4xl mx-auto space-y-4">
-        <div class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="bg-white rounded-3xl border border-[#E2E8F0] p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <input id="oral-notes-search" oninput="debouncedOralNotesSearch()" type="text" placeholder="Search oral questions, answers, follow-ups, or topics (e.g. 図書館, 誕生日, 朝御飯, ニュース, 試験)..." class="flex-1 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-sky-500" />
           <button type="button" id="btn-oral-hide-ans" onclick="toggleOralBankHideAnswers()" class="shrink-0 px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-            🙈 Hide Answers
+            Hide Answers
           </button>
         </div>
         <div id="oral-notes-content" class="space-y-4"></div>
@@ -2127,9 +2427,9 @@
             <p id="rev-header-desc" class="text-xs text-slate-500 mt-0.5">Fill in each ( ) with one hiragana character and each ___ with the appropriate word. Accepts Hiragana, Kanji, or Romaji.</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="checkAllReviewQuestions()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">✅ Check All</button>
-            <button type="button" onclick="revealAllReviewQuestions()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition">👀 Reveal All</button>
-            <button type="button" onclick="resetAllReviewQuestions()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">↺ Reset</button>
+            <button type="button" onclick="checkAllReviewQuestions()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">Check All</button>
+            <button type="button" onclick="revealAllReviewQuestions()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition">Reveal All</button>
+            <button type="button" onclick="resetAllReviewQuestions()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Reset</button>
           </div>
         </div>
 
@@ -2166,25 +2466,27 @@
           <!-- Top Control Strip -->
           <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-1.5" id="editor-mode-bar">
-              <div class="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100 border border-slate-200/80">
-                <button type="button" data-edmode="hira" onclick="setEditorInputMode('hira')" class="edmode-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#4F46E5] text-white shadow-2xs transition">あ Hiragana</button>
-                <button type="button" data-edmode="kata" onclick="setEditorInputMode('kata')" class="edmode-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">ア Katakana</button>
-                <button type="button" data-edmode="direct" onclick="setEditorInputMode('direct')" class="edmode-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition" title="Native OS IME / Direct input (click only — not activated by shortcut)">⌨️ Direct / IME</button>
+              <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+                <button type="button" data-edmode="hira" onclick="setEditorInputMode('hira')" class="edmode-pill px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#4F46E5] text-white shadow-2xs transition">あ Hiragana</button>
+                <button type="button" data-edmode="kata" onclick="setEditorInputMode('kata')" class="edmode-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">ア Katakana</button>
+                <button type="button" data-edmode="direct" onclick="setEditorInputMode('direct')" class="edmode-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition" title="Native OS IME / Direct input (click only — not activated by shortcut)">Direct / IME</button>
               </div>
-              <span class="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-400 font-medium pl-1">
-                <kbd class="px-1.5 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-500">Shift+Tab</kbd>
+              <span class="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-500 font-medium pl-1">
+                <kbd class="px-1.5 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">Shift+Tab</kbd>
                 <span>/</span>
-                <kbd class="px-1.5 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-500">Alt+K</kbd>
+                <kbd class="px-1.5 py-0.2 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">Alt+K</kbd>
                 <span>あ↔ア</span>
               </span>
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="copyEditorText()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] text-xs font-bold transition">
-                📋 Copy
+              <button type="button" onclick="copyEditorText()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-[#4F46E5] text-xs font-bold transition flex items-center gap-1.5">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
               </button>
-              <button type="button" onclick="clearEditorText()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition">
-                🧹 Clear
+              <button type="button" onclick="clearEditorText()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold transition flex items-center gap-1.5">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+                <span>Clear</span>
               </button>
             </div>
           </div>
@@ -2194,6 +2496,7 @@
 
           <!-- Textarea Input -->
           <div class="space-y-2">
+            <label for="jp-editor-input" class="sr-only">Japanese text editor input</label>
             <textarea id="jp-editor-input" rows="4" oninput="handleEditorInput(event)" onkeydown="handleEditorKeydown(event)" placeholder="Type Romaji, Hiragana, Katakana, Kanji, or numbers (e.g. watashi wa toshokan de benkyou shimasu. 11ji, 2008nen)..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#4F46E5] focus:outline-none font-jp text-base sm:text-lg font-bold text-slate-900 bg-slate-50 focus:bg-white transition leading-relaxed"></textarea>
 
             <!-- Quick Symbol Bar & Templates -->
@@ -2235,11 +2538,13 @@
               </button>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="speakEditorText()" class="px-3.5 py-1.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition flex items-center gap-1.5">
-                <span>🔊</span><span>Pronounce All</span>
+              <button type="button" onclick="speakEditorText()" class="px-3.5 py-1.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span>Pronounce All</span>
               </button>
-              <button type="button" onclick="stopAllJapaneseAudio()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 text-xs font-bold transition" title="Stop audio (Esc)">
-                ⏹️ Stop
+              <button type="button" onclick="stopAllJapaneseAudio()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 text-xs font-bold transition flex items-center gap-1.5" title="Stop audio (Esc)">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                <span>Stop</span>
               </button>
             </div>
           </div>
@@ -2252,38 +2557,40 @@
   </main>
 
   <!-- Subtle Keyboard Shortcut Hint Footer -->
-  <footer class="max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-    <span>JASP1450 Scientific Memory Lab • FSRS-5 Spaced Repetition</span>
-    <div class="hidden sm:flex items-center gap-3 font-mono">
-      <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">/</kbd> Search</span>
-      <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">Space</kbd> Flip</span>
-      <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">1–4</kbd> Rate / Answer</span>
-      <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">Z</kbd> Undo</span>
+  <footer class="max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+    <span class="font-medium">JASP1450 Scientific Memory Lab &middot; FSRS-5 Spaced Repetition</span>
+    <div class="hidden sm:flex items-center gap-3 font-mono text-[11px]">
+      <span><kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">/</kbd> Search</span>
+      <span><kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">Space</kbd> Flip</span>
+      <span><kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">1–4</kbd> Rate / Answer</span>
+      <span><kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">Z</kbd> Undo</span>
     </div>
   </footer>
 
-  <!-- Floating Back-to-Top Button -->
-  <button type="button" id="btn-back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to top" class="hidden fixed bottom-5 left-5 z-40 w-9 h-9 rounded-full bg-white/95 dark:bg-slate-800 border border-slate-200 shadow-lg text-slate-700 hover:text-[#4F46E5] hover:border-indigo-300 flex items-center justify-center text-sm font-extrabold transition">
-    ↑
+  <!-- Floating Back-to-Top Button (44x44px touch target) -->
+  <button type="button" id="btn-back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll back to top" title="Back to top" class="hidden fixed bottom-5 left-5 z-40 w-11 h-11 rounded-full bg-white/95 dark:bg-slate-800 border border-slate-200 shadow-lg text-slate-700 hover:text-[#4F46E5] hover:border-indigo-300 flex items-center justify-center transition">
+    <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
   <!-- Persistent DOM Audio Player for iOS/Safari & Chromium iframe compatibility -->
   <audio id="jp-tts-player" playsinline preload="none" class="hidden"></audio>
 
   <!-- ==================== FLOATING JAPANESE WORD INSPECTOR POPOVER ==================== -->
-  <div id="jp-word-popover" onmouseenter="cancelHideGlossPopover()" onmouseleave="scheduleHideGlossPopover()" class="hidden animate-popover fixed z-50 w-72 sm:w-80 bg-white/98 backdrop-blur-md rounded-2xl border border-indigo-200 shadow-xl p-3.5 space-y-2 transition-opacity duration-150">
+  <div id="jp-word-popover" onmouseenter="cancelHideGlossPopover()" onmouseleave="scheduleHideGlossPopover()" class="hidden animate-popover fixed z-50 w-72 sm:w-80 bg-white/98 backdrop-blur-md rounded-2xl border border-indigo-200 shadow-xl p-4 space-y-2.5 transition-opacity duration-150">
     <div class="flex items-start justify-between gap-2">
       <div class="min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span id="pop-lesson" class="px-1.5 py-0.5 rounded bg-indigo-50 text-[#4F46E5] text-[10px] font-extrabold">第1課</span>
           <span id="pop-pos" class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">名詞</span>
         </div>
-        <h4 id="pop-jp" class="font-jp text-xl font-extrabold text-slate-900 mt-1.5 leading-snug"><ruby>単語<rt>たんご</rt></ruby></h4>
+        <h4 id="pop-jp" class="font-jp-display text-xl font-bold text-slate-900 mt-1.5 leading-snug"><ruby>単語<rt>たんご</rt></ruby></h4>
         <p id="pop-romaji" class="text-[11px] font-mono font-semibold text-indigo-600">tango</p>
       </div>
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" id="pop-audio-btn" class="p-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] text-xs font-bold transition" title="Listen">🔊</button>
-        <button type="button" id="pop-jump-btn" class="px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-[#4F46E5] text-slate-700 hover:text-white text-[11px] font-extrabold transition" title="Open in Flashcards">Card →</button>
+        <button type="button" id="pop-audio-btn" aria-label="Pronounce word" class="p-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#4F46E5] transition" title="Listen">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <button type="button" id="pop-jump-btn" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-[#4F46E5] text-slate-700 hover:text-white text-[11px] font-extrabold transition" title="Open in Flashcards">Card &rarr;</button>
       </div>
     </div>
 
@@ -2301,25 +2608,28 @@
         <p id="pop-example-jp" class="font-jp text-xs font-bold text-slate-800 leading-relaxed"></p>
         <p id="pop-example-en" class="text-[11px] text-slate-500"></p>
       </div>
-      <button type="button" id="pop-example-audio-btn" class="shrink-0 p-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-[11px]" title="Listen example">🔊</button>
+      <button type="button" id="pop-example-audio-btn" aria-label="Listen to example sentence" class="shrink-0 p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-[#4F46E5]" title="Listen example">
+        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
     </div>
   </div>
 
   <!-- ==================== GLOBAL DICTIONARY & KNOWLEDGE SEARCH MODAL ==================== -->
-  <div id="global-search-modal" onclick="if(event.target===this) closeGlobalSearchModal();" class="hidden animate-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 pt-10 sm:pt-16">
-    <div class="animate-modal bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[82vh]">
+  <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="Global Dictionary and Knowledge Search" onclick="if(event.target===this) closeGlobalSearchModal();" class="hidden animate-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 pt-10 sm:pt-16">
+    <div class="animate-modal bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[82vh]">
       <div class="p-4 sm:p-5 border-b border-slate-100 space-y-3">
-        <div class="flex items-center gap-2">
-          <span class="text-base">🔍</span>
+        <div class="flex items-center gap-2.5">
+          <svg class="ui-icon ui-icon-lg text-slate-400" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label for="global-search-input" class="sr-only">Search Kanji, Hiragana, Romaji, English, or Chinese</label>
           <input id="global-search-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="debouncedGlobalSearch()" placeholder="Search Kanji, Hiragana, Romaji, English, or Chinese..." class="flex-1 bg-transparent text-sm sm:text-base font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none" />
-          <span id="global-search-count" class="text-[11px] font-mono font-bold text-slate-400 shrink-0"></span>
-          <button type="button" onclick="closeGlobalSearchModal()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">Esc</button>
+          <span id="global-search-count" class="text-[11px] font-mono font-bold text-slate-500 shrink-0"></span>
+          <button type="button" onclick="closeGlobalSearchModal()" aria-label="Close search" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-mono font-bold transition">Esc</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" data-gsf="ALL" onclick="setGlobalSearchFilter('ALL')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#4F46E5] text-white">All</button>
-          <button type="button" id="gsf-chapter-pill" data-gsf="CHAPTER" onclick="setGlobalSearchFilter('CHAPTER')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">📖 All Chapters</button>
-          <button type="button" id="gsf-page-pill" data-gsf="PAGE" onclick="setGlobalSearchFilter('PAGE')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">📄 Notes</button>
+          <button type="button" id="gsf-chapter-pill" data-gsf="CHAPTER" onclick="setGlobalSearchFilter('CHAPTER')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">All Chapters</button>
+          <button type="button" id="gsf-page-pill" data-gsf="PAGE" onclick="setGlobalSearchFilter('PAGE')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Notes</button>
           <button type="button" data-gsf="WORDS" onclick="setGlobalSearchFilter('WORDS')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Words</button>
           <button type="button" data-gsf="NOTES" onclick="setGlobalSearchFilter('NOTES')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Notes</button>
           <button type="button" data-gsf="DIALOGUES" onclick="setGlobalSearchFilter('DIALOGUES')" class="gsf-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Dialogues</button>
@@ -2328,73 +2638,83 @@
       </div>
 
       <div id="global-search-results" class="p-3 sm:p-4 overflow-y-auto space-y-2 flex-1"></div>
+
+      <div class="px-4 py-2.5 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+        <span>&uarr;&darr; Navigate &middot; &crarr; Jump &amp; Highlight</span>
+        <span>Esc Close</span>
+      </div>
     </div>
   </div>
 
   <!-- ==================== DIRECT & LOCKED LINK BUILDER MODAL ==================== -->
-  <div id="direct-link-modal" onclick="if(event.target===this) closeDirectLinkModal();" class="hidden animate-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="animate-modal bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200">
+  <div id="direct-link-modal" role="dialog" aria-modal="true" aria-label="Direct and Locked Link Builder" onclick="if(event.target===this) closeDirectLinkModal();" class="hidden animate-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="animate-modal bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">🔗 Direct &amp; Locked Link Builder</h3>
-          <p class="text-[11px] text-slate-500 mt-0.5">Generate a shareable URL for this page, or lock it so other pages &amp; controls are hidden.</p>
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <svg class="ui-icon text-[#4F46E5]" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Direct &amp; Locked Link Builder</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">Generate a direct URL for this page, or lock it so other pages and controls are hidden.</p>
         </div>
-        <button type="button" onclick="closeDirectLinkModal()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">✕</button>
+        <button type="button" onclick="closeDirectLinkModal()" aria-label="Close modal" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
       <div class="space-y-3">
         <!-- Current Target Summary -->
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="font-bold text-slate-600">Target: <strong id="dl-target-summary" class="text-[#4F46E5]">ALL • notes</strong></span>
-          <span class="text-[10px] font-mono text-slate-400">Supports ?query &amp; #hash</span>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-slate-600">Target: <strong id="dl-target-summary" class="text-[#4F46E5]">ALL &middot; notes</strong></span>
+          <span class="text-[11px] font-mono text-slate-500">Supports ?query &amp; #hash</span>
         </div>
 
         <!-- Optional Sub-Section Picker -->
         <div id="dl-part-wrap" class="space-y-1">
-          <label for="dl-part-select" class="block text-[11px] font-extrabold text-slate-600">Sub-Section (Optional)</label>
+          <label for="dl-part-select" class="block text-xs font-bold text-slate-700">Sub-Section (Optional)</label>
           <select id="dl-part-select" onchange="updateDirectLinkPreview()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#4F46E5]"></select>
         </div>
 
         <!-- Lock Variant Selector -->
         <div class="space-y-1.5">
-          <span class="block text-[11px] font-extrabold text-slate-600">Access Variant</span>
+          <span class="block text-xs font-bold text-slate-700">Access Variant</span>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-dllock="none" onclick="setDirectLinkLockMode('none')" class="dl-lock-btn p-2.5 rounded-2xl border-2 border-[#4F46E5] bg-indigo-50 text-left transition">
-              <div class="text-xs font-extrabold text-[#4F46E5]">🔓 Normal Direct Link</div>
-              <div class="text-[10px] text-slate-500 mt-0.5">Opens here; full navigation kept</div>
+            <button type="button" data-dllock="none" onclick="setDirectLinkLockMode('none')" class="dl-lock-btn p-2.5 rounded-xl border-2 border-[#4F46E5] bg-indigo-50 text-left transition">
+              <div class="text-xs font-extrabold text-[#4F46E5]">Normal Direct Link</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Opens here; full navigation kept</div>
             </button>
-            <button type="button" data-dllock="section" onclick="setDirectLinkLockMode('section')" class="dl-lock-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-left hover:bg-indigo-50/50 transition">
-              <div class="text-xs font-extrabold text-slate-800">🔒 Section Only</div>
-              <div class="text-[10px] text-slate-500 mt-0.5">Hides other chapters &amp; search</div>
+            <button type="button" data-dllock="section" onclick="setDirectLinkLockMode('section')" class="dl-lock-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-left hover:bg-indigo-50/50 transition">
+              <div class="text-xs font-extrabold text-slate-800">Section Only</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Hides other chapters &amp; search</div>
             </button>
-            <button type="button" data-dllock="page" onclick="setDirectLinkLockMode('page')" class="dl-lock-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-left hover:bg-indigo-50/50 transition">
-              <div class="text-xs font-extrabold text-slate-800">🔐 Page Only</div>
-              <div class="text-[10px] text-slate-500 mt-0.5">Removes all other tabs &amp; pages</div>
+            <button type="button" data-dllock="page" onclick="setDirectLinkLockMode('page')" class="dl-lock-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-left hover:bg-indigo-50/50 transition">
+              <div class="text-xs font-extrabold text-slate-800">Page Only</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Removes all other tabs &amp; pages</div>
             </button>
-            <button type="button" data-dllock="part" id="dl-lock-part-btn" onclick="setDirectLinkLockMode('part')" class="dl-lock-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-left hover:bg-indigo-50/50 disabled:opacity-40 disabled:pointer-events-none transition">
-              <div class="text-xs font-extrabold text-slate-800">🎯 Sub-Section Only</div>
-              <div class="text-[10px] text-slate-500 mt-0.5">Shows only the chosen part</div>
+            <button type="button" data-dllock="part" id="dl-lock-part-btn" onclick="setDirectLinkLockMode('part')" class="dl-lock-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-left hover:bg-indigo-50/50 disabled:opacity-40 disabled:pointer-events-none transition">
+              <div class="text-xs font-extrabold text-slate-800">Sub-Section Only</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Shows only the chosen part</div>
             </button>
           </div>
         </div>
 
         <!-- Generated URL Output -->
         <div class="space-y-1">
-          <label for="dl-url-output" class="block text-[11px] font-extrabold text-slate-600">Generated Direct Link</label>
-          <input id="dl-url-output" type="text" readonly onclick="this.select()" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 font-mono text-[11px] font-semibold text-slate-700 focus:outline-none focus:border-[#4F46E5]" />
+          <label for="dl-url-output" class="block text-xs font-bold text-slate-700">Generated Direct Link</label>
+          <input id="dl-url-output" type="text" readonly onclick="this.select()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-mono text-[11px] font-semibold text-slate-700 focus:outline-none focus:border-[#4F46E5]" />
         </div>
       </div>
 
       <div class="grid grid-cols-2 gap-2 pt-1">
-        <button type="button" onclick="copyDirectLinkUrl()" class="py-2.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-extrabold transition">📋 Copy Link</button>
-        <button type="button" onclick="previewDirectLinkHere()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">👁️ Preview Here</button>
+        <button type="button" onclick="copyDirectLinkUrl()" class="py-2.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-extrabold transition">Copy Link</button>
+        <button type="button" onclick="previewDirectLinkHere()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">Preview Here</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== RESET CONFIRMATION MODAL ==================== -->
-  <div id="reset-modal" class="hidden animate-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="animate-modal bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl border border-slate-200">
+  <div id="reset-modal" role="dialog" aria-modal="true" aria-label="Reset SRS Progress Confirmation" class="hidden animate-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="animate-modal bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl border border-slate-200">
       <h3 class="text-base font-bold text-slate-900">Reset All SRS Progress?</h3>
       <p class="text-xs text-slate-600 leading-relaxed">This clears all FSRS-5 memory intervals and mastery states across your vocabulary cards. This action cannot be undone.</p>
       <div class="grid grid-cols-2 gap-2 pt-1">
@@ -9505,15 +9825,15 @@
           autoCardAudio = p.autoCardAudio;
           const audioOpt = document.getElementById('card-auto-audio-btn');
           if (audioOpt) {
-            audioOpt.textContent = autoCardAudio ? '🔊 Auto-Audio' : '🔇 Auto-Audio';
+            audioOpt.textContent = autoCardAudio ? 'Auto-Audio: ON' : 'Auto-Audio: OFF';
             audioOpt.className = autoCardAudio
-              ? 'px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#4F46E5]'
-              : 'px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50';
+              ? 'px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#4F46E5]'
+              : 'px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50';
           }
         }
         if (p.inputMode === 'MCQ' || p.inputMode === 'TYPE') {
           inputMode = p.inputMode;
-          const label = inputMode === 'TYPE' ? '⌨️ Type JP' : '🔘 MCQ';
+          const label = inputMode === 'TYPE' ? 'Type JP' : 'MCQ';
           ['quiz-input-mode-btn', 'cloze-input-mode-btn', 'pattern-input-mode-btn', 'counter-input-mode-btn'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.textContent = label;
@@ -9521,7 +9841,7 @@
         }
         if (['EN_JP', 'JP_EN', 'LISTEN_EN', 'MIXED'].includes(p.quizDirectionMode)) {
           quizDirectionMode = p.quizDirectionMode;
-          const labels = { EN_JP: '🔄 EN → JP Only', JP_EN: '🔄 JP → EN Only', LISTEN_EN: '🎧 Listen → EN', MIXED: '🔀 Mixed EN ↔ JP' };
+          const labels = { EN_JP: 'EN → JP Only', JP_EN: 'JP → EN Only', LISTEN_EN: 'Listen → EN', MIXED: 'Mixed EN ↔ JP' };
           const btn = document.getElementById('quiz-direction-btn');
           if (btn) btn.textContent = labels[quizDirectionMode];
         }
@@ -9877,13 +10197,16 @@
 
       if (remBadge) remBadge.textContent = `${dueQueue.length} left`;
       if (undoBtn) undoBtn.disabled = srsUndoStack.length === 0;
-      if (dirBtn) dirBtn.textContent = cardDirection === 'EN_JP' ? '🔄 EN → JP' : '🔄 JP → EN';
-      if (methodBtn) methodBtn.textContent = srsRecallMethod === 'TYPE' ? '⌨️ Type & Check' : '👁️ Self-Check';
+      if (dirBtn) dirBtn.textContent = cardDirection === 'EN_JP' ? 'EN → JP' : 'JP → EN';
+      if (methodBtn) methodBtn.textContent = srsRecallMethod === 'TYPE' ? 'Type & Check' : 'Self-Check';
       if (autoAudioBtn) {
-        autoAudioBtn.textContent = autoCardAudio ? '🔊 Auto-Audio' : '🔇 Auto-Audio';
+        autoAudioBtn.textContent = autoCardAudio ? 'Auto-Audio: ON' : 'Auto-Audio: OFF';
         autoAudioBtn.className = autoCardAudio
-          ? 'px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#4F46E5]'
-          : 'px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50';
+          ? 'px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#4F46E5]'
+          : 'px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50';
+      }
+      if (queueBtn) {
+        queueBtn.textContent = weakOnlySession ? 'Weak Only' : (cramMode ? 'All Cards' : 'Due Queue');
       }
       if (queueBtn) {
         queueBtn.textContent = weakOnlySession ? '🩹 Weak Only' : (cramMode ? 'All Cards' : 'Due Queue');
@@ -9934,7 +10257,7 @@
         if (backJpEl) backJpEl.textContent = `${currentCard.en} • ${currentCard.zh}`;
         if (backRevealEl) {
           backRevealEl.innerHTML = `
-            <div class="font-jp text-3xl sm:text-4xl font-extrabold text-slate-900 leading-relaxed">${rubyHtml}</div>
+            <div class="font-jp-display text-3xl sm:text-4xl font-bold text-slate-900 leading-relaxed">${rubyHtml}</div>
             <div class="text-xs sm:text-sm font-mono font-semibold text-indigo-600 mt-1">${stdRomaji}</div>
           `;
         }
@@ -9950,7 +10273,7 @@
       } else {
         if (frontAudioBtn) frontAudioBtn.classList.remove('hidden');
         if (typeForm) typeForm.classList.add('hidden');
-        if (frontJpEl) frontJpEl.innerHTML = rubyHtml;
+        if (frontJpEl) frontJpEl.innerHTML = `<span class="font-jp-display">${rubyHtml}</span>`;
         if (frontRomajiEl) {
           frontRomajiEl.textContent = stdRomaji;
           frontRomajiEl.classList.remove('hidden');
@@ -10413,8 +10736,11 @@
     // =========================================================================
     // 9. ANTI-OVERLAP JAPANESE AUDIO & DUOLINGO-STYLE WEB AUDIO SFX
     // =========================================================================
+    const VOICE_PREF_KEY = 'jasp1450_jp_voice_v1';
     let selectedJpVoice = null;
+    let preferredJpVoiceName = '';
     let speechFallbackTimer = null;
+    let speechDeferTimer = null;
     let speechPlaybackToken = 0;
     let activeUtterance = null;
     let sharedAudioCtx = null;
@@ -10527,23 +10853,215 @@
       } catch (e) {}
     }
 
+    function scoreJapaneseVoice(v) {
+      const name = (v && v.name) ? v.name : '';
+      const lang = (v && v.lang) ? v.lang.toLowerCase() : '';
+      let score = 0;
+      if (lang === 'ja-jp' || lang === 'ja_jp') score += 20;
+      else if (lang.startsWith('ja')) score += 10;
+      if (/natural|neural|premium|enhanced/i.test(name)) score += 60;
+      if (/nanami|keita|shiori|mayu|naoki|daichi|aoi/i.test(name)) score += 50;
+      if (/google\s*日本語|google\s*japanese/i.test(name)) score += 45;
+      if (/kyoko|otoya|o-ren|hattori/i.test(name)) score += 38;
+      if (/haruka|ayumi|ichiro|sayaka/i.test(name)) score += 28;
+      if (v && v.localService) score += 4;
+      return score;
+    }
+
+    function getSortedJapaneseVoices() {
+      if (!('speechSynthesis' in window)) return [];
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices
+        .filter(v => (v.lang || '').toLowerCase().includes('ja'))
+        .sort((a, b) => scoreJapaneseVoice(b) - scoreJapaneseVoice(a));
+    }
+
+    function populateVoiceSelector(jpVoices) {
+      const sel = document.getElementById('tts-voice-select');
+      if (!sel) return;
+      const list = Array.isArray(jpVoices) ? jpVoices : getSortedJapaneseVoices();
+      const opts = [`<option value="">Auto (Best Japanese)</option>`];
+      list.forEach(v => {
+        const safeVal = (v.name || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        opts.push(`<option value="${safeVal}">${safeVal}</option>`);
+      });
+      sel.innerHTML = opts.join('');
+      sel.value = preferredJpVoiceName && list.some(v => v.name === preferredJpVoiceName) ? preferredJpVoiceName : '';
+    }
+
     function pickBestJapaneseVoice() {
       if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices() || [];
-      const jpVoices = voices.filter(v => (v.lang || '').toLowerCase().includes('ja'));
+      if (!preferredJpVoiceName) {
+        try {
+          preferredJpVoiceName = localStorage.getItem(VOICE_PREF_KEY) || '';
+        } catch (e) {}
+      }
+      const jpVoices = getSortedJapaneseVoices();
       selectedJpVoice =
-        jpVoices.find(v => /kyoko|otoya|haruka|nanami|google 日本語/i.test(v.name)) ||
+        (preferredJpVoiceName && jpVoices.find(v => v.name === preferredJpVoiceName)) ||
         jpVoices[0] ||
         null;
+      populateVoiceSelector(jpVoices);
+    }
+
+    function setPreferredJpVoice(voiceName) {
+      preferredJpVoiceName = (voiceName || '').trim();
+      try {
+        if (preferredJpVoiceName) localStorage.setItem(VOICE_PREF_KEY, preferredJpVoiceName);
+        else localStorage.removeItem(VOICE_PREF_KEY);
+      } catch (e) {}
+      pickBestJapaneseVoice();
+      speakJapanese('こんにちは');
     }
 
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = pickBestJapaneseVoice;
     }
 
+    function normalizeForJapaneseTTS(raw) {
+      if (!raw) return '';
+      let s = String(raw)
+        .replace(/（[^）]*）/g, '')
+        .replace(/\([^)]*\)/g, '')
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[／/]/g, '、')
+        .replace(/・/g, '、')
+        .replace(/[〜~…]/g, '');
+
+      // Normalize CUHK / Hong Kong terms, Chinese surnames & irregular textbook readings
+      const ttsDict = [
+        ['新亜書院', 'しんあしょいん'],
+        ['崇基学院', 'すうきがくいん'],
+        ['聯合書院', 'れんごうしょいん'],
+        ['中文大学', 'ちゅうぶんだいがく'],
+        ['馬鞍山', 'マーオンさん'],
+        ['沙田', 'サーティン'],
+        ['大埔', 'タイポー'],
+        ['茅台酒', 'マオタイしゅ'],
+        ['飲茶', 'ヤムチャ'],
+        ['何年生まれ', 'なんねんうまれ'],
+        ['何時間', 'なんじかん'],
+        ['何週間', 'なんしゅうかん'],
+        ['何か月', 'なんかげつ'],
+        ['何年生', 'なんねんせい'],
+        ['何曜日', 'なんようび'],
+        ['何時', 'なんじ'],
+        ['何回', 'なんかい'],
+        ['何本', 'なんぼん'],
+        ['何人', 'なんにん'],
+        ['何冊', 'なんさつ'],
+        ['何枚', 'なんまい'],
+        ['何日', 'なんにち'],
+        ['何月', 'なんがつ'],
+        ['何年', 'なんねん'],
+        ['何ですか', 'なんですか'],
+        ['朝御飯', 'あさごはん'],
+        ['昼御飯', 'ひるごはん'],
+        ['晩御飯', 'ばんごはん'],
+        ['御飯', 'ごはん'],
+        ['今朝', 'けさ'],
+        ['昨日', 'きのう'],
+        ['今日', 'きょう'],
+        ['今年', 'ことし'],
+        ['去年', 'きょねん'],
+        ['来年', 'らいねん'],
+        ['毎朝', 'まいあさ'],
+        ['毎晩', 'まいばん'],
+        ['毎日', 'まいにち'],
+        ['毎年', 'まいとし'],
+        ['八百屋', 'やおや'],
+        ['上手', 'じょうず'],
+        ['下手', 'へた'],
+        ['一年生', 'いちねんせい'],
+        ['二年生', 'にねんせい'],
+        ['三年生', 'さんねんせい'],
+        ['四年生', 'よねんせい'],
+        ['陳さん', 'チンさん'], ['陳先生', 'チンせんせい'],
+        ['王さん', 'オーさん'], ['王先生', 'オーせんせい'],
+        ['黄さん', 'コーさん'], ['黄先生', 'コーせんせい'],
+        ['李さん', 'リさん'], ['李先生', 'リせんせい'],
+        ['張さん', 'チョーさん'], ['張先生', 'チョーせんせい'],
+        ['周さん', 'シューさん'], ['周先生', 'シューせんせい'],
+        ['郭さん', 'カクさん'], ['郭先生', 'カクせんせい'],
+        ['馮さん', 'ヒョーさん'], ['楊さん', 'ヨーさん'],
+        ['石さん', 'セキさん'], ['呉さん', 'ゴさん'], ['洪さん', 'コーさん']
+      ];
+      for (let i = 0; i < ttsDict.length; i++) {
+        s = s.split(ttsDict[i][0]).join(ttsDict[i][1]);
+      }
+
+      // Normalize irregular digit + counter readings safely (avoiding multi-digit collisions like 14時)
+      const numCounterRules = [
+        [/(^|[^\d])20日/g, '$1はつか'],
+        [/(^|[^\d])14日/g, '$1じゅうよっか'],
+        [/(^|[^\d])24日/g, '$1にじゅうよっか'],
+        [/(^|[^\d])4月/g, '$1しがつ'],
+        [/(^|[^\d])7月/g, '$1しちがつ'],
+        [/(^|[^\d])9月/g, '$1くがつ'],
+        [/(^|[^\d])4時間/g, '$1よじかん'],
+        [/(^|[^\d])9時間/g, '$1くじかん'],
+        [/(^|[^\d])4時/g, '$1よじ'],
+        [/(^|[^\d])7時/g, '$1しちじ'],
+        [/(^|[^\d])9時/g, '$1くじ'],
+        [/(^|[^\d])1人/g, '$1ひとり'],
+        [/(^|[^\d])2人/g, '$1ふたり'],
+        [/(^|[^\d])4人/g, '$1よにん'],
+        [/(^|[^\d])1本/g, '$1いっぽん'],
+        [/(^|[^\d])3本/g, '$1さんぼん'],
+        [/(^|[^\d])6本/g, '$1ろっぽん'],
+        [/(^|[^\d])8本/g, '$1はっぽん'],
+        [/(^|[^\d])10本/g, '$1じゅっぽん'],
+        [/(^|[^\d])1分/g, '$1いっぷん'],
+        [/(^|[^\d])3分/g, '$1さんぷん'],
+        [/(^|[^\d])4分/g, '$1よんぷん'],
+        [/(^|[^\d])6分/g, '$1ろっぷん'],
+        [/(^|[^\d])8分/g, '$1はっぷん'],
+        [/(^|[^\d])10分/g, '$1じゅっぷん'],
+        [/(^|[^\d])30分/g, '$1さんじゅっぷん']
+      ];
+      for (let i = 0; i < numCounterRules.length; i++) {
+        s = s.replace(numCounterRules[i][0], numCounterRules[i][1]);
+      }
+
+      return s
+        .replace(/、+/g, '、')
+        .replace(/^[、。,\s]+|[、,\s]+$/g, '')
+        .trim();
+    }
+
+    function splitJapaneseIntoChunks(text) {
+      if (!text) return [];
+      const rawSentences = text.match(/[^。！？\n]+[。！？]?/g) || [text];
+      const chunks = [];
+      rawSentences.forEach(seg => {
+        const trimmed = seg.trim();
+        if (!trimmed) return;
+        if (trimmed.length <= 85) {
+          chunks.push(trimmed);
+        } else {
+          const parts = trimmed.split(/(?<=、)/);
+          let buf = '';
+          parts.forEach(p => {
+            if ((buf + p).length > 85 && buf) {
+              chunks.push(buf.trim());
+              buf = p;
+            } else {
+              buf += p;
+            }
+          });
+          if (buf.trim()) chunks.push(buf.trim());
+        }
+      });
+      return chunks.length ? chunks : [text];
+    }
+
     function stopAllJapaneseAudio() {
       speechPlaybackToken += 1;
       clearWordHighlights();
+      if (speechDeferTimer) {
+        clearTimeout(speechDeferTimer);
+        speechDeferTimer = null;
+      }
       if (speechFallbackTimer) {
         clearTimeout(speechFallbackTimer);
         speechFallbackTimer = null;
@@ -10566,7 +11084,7 @@
     }
 
     function speakJapanese(text, onFinished, trackerEl) {
-      const cleanText = (text || '').replace(/（[^）]*）/g, '').trim();
+      const cleanText = normalizeForJapaneseTTS(text);
       if (!cleanText) {
         if (typeof onFinished === 'function') onFinished();
         return;
@@ -10601,39 +11119,68 @@
       };
 
       if ('speechSynthesis' in window) {
-        try {
-          if (!selectedJpVoice) pickBestJapaneseVoice();
-          window.speechSynthesis.resume();
-          const utt = new SpeechSynthesisUtterance(cleanText);
-          utt.lang = 'ja-JP';
-          if (selectedJpVoice) utt.voice = selectedJpVoice;
-          utt.rate = speechRate;
-          let started = false;
-          utt.onstart = () => {
-            started = true;
-            if (speechFallbackTimer) {
-              clearTimeout(speechFallbackTimer);
-              speechFallbackTimer = null;
-            }
-            if (trackerEl && token === speechPlaybackToken) {
-              startSentenceWordTracker(trackerEl, cleanText.length, () => utt);
-            }
-          };
-          utt.onend = () => notifyFinished();
-          utt.onerror = () => {
-            if (!started && token === speechPlaybackToken) playCloudFallback();
-            else notifyFinished();
-          };
-          activeUtterance = utt;
-          window.speechSynthesis.speak(utt);
-          speechFallbackTimer = setTimeout(() => {
-            if (!started && token === speechPlaybackToken) {
-              try { window.speechSynthesis.cancel(); } catch (e) {}
-              playCloudFallback();
-            }
-          }, 900);
-          return;
-        } catch (e) {}
+        const chunks = splitJapaneseIntoChunks(cleanText);
+        // Short post-cancel defer prevents Chrome/Edge/Safari from silently dropping speech
+        speechDeferTimer = setTimeout(() => {
+          speechDeferTimer = null;
+          if (token !== speechPlaybackToken) return;
+          try {
+            if (!selectedJpVoice) pickBestJapaneseVoice();
+            window.speechSynthesis.resume();
+
+            const speakChunkAt = (idx) => {
+              if (token !== speechPlaybackToken) return;
+              if (idx >= chunks.length) {
+                notifyFinished();
+                return;
+              }
+              const chunk = chunks[idx];
+              const utt = new SpeechSynthesisUtterance(chunk);
+              utt.lang = 'ja-JP';
+              if (selectedJpVoice) utt.voice = selectedJpVoice;
+              utt.rate = speechRate;
+              utt.pitch = 1.0;
+
+              let started = false;
+              utt.onstart = () => {
+                started = true;
+                if (speechFallbackTimer) {
+                  clearTimeout(speechFallbackTimer);
+                  speechFallbackTimer = null;
+                }
+                if (idx === 0 && trackerEl && token === speechPlaybackToken) {
+                  startSentenceWordTracker(trackerEl, cleanText.length, chunks.length === 1 ? () => utt : null);
+                }
+              };
+              utt.onend = () => {
+                if (token !== speechPlaybackToken) return;
+                speakChunkAt(idx + 1);
+              };
+              utt.onerror = () => {
+                if (token !== speechPlaybackToken) return;
+                if (idx === 0 && !started) playCloudFallback();
+                else speakChunkAt(idx + 1);
+              };
+
+              activeUtterance = utt;
+              window.speechSynthesis.speak(utt);
+
+              if (idx === 0) {
+                speechFallbackTimer = setTimeout(() => {
+                  if (!started && token === speechPlaybackToken) {
+                    try { window.speechSynthesis.cancel(); } catch (e) {}
+                    playCloudFallback();
+                  }
+                }, 1100);
+              }
+            };
+
+            speakChunkAt(0);
+          } catch (e) {
+            playCloudFallback();
+          }
+        }, 35);
+        return;
       }
       playCloudFallback();
     }
@@ -10722,32 +11269,32 @@
           const isActive = pSec === sec;
           if (pSec === 'KANAKANJI') {
             pill.className = isActive
-              ? 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-500 text-white'
-              : 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 border border-amber-200/80 text-amber-900 hover:bg-amber-100';
+              ? 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-600 text-white shadow-xs flex items-center gap-1.5'
+              : 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-amber-300/80 text-amber-900 hover:bg-amber-50 flex items-center gap-1.5';
           } else if (pSec === 'COUNTERS') {
             pill.className = isActive
-              ? 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-600 text-white'
-              : 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-200/80 text-emerald-900 hover:bg-emerald-100';
+              ? 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-700 text-white shadow-xs flex items-center gap-1.5'
+              : 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-emerald-300/80 text-emerald-900 hover:bg-emerald-50 flex items-center gap-1.5';
           } else if (pSec === 'CATEGORIES') {
             pill.className = isActive
-              ? 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-purple-600 text-white'
-              : 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-50 border border-purple-200/80 text-purple-900 hover:bg-purple-100';
+              ? 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-purple-700 text-white shadow-xs flex items-center gap-1.5'
+              : 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-purple-300/80 text-purple-900 hover:bg-purple-50 flex items-center gap-1.5';
           } else if (pSec === 'ORAL') {
             pill.className = isActive
-              ? 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-600 text-white'
-              : 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 border border-sky-200/80 text-sky-900 hover:bg-sky-100';
+              ? 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-700 text-white shadow-xs flex items-center gap-1.5'
+              : 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-sky-300/80 text-sky-900 hover:bg-sky-50 flex items-center gap-1.5';
           } else if (pSec === 'REVIEW') {
             pill.className = isActive
-              ? 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-600 text-white'
-              : 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 border border-rose-200/80 text-rose-900 hover:bg-rose-100';
+              ? 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-700 text-white shadow-xs flex items-center gap-1.5'
+              : 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-rose-300/80 text-rose-900 hover:bg-rose-50 flex items-center gap-1.5';
           } else if (pSec === 'EDITOR') {
             pill.className = isActive
-              ? 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#4F46E5] text-white'
-              : 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 border border-indigo-200/80 text-indigo-900 hover:bg-indigo-100';
+              ? 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#4F46E5] text-white shadow-xs flex items-center gap-1.5'
+              : 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-indigo-300/80 text-indigo-900 hover:bg-indigo-50 flex items-center gap-1.5';
           } else {
             pill.className = isActive
-              ? 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold bg-[#4F46E5] text-white'
-              : 'curriculum-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+              ? 'curriculum-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white shadow-xs'
+              : 'curriculum-pill shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100';
           }
           if (isActive && pill.scrollIntoView) {
             pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -10924,8 +11471,8 @@
         const el = document.getElementById(id);
         if (!el) return;
         el.className = k === mode
-          ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white'
-          : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100';
+          ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white flex items-center gap-1.5 shadow-2xs'
+          : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5';
       });
 
       if (mode === 'chart') {
@@ -10967,8 +11514,8 @@
         const el = document.getElementById(id);
         if (!el) return;
         el.className = k === mode
-          ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white'
-          : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100';
+          ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4F46E5] text-white flex items-center gap-1.5 shadow-2xs'
+          : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5';
       });
 
       const emptyQuizBtn = document.getElementById('btn-empty-to-quiz');
@@ -11106,7 +11653,7 @@
     function toggleInputMode() {
       inputMode = inputMode === 'MCQ' ? 'TYPE' : 'MCQ';
       saveStudyPreferences();
-      const label = inputMode === 'TYPE' ? '⌨️ Type JP' : '🔘 MCQ';
+      const label = inputMode === 'TYPE' ? 'Type JP' : 'MCQ';
       ['quiz-input-mode-btn', 'cloze-input-mode-btn', 'pattern-input-mode-btn', 'counter-input-mode-btn'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = label;
@@ -11120,10 +11667,10 @@
     function cycleQuizDirectionMode() {
       const order = ['EN_JP', 'JP_EN', 'LISTEN_EN', 'MIXED'];
       const labels = {
-        EN_JP: '🔄 EN → JP Only',
-        JP_EN: '🔄 JP → EN Only',
-        LISTEN_EN: '🎧 Listen → EN',
-        MIXED: '🔀 Mixed EN ↔ JP'
+        EN_JP: 'EN → JP Only',
+        JP_EN: 'JP → EN Only',
+        LISTEN_EN: 'Listen → EN',
+        MIXED: 'Mixed EN ↔ JP'
       };
       quizDirectionMode = order[(order.indexOf(quizDirectionMode) + 1) % order.length];
       saveStudyPreferences();
@@ -13681,7 +14228,7 @@
         btn.className = deckAudioBlindMode
           ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#4F46E5] text-white transition'
           : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-[#4F46E5] hover:bg-indigo-100 border border-indigo-200/80 transition';
-        btn.textContent = deckAudioBlindMode ? '👁️ Reveal Words' : '🎧 Audio Test';
+        btn.textContent = deckAudioBlindMode ? 'Reveal Words' : 'Audio Test';
       }
       renderDeckListView();
     }
@@ -14929,8 +15476,8 @@
       document.querySelectorAll('.theme-opt-btn').forEach(btn => {
         const isSelected = btn.getAttribute('data-theme-opt') === themePreference;
         btn.className = isSelected
-          ? 'theme-opt-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-[#4F46E5] shadow-2xs transition'
-          : 'theme-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition';
+          ? 'theme-opt-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-[#4F46E5] shadow-2xs transition flex items-center justify-center gap-1'
+          : 'theme-opt-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1';
       });
     }
 
@@ -15883,10 +16430,10 @@
       let secLabel = SECTION_META[activeSection]?.badge || activeSection;
       if (activeSection === 'CATEGORIES') {
         const catObj = VOCAB_CATEGORIES.find(c => c.id === activeVocabCategory);
-        secLabel = catObj ? `${catObj.icon} ${catObj.label}` : '語彙分類';
+        secLabel = catObj ? catObj.label : '語彙分類';
       }
       if (chPill) {
-        chPill.textContent = activeSection === 'ALL' ? '📖 All Chapters' : `📖 ${secLabel}`;
+        chPill.textContent = activeSection === 'ALL' ? 'All Chapters' : secLabel;
       }
       if (pgPill) {
         let pageName = 'Notes';
@@ -15908,7 +16455,7 @@
           const subNames = { notes: 'Notes', dialogue: 'Dialogue', srs: 'Cards', recall: 'Quiz', cloze: 'Fill-in', pattern: 'Drills', translate: 'Translate', qa: 'Q & A', deck: 'Words' };
           pageName = subNames[lessonSubMode] || 'Notes';
         }
-        pgPill.textContent = `📄 ${pageName}`;
+        pgPill.textContent = `This Tab: ${pageName}`;
       }
     }
 
@@ -16715,7 +17262,7 @@
     function speakOralSimQuestion() {
       const item = oralSimQueue[oralSimIdx % oralSimQueue.length];
       if (!item) return;
-      const clean = item.q.split('／')[0].replace(/〜/g, 'チン').trim();
+      const clean = item.q.replace(/〜さん/g, 'オさん').replace(/〜/g, '').trim();
       speakJapanese(clean, null, document.getElementById('oral-sim-qjp'));
     }
 
@@ -16724,7 +17271,7 @@
       if (!item || !item.branches || !item.branches.length) return;
       const activeBranch = item.branches[oralSimActiveBranchIdx] || item.branches[0];
       if (!activeBranch || !activeBranch.a) return;
-      const clean = activeBranch.a.split('／')[0].replace(/〜/g, '').trim();
+      const clean = activeBranch.a.replace(/〜/g, '').trim();
       speakJapanese(clean);
     }
 
@@ -16795,8 +17342,8 @@
         ? `<div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-2.5">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4F46E5]">→ Examiner Follow-Up Questions (${activeBranch.label})</span>
             ${activeBranch.followUps.map(f => {
-              const speakQ = f.q.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
-              const speakA = f.a.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+              const speakQ = f.q.replace(/〜/g, '').replace(/'/g, "\\'");
+              const speakA = f.a.replace(/〜/g, '').replace(/'/g, "\\'");
               return `
                 <div class="p-3 rounded-xl bg-white border border-indigo-100 space-y-1">
                   <div class="flex items-start justify-between gap-2">
@@ -16814,7 +17361,7 @@
           </div>`
         : '';
 
-      const modelSpeak = (activeBranch?.a || '').split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+      const modelSpeak = (activeBranch?.a || '').replace(/〜/g, '').replace(/'/g, "\\'");
       panel.classList.remove('hidden');
       panel.innerHTML = `
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
@@ -16849,7 +17396,7 @@
     function toggleOralBankHideAnswers() {
       oralBankHideAnswers = !oralBankHideAnswers;
       const btn = document.getElementById('btn-oral-hide-ans');
-      if (btn) btn.textContent = oralBankHideAnswers ? '👁️ Show Answers' : '🙈 Hide Answers';
+      if (btn) btn.textContent = oralBankHideAnswers ? 'Show Answers' : 'Hide Answers';
       renderOralCompleteNotesView();
     }
 
@@ -17110,7 +17657,7 @@
         return `
           <div class="pl-3 border-l-2 border-indigo-200 space-y-2 text-xs pt-1.5">
             ${followUps.map(f => {
-              const fSpeakQ = f.q.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+              const fSpeakQ = f.q.replace(/〜/g, '').replace(/'/g, "\\'");
               const fAnsLines = splitOralAnswerLines(f.a);
               return `
                 <div class="space-y-0.5">
@@ -17147,7 +17694,7 @@
                 <h5 class="text-[11px] font-extrabold text-sky-800 border-b border-slate-200/70 pb-1.5">${grp.title}</h5>
                 <div class="divide-y divide-slate-200/60">
                   ${grp.items.map(([jp, mean]) => {
-                    const speakTarget = jp.split('／')[0].replace(/〜|…/g, '').trim().replace(/'/g, "\\'");
+                    const speakTarget = jp.replace(/〜|…/g, '').trim().replace(/'/g, "\\'");
                     return `
                       <button type="button" onclick="speakJapanese('${speakTarget}')" class="w-full py-1.5 px-1.5 rounded-lg hover:bg-white transition flex items-baseline justify-between gap-2 text-left">
                         <span class="font-jp text-xs font-extrabold text-slate-900 leading-relaxed">${annotateEditorText(jp)}</span>
@@ -17184,7 +17731,7 @@
                 if (item.id === '18') personalQ = personalQ.replace(/^Xは/, '新亜書院の食堂は');
                 const myAns = (ORAL_PERSONAL_NOTES[item.id] || '').trim();
                 const hasPersonal = myAns.length > 0;
-                const speakQ = personalQ.split('／')[0].replace(/〜/g, '').replace(/'/g, "\\'");
+                const speakQ = personalQ.replace(/〜/g, '').replace(/'/g, "\\'");
                 const branches = item.branches || [];
 
                 let answerBlockHtml = '';
