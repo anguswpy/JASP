@@ -2030,10 +2030,10 @@
             L6: 〜つ / 〜人 / 〜本 / 〜冊 / 〜枚
           </button>
           <button data-cgroup="L8" class="cgroup-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
-            L8: 〜日 / 〜か月 / 〜週間
+            L8: 〜月 / 〜か月 / 〜日 / 〜週間
           </button>
           <button data-cgroup="L9" class="cgroup-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
-            L9: 〜時 / 〜分 / 〜回
+            L9: 〜時 / 〜分 / 〜秒 / 〜回
           </button>
         </div>
 
@@ -2194,7 +2194,13 @@
 
         <!-- 1. Master 1–10 & ? Phonetic Shift Comparison Matrix -->
         <div id="cnt-sec-matrix" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-5 sm:p-6 overflow-x-auto space-y-3 scroll-mt-36">
-          <h4 class="text-sm font-extrabold text-slate-900">1. Master 1–10 &amp; Question Word Phonetic Shift Matrix</h4>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-slate-900">1. Master 1–10 &amp; Question Word Phonetic Shift Matrix</h4>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+              <span class="px-2 py-0.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900">〜月 = Calendar Month (4月 = April)</span>
+              <span class="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">〜か月 = Quantity / Duration (4か月 = 4 months)</span>
+            </div>
+          </div>
           <table id="counter-master-table" onmouseleave="clearMatrixCrosshair()" class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="border-b border-slate-200 text-slate-500">
@@ -2204,11 +2210,13 @@
                 <th data-mcol="3" class="py-2.5 px-2 font-bold transition-colors">〜本<br><span class="font-normal text-[10px]">Long (L6)</span></th>
                 <th data-mcol="4" class="py-2.5 px-2 font-bold transition-colors">〜冊<br><span class="font-normal text-[10px]">Books (L6)</span></th>
                 <th data-mcol="5" class="py-2.5 px-2 font-bold transition-colors">〜枚<br><span class="font-normal text-[10px]">Flat (L6)</span></th>
-                <th data-mcol="6" class="py-2.5 px-2 font-bold transition-colors">〜日<br><span class="font-normal text-[10px]">Dates (L8)</span></th>
-                <th data-mcol="7" class="py-2.5 px-2 font-bold transition-colors">〜か月<br><span class="font-normal text-[10px]">Months (L8)</span></th>
-                <th data-mcol="8" class="py-2.5 px-2 font-bold transition-colors">〜時<br><span class="font-normal text-[10px]">Hours (L9)</span></th>
-                <th data-mcol="9" class="py-2.5 px-2 font-bold transition-colors">〜分<br><span class="font-normal text-[10px]">Minutes (L9)</span></th>
-                <th data-mcol="10" class="py-2.5 px-2 font-bold transition-colors">〜回<br><span class="font-normal text-[10px]">Times (L9)</span></th>
+                <th data-mcol="6" class="py-2.5 px-2 font-bold text-sky-700 transition-colors">〜月<br><span class="font-normal text-[10px]">Cal. Month (L8)</span></th>
+                <th data-mcol="7" class="py-2.5 px-2 font-bold text-emerald-700 transition-colors">〜か月<br><span class="font-normal text-[10px]"># of Months (L8)</span></th>
+                <th data-mcol="8" class="py-2.5 px-2 font-bold transition-colors">〜日<br><span class="font-normal text-[10px]">Dates (L8)</span></th>
+                <th data-mcol="9" class="py-2.5 px-2 font-bold transition-colors">〜時<br><span class="font-normal text-[10px]">Hours (L9)</span></th>
+                <th data-mcol="10" class="py-2.5 px-2 font-bold transition-colors">〜分<br><span class="font-normal text-[10px]">Minutes (L9)</span></th>
+                <th data-mcol="11" class="py-2.5 px-2 font-bold transition-colors">〜秒<br><span class="font-normal text-[10px]">Seconds (L9)</span></th>
+                <th data-mcol="12" class="py-2.5 px-2 font-bold transition-colors">〜回<br><span class="font-normal text-[10px]">Times (L9)</span></th>
               </tr>
             </thead>
             <tbody id="counter-matrix-body" class="divide-y divide-slate-100 font-jp"></tbody>
@@ -5035,6 +5043,16 @@
             ]
           },
           {
+            label: 'Clock Seconds (〜秒)',
+            q: 'なんびょう',
+            items: [
+              { jp: '1秒', rd: 'いちびょう' }, { jp: '2秒', rd: 'にびょう' }, { jp: '3秒', rd: 'さんびょう' },
+              { jp: '4秒', rd: 'よんびょう' }, { jp: '5秒', rd: 'ごびょう' }, { jp: '6秒', rd: 'ろくびょう' },
+              { jp: '7秒', rd: 'ななびょう' }, { jp: '8秒', rd: 'はちびょう' }, { jp: '9秒', rd: 'きゅうびょう' },
+              { jp: '10秒', rd: 'じゅうびょう' }, { jp: '30秒', rd: 'さんじゅうびょう' }
+            ]
+          },
+          {
             label: 'Frequency (〜回)',
             q: 'なんかい',
             items: [
@@ -6648,6 +6666,9 @@
       { id: 'l9_33', lesson: '9', pos: '名詞', jp: '月曜日', kana: 'げつようび', romaji: 'getsuyoubi', en: 'Monday', zh: '星期一', mnemonic: 'Getsu (moon) + youbi (day of week).', exJp: '黄さんは月曜日にここへ来ましたか。', exEn: 'Did Huang come here on Monday?' },
       { id: 'l9_34', lesson: '9', pos: '名詞', jp: '水曜日', kana: 'すいようび', romaji: 'suiyoubi', en: 'Wednesday', zh: '星期三', mnemonic: 'Sui (water) + youbi (day of week).', exJp: '李さんは水曜日にここへ来ます。', exEn: 'Li comes here on Wednesday.' },
       { id: 'l9_35', lesson: '9', pos: '名詞', jp: '土曜日', kana: 'どようび', romaji: 'doyoubi', en: 'Saturday', zh: '星期六', mnemonic: 'Do (earth/Saturn) + youbi (day of week).', exJp: '土曜日に映画館へ行きました。', exEn: 'I went to the movie theater on Saturday.' },
+      { id: 'l9_36', lesson: '9', pos: '助数詞', jp: '秒', kana: 'びょう', romaji: 'byou', en: 'Second (unit of time)', zh: '秒（時間單位）', mnemonic: 'Regular counter 〜秒 has no irregular phonetic shifts across 1–10 (いちびょう, よんびょう, じゅうびょう).', exJp: 'あと10秒待ってください。', exEn: 'Please wait 10 more seconds.' },
+      { id: 'l9_37', lesson: '9', pos: '疑問詞', jp: '何秒', kana: 'なんびょう', romaji: 'nanbyou', en: 'How many seconds?', zh: '多少秒 / 幾秒', mnemonic: 'Question word for seconds: 何 (なん) + 秒 (びょう).', exJp: '何秒かかりますか。', exEn: 'How many seconds does it take?' },
+      { id: 'l9_38', lesson: '9', pos: '助数詞', jp: '10秒', kana: 'じゅうびょう', romaji: 'juubyou', en: '10 seconds', zh: '十秒', mnemonic: '10 (じゅう) + 秒 (びょう) — no sokuon contraction.', exJp: '10秒ぐらい待ってください。', exEn: 'Please wait about 10 seconds.' },
 
       // Lesson 10 (第10課 新出単語 & 口頭練習「1. 繰り返してください。」)
       { id: 'l10_1', lesson: '10', pos: '副詞', jp: 'いつも', kana: 'いつも', romaji: 'itsumo', en: 'Always / Every time', zh: '總是 / 每次', mnemonic: 'Itsu (when) + mo = at all times / always.', exJp: '佐藤さんはいつもこの食堂で昼御飯を食べますか。', exEn: 'Does Sato always eat lunch in this cafeteria?' },
@@ -7115,7 +7136,7 @@
       function resolveOralTranslation(jp, kana) {
         if (ORAL_TRANSLATIONS[jp]) return ORAL_TRANSLATIONS[jp];
 
-        const numMatch = jp.match(/^(\d+)(つ|人|枚|冊|本|日|月|時間|か月|週間|時|分|回|ドル|セント|円)$/);
+        const numMatch = jp.match(/^(\d+)(つ|人|枚|冊|本|日|月|時間|か月|週間|時|分|秒|回|ドル|セント|円)$/);
         if (numMatch) {
           const n = parseInt(numMatch[1], 10);
           const unit = numMatch[2];
@@ -7132,6 +7153,7 @@
             '週間': { en: `${n} week${n > 1 ? 's' : ''} (duration)`, zh: `${n}個星期` },
             '時': { en: `${n} o’clock`, zh: `${n}點鐘` },
             '分': { en: `${n} minute${n > 1 ? 's' : ''}`, zh: `${n}分鐘` },
+            '秒': { en: `${n} second${n > 1 ? 's' : ''}`, zh: `${n}秒` },
             '回': { en: `${n} time${n > 1 ? 's' : ''}`, zh: `${n}次` },
             'ドル': { en: `${n} dollar${n > 1 ? 's' : ''} ($${n})`, zh: `${n}元` },
             'セント': { en: `${n} cent${n > 1 ? 's' : ''}`, zh: `${n}仙` },
@@ -9529,24 +9551,27 @@
       { group: 'L6', lesson: '第6課 • 〜冊', cat: 'Bound Books & Notebooks', prompt: '8冊', meaning: '(8 books)', answer: 'はっさつ', options: ['はっさつ', 'はちさつ', 'はっぱつ', 'やっさつ'], rule: '1, 8, 10 + 冊 contract with a small っ: はっさつ.' },
       { group: 'L8', lesson: '第8課 • 〜日', cat: 'Calendar Dates', prompt: '8日', meaning: '(8th day of the month)', answer: 'ようか', options: ['ようか', 'よっか', 'はちにち', 'やっか'], rule: '8th = ようか (long vowel); 4th = よっか (short).' },
       { group: 'L8', lesson: '第8課 • 〜日', cat: 'Calendar Dates', prompt: '20日', meaning: '(20th day of the month)', answer: 'はつか', options: ['はつか', 'にじゅうにち', 'はたち', 'ふつか'], rule: '20th of the month is always read はつか.' },
-      { group: 'L8', lesson: '第8課 • 〜か月', cat: 'Duration in Months', prompt: '6か月', meaning: '(6 months duration)', answer: 'ろっかげつ', options: ['ろっかげつ', 'ろくかげつ', 'ろくがつ', 'むいかげつ'], rule: '1, 6, 8, 10 + か月 contract with small っ: ろっかげつ.' },
+      { group: 'L8', lesson: '第8課 • 〜月', cat: 'Calendar Month (Jan–Dec)', prompt: '4月', meaning: '(April — calendar month)', answer: 'しがつ', options: ['しがつ', 'よんがつ', 'よんかげつ', 'しかげつ'], rule: 'Calendar Month 4月 = しがつ (April), whereas quantity 4か月 = よんかげつ (4 months).' },
+      { group: 'L8', lesson: '第8課 • 〜か月', cat: 'Month Quantity / Duration', prompt: '4か月', meaning: '(4 months — quantity/duration)', answer: 'よんかげつ', options: ['よんかげつ', 'しがつ', 'しかげつ', 'よっかげつ'], rule: 'Month quantity 〜か月 uses よんかげつ (4 months), distinct from calendar month 4月 しがつ (April).' },
+      { group: 'L8', lesson: '第8課 • 〜か月', cat: 'Month Quantity / Duration', prompt: '6か月', meaning: '(6 months duration)', answer: 'ろっかげつ', options: ['ろっかげつ', 'ろくかげつ', 'ろくがつ', 'むいかげつ'], rule: '1, 6, 8, 10 + か月 contract with small っ: ろっかげつ.' },
       { group: 'L9', lesson: '第9課 • 〜時', cat: 'Clock Hours', prompt: '4時', meaning: '(4 o’clock)', answer: 'よじ', options: ['よじ', 'よんじ', 'しじ', 'よっじ'], rule: '4 o’clock drops ん: よじ (7時 = しちじ, 9時 = くじ).' },
       { group: 'L9', lesson: '第9課 • 〜分', cat: 'Clock Minutes', prompt: '3分', meaning: '(3 minutes)', answer: 'さんぷん', options: ['さんぷん', 'さんふん', 'さんぶん', 'みっぷん'], rule: '1, 3, 4, 6, 8, 10 + 分 shift to p-sound: さんぷん.' },
+      { group: 'L9', lesson: '第9課 • 〜秒', cat: 'Clock Seconds', prompt: '4秒', meaning: '(4 seconds)', answer: 'よんびょう', options: ['よんびょう', 'しびょう', 'よびょう', 'よっぴょう'], rule: '〜秒 is regular across 1–10: 4秒 = よんびょう (never しびょう or よびょう).' },
       { group: 'L9', lesson: '第9課 • 〜回', cat: 'Frequency', prompt: '6回', meaning: '(6 times)', answer: 'ろっかい', options: ['ろっかい', 'ろくかい', 'ろっがい', 'むっかい'], rule: '1, 6, 8, 10 + 回 contract with small っ: ろっかい.' }
     ];
 
     const COUNTER_MATRIX_ROWS = [
-      ['1', 'ひとつ', 'ひとり', 'いっぽん', 'いっさつ', 'いちまい', 'ついたち', 'いっかげつ', 'いちじ', 'いっぷん', 'いっかい'],
-      ['2', 'ふたつ', 'ふたり', 'にほん', 'にさつ', 'にまい', 'ふつか', 'にかげつ', 'にじ', 'にふん', 'にかい'],
-      ['3', 'みっつ', 'さんにん', 'さんぼん', 'さんさつ', 'さんまい', 'みっか', 'さんかげつ', 'さんじ', 'さんぷん', 'さんかい'],
-      ['4', 'よっつ', 'よにん', 'よんほん', 'よんさつ', 'よんまい', 'よっか', 'よんかげつ', 'よじ', 'よんぷん', 'よんかい'],
-      ['5', 'いつつ', 'ごにん', 'ごほん', 'ごさつ', 'ごまい', 'いつか', 'ごかげつ', 'ごじ', 'ごふん', 'ごかい'],
-      ['6', 'むっつ', 'ろくにん', 'ろっぽん', 'ろくさつ', 'ろくまい', 'むいか', 'ろっかげつ', 'ろくじ', 'ろっぷん', 'ろっかい'],
-      ['7', 'ななつ', 'ななにん', 'ななほん', 'ななさつ', 'ななまい', 'なのか', 'ななかげつ', 'しちじ', 'ななふん', 'ななかい'],
-      ['8', 'やっつ', 'はちにん', 'はっぽん', 'はっさつ', 'はちまい', 'ようか', 'はっかげつ', 'はちじ', 'はっぷん', 'はっかい'],
-      ['9', 'ここのつ', 'きゅうにん', 'きゅうほん', 'きゅうさつ', 'きゅうまい', 'ここのか', 'きゅうかげつ', 'くじ', 'きゅうふん', 'きゅうかい'],
-      ['10', 'とお', 'じゅうにん', 'じゅっぽん', 'じゅっさつ', 'じゅうまい', 'とおか', 'じゅっかげつ', 'じゅうじ', 'じゅっぷん', 'じゅっかい'],
-      ['?', 'いくつ', 'なんにん', 'なんぼん', 'なんさつ', 'なんまい', 'なんにち', 'なんかげつ', 'なんじ', 'なんぷん', 'なんかい']
+      ['1', 'ひとつ', 'ひとり', 'いっぽん', 'いっさつ', 'いちまい', 'いちがつ', 'いっかげつ', 'ついたち', 'いちじ', 'いっぷん', 'いちびょう', 'いっかい'],
+      ['2', 'ふたつ', 'ふたり', 'にほん', 'にさつ', 'にまい', 'にがつ', 'にかげつ', 'ふつか', 'にじ', 'にふん', 'にびょう', 'にかい'],
+      ['3', 'みっつ', 'さんにん', 'さんぼん', 'さんさつ', 'さんまい', 'さんがつ', 'さんかげつ', 'みっか', 'さんじ', 'さんぷん', 'さんびょう', 'さんかい'],
+      ['4', 'よっつ', 'よにん', 'よんほん', 'よんさつ', 'よんまい', 'しがつ', 'よんかげつ', 'よっか', 'よじ', 'よんぷん', 'よんびょう', 'よんかい'],
+      ['5', 'いつつ', 'ごにん', 'ごほん', 'ごさつ', 'ごまい', 'ごがつ', 'ごかげつ', 'いつか', 'ごじ', 'ごふん', 'ごびょう', 'ごかい'],
+      ['6', 'むっつ', 'ろくにん', 'ろっぽん', 'ろくさつ', 'ろくまい', 'ろくがつ', 'ろっかげつ', 'むいか', 'ろくじ', 'ろっぷん', 'ろくびょう', 'ろっかい'],
+      ['7', 'ななつ', 'ななにん', 'ななほん', 'ななさつ', 'ななまい', 'しちがつ', 'ななかげつ', 'なのか', 'しちじ', 'ななふん', 'ななびょう', 'ななかい'],
+      ['8', 'やっつ', 'はちにん', 'はっぽん', 'はっさつ', 'はちまい', 'はちがつ', 'はっかげつ', 'ようか', 'はちじ', 'はっぷん', 'はちびょう', 'はっかい'],
+      ['9', 'ここのつ', 'きゅうにん', 'きゅうほん', 'きゅうさつ', 'きゅうまい', 'くがつ', 'きゅうかげつ', 'ここのか', 'くじ', 'きゅうふん', 'きゅうびょう', 'きゅうかい'],
+      ['10', 'とお', 'じゅうにん', 'じゅっぽん', 'じゅっさつ', 'じゅうまい', 'じゅうがつ', 'じゅっかげつ', 'とおか', 'じゅうじ', 'じゅっぷん', 'じゅうびょう', 'じゅっかい'],
+      ['?', 'いくつ', 'なんにん', 'なんぼん', 'なんさつ', 'なんまい', 'なんがつ', 'なんかげつ', 'なんにち', 'なんじ', 'なんぷん', 'なんびょう', 'なんかい']
     ];
 
     const COMPLETE_COUNTER_SETS = {
@@ -9559,14 +9584,15 @@
         { title: '〜台 Machines & Vehicles', q: 'なんだい', items: [['1台','いちだい',0],['2台','にだい',0],['3台','さんだい',0],['4台','よんだい',0],['5台','ごだい',0],['6台','ろくだい',0],['7台','ななだい',0],['8台','はちだい',0],['9台','きゅうだい',0],['10台','じゅうだい',0]] }
       ],
       L8: [
-        { title: '12 Months (〜月)', q: 'なんがつ', items: [['1月','いちがつ',0],['2月','にがつ',0],['3月','さんがつ',0],['4月','しがつ',1],['5月','ごがつ',0],['6月','ろくがつ',0],['7月','しちがつ',1],['8月','はちがつ',0],['9月','くがつ',1],['10月','じゅうがつ',0],['11月','じゅういちがつ',0],['12月','じゅうにがつ',0]] },
-        { title: 'Duration: Months (〜か月)', q: 'なんかげつ', items: [['1か月','いっかげつ',1],['2か月','にかげつ',0],['3か月','さんかげつ',0],['4か月','よんかげつ',0],['5か月','ごかげつ',0],['6か月','ろっかげつ',1],['7か月','ななかげつ',0],['8か月','はっかげつ',1],['9か月','きゅうかげつ',0],['10か月','じゅっかげつ',1]] },
+        { title: 'Calendar Months: Jan–Dec (〜月)', q: 'なんがつ', items: [['1月','いちがつ',0],['2月','にがつ',0],['3月','さんがつ',0],['4月','しがつ',1],['5月','ごがつ',0],['6月','ろくがつ',0],['7月','しちがつ',1],['8月','はちがつ',0],['9月','くがつ',1],['10月','じゅうがつ',0],['11月','じゅういちがつ',0],['12月','じゅうにがつ',0]] },
+        { title: 'Month Quantity / Duration: # of Months (〜か月)', q: 'なんかげつ', items: [['1か月','いっかげつ',1],['2か月','にかげつ',0],['3か月','さんかげつ',0],['4か月','よんかげつ',0],['5か月','ごかげつ',0],['6か月','ろっかげつ',1],['7か月','ななかげつ',0],['8か月','はっかげつ',1],['9か月','きゅうかげつ',0],['10か月','じゅっかげつ',1]] },
         { title: 'Duration: Weeks (〜週間)', q: 'なんしゅうかん', items: [['1週間','いっしゅうかん',1],['2週間','にしゅうかん',0],['3週間','さんしゅうかん',0],['4週間','よんしゅうかん',0],['5週間','ごしゅうかん',0],['6週間','ろくしゅうかん',0],['7週間','ななしゅうかん',0],['8週間','はっしゅうかん',1],['9週間','きゅうしゅうかん',0],['10週間','じゅっしゅうかん',1]] }
       ],
       L9: [
         { title: '7 Days of Week (〜曜日)', q: 'なんようび', items: [['日曜日','にちようび',0],['月曜日','げつようび',0],['火曜日','かようび',0],['水曜日','すいようび',0],['木曜日','もくようび',0],['金曜日','きんようび',0],['土曜日','どようび',0]] },
         { title: 'Clock Hours (1時〜12時)', q: 'なんじ', items: [['1時','いちじ',0],['2時','にじ',0],['3時','さんじ',0],['4時','よじ',1],['5時','ごじ',0],['6時','ろくじ',0],['7時','しちじ',1],['8時','はちじ',0],['9時','くじ',1],['10時','じゅうじ',0],['11時','じゅういちじ',0],['12時','じゅうにじ',0]] },
         { title: 'Clock Minutes (〜分)', q: 'なんぷん', items: [['1分','いっぷん',1],['2分','にふん',0],['3分','さんぷん',1],['4分','よんぷん',1],['5分','ごふん',0],['6分','ろっぷん',1],['7分','ななふん',0],['8分','はっぷん',1],['9分','きゅうふん',0],['10分','じゅっぷん',1],['15分','じゅうごふん',0],['30分','さんじゅっぷん',1]] },
+        { title: 'Clock Seconds (〜秒)', q: 'なんびょう', items: [['1秒','いちびょう',0],['2秒','にびょう',0],['3秒','さんびょう',0],['4秒','よんびょう',0],['5秒','ごびょう',0],['6秒','ろくびょう',0],['7秒','ななびょう',0],['8秒','はちびょう',0],['9秒','きゅうびょう',0],['10秒','じゅうびょう',0],['30秒','さんじゅうびょう',0]] },
         { title: 'Frequency (〜回)', q: 'なんかい', items: [['1回','いっかい',1],['2回','にかい',0],['3回','さんかい',0],['4回','よんかい',0],['5回','ごかい',0],['6回','ろっかい',1],['7回','ななかい',0],['8回','はっかい',1],['9回','きゅうかい',0],['10回','じゅっかい',1]] }
       ]
     };
@@ -10439,15 +10465,13 @@
     }
 
     function isMatchingJapaneseAnswer(userRaw, targetCard) {
-      const u = normalizeJapaneseAnswer(userRaw);
-      if (!u) return false;
-      const candidates = [
+      if (!targetCard) return false;
+      return matchesJapaneseTarget(userRaw, [
         targetCard.jp,
         targetCard.kana,
         targetCard.romaji,
         formatStandardRomaji(targetCard.romaji)
-      ].map(normalizeJapaneseAnswer);
-      return candidates.includes(u);
+      ]);
     }
 
     function submitTypedFlashcard() {
@@ -10899,6 +10923,7 @@
         ['何年生', 'なんねんせい'],
         ['何曜日', 'なんようび'],
         ['何時', 'なんじ'],
+        ['何秒', 'なんびょう'],
         ['何回', 'なんかい'],
         ['何本', 'なんぼん'],
         ['何人', 'なんにん'],
@@ -10970,7 +10995,8 @@
         [/(^|[^\d])6分/g, '$1ろっぷん'],
         [/(^|[^\d])8分/g, '$1はっぷん'],
         [/(^|[^\d])10分/g, '$1じゅっぷん'],
-        [/(^|[^\d])30分/g, '$1さんじゅっぷん']
+        [/(^|[^\d])30分/g, '$1さんじゅっぷん'],
+        [/(^|[^\d])4秒/g, '$1よんびょう']
       ];
       for (let i = 0; i < numCounterRules.length; i++) {
         s = s.replace(numCounterRules[i][0], numCounterRules[i][1]);
@@ -11827,7 +11853,7 @@
       if (clozeAnswered || !currentCloze) return;
       clozeAnswered = true;
       recordDailyStudyAction();
-      const isCorrect = normalizeJapaneseAnswer(chosen) === normalizeJapaneseAnswer(currentCloze.blank);
+      const isCorrect = matchesJapaneseTarget(chosen, [currentCloze.blank]);
       document.getElementById('cloze-blank').textContent = currentCloze.blank;
       document.querySelectorAll('.cloze-opt-btn').forEach(b => {
         b.disabled = true;
@@ -11921,10 +11947,7 @@
     function evaluatePatternAnswer(userRaw, btnEl) {
       patternAnswered = true;
       recordDailyStudyAction();
-      const normUser = normalizeJapaneseAnswer(userRaw);
-      const isCorrect =
-        normUser === normalizeJapaneseAnswer(currentPattern.answer) ||
-        normUser === normalizeJapaneseAnswer(currentPattern.kana);
+      const isCorrect = matchesJapaneseTarget(userRaw, [currentPattern.answer, currentPattern.kana]);
 
       document.querySelectorAll('.pattern-opt-btn').forEach(b => {
         b.disabled = true;
@@ -12087,21 +12110,13 @@
     }
 
     function isMatchingSentenceTranslation(userRaw, item) {
-      const u = normalizeJapaneseAnswer(userRaw);
-      if (!u) return false;
-      const altForms = [
+      if (!item) return false;
+      return matchesJapaneseTarget(userRaw, [
         item.jp,
         item.kana,
         kanaToRomaji(item.kana),
-        formatStandardRomaji(kanaToRomaji(item.kana)),
-        item.jp.replace(/下さい/g, 'ください'),
-        item.jp.replace(/ください/g, '下さい'),
-        item.jp.replace(/わたし/g, '私'),
-        item.jp.replace(/私/g, 'わたし'),
-        item.jp.replace(/ありません/g, 'じゃありません'),
-        item.jp.replace(/ではありません/g, 'じゃありません')
-      ];
-      return altForms.some(cand => normalizeJapaneseAnswer(cand) === u);
+        formatStandardRomaji(kanaToRomaji(item.kana))
+      ]);
     }
 
     function submitSentenceTranslation() {
@@ -12341,27 +12356,12 @@
     }
 
     function isMatchingQaAutoAnswer(userRaw, item) {
-      const u = normalizeJapaneseAnswer(userRaw);
-      if (!u) return false;
-      const uAlt = u.replace(/wo/g, 'o');
-      const allTargets = [item.suggested, item.suggestedKana, ...(item.accepted || [])];
-      const expanded = [];
-      allTargets.forEach(t => {
-        if (!t) return;
-        const kanaForm = japaneseToKana(t);
-        expanded.push(t);
-        expanded.push(kanaForm);
-        expanded.push(kanaToRomaji(kanaForm));
-        expanded.push(sentenceKanaToRomaji(t, kanaForm));
-        expanded.push(t.replace(/下さい/g, 'ください'));
-        expanded.push(t.replace(/ください/g, '下さい'));
-        expanded.push(t.replace(/わたし/g, '私'));
-        expanded.push(t.replace(/ではありません/g, 'じゃありません'));
-      });
-      return expanded.some(cand => {
-        const nc = normalizeJapaneseAnswer(cand);
-        return nc && (nc === u || nc === uAlt);
-      });
+      if (!item) return false;
+      return matchesJapaneseTarget(userRaw, [
+        item.suggested,
+        item.suggestedKana,
+        ...(item.accepted || [])
+      ]);
     }
 
     function submitQaAnswer() {
@@ -12988,16 +12988,13 @@
     }
 
     function isTypingMatch(val, item) {
-      const u = normalizeJapaneseAnswer(val);
-      if (!u || !item) return false;
-      const uAlt = u.replace(/wo/g, 'o');
-      const targets = [
+      if (!item) return false;
+      return matchesJapaneseTarget(val, [
         item.jp,
         item.kana,
         item.romaji,
         kanaToRomaji(item.kana)
-      ].map(normalizeJapaneseAnswer);
-      return targets.some(t => t && (t === u || t === uAlt));
+      ]);
     }
 
     function handleTypingGameInput(e) {
@@ -13130,10 +13127,10 @@
       if (counterDrillAnswered || !currentCounterDrill) return;
       counterDrillAnswered = true;
       recordDailyStudyAction();
-      const normUser = normalizeJapaneseAnswer(chosen);
-      const isCorrect =
-        normUser === normalizeJapaneseAnswer(currentCounterDrill.answer) ||
-        normUser === normalizeJapaneseAnswer(kanaToRomaji(currentCounterDrill.answer));
+      const isCorrect = matchesJapaneseTarget(chosen, [
+        currentCounterDrill.answer,
+        kanaToRomaji(currentCounterDrill.answer)
+      ]);
 
       document.querySelectorAll('.cnt-opt-btn').forEach(b => {
         b.disabled = true;
@@ -13304,11 +13301,11 @@
         }
       }
 
-      const u = normalizeJapaneseAnswer(val);
-      const match = u && (
-        u === normalizeJapaneseAnswer(currentCntTypingItem.kana) ||
-        u === normalizeJapaneseAnswer(currentCntTypingItem.romaji)
-      );
+      const trimmedVal = (val || '').trim();
+      const match = trimmedVal && !/[0-9０-９]/.test(trimmedVal) && matchesJapaneseTarget(trimmedVal, [
+        currentCntTypingItem.kana,
+        currentCntTypingItem.romaji
+      ]);
       if (match) {
         cntTypingScore += 1;
         cntTypingCombo += 1;
@@ -13395,18 +13392,19 @@
       if (counterMatrixRendered) return;
       counterMatrixRendered = true;
       const body = document.getElementById('counter-matrix-body');
+      // Column indices: 0:#, 1:〜つ, 2:〜人, 3:〜本, 4:〜冊, 5:〜枚, 6:〜月, 7:〜か月, 8:〜日, 9:〜時, 10:〜分, 11:〜秒, 12:〜回
       const shiftMap = {
-        '0,1':'irr','0,2':'irr','0,3':'irr','0,4':'irr','0,6':'irr','0,7':'irr','0,9':'irr','0,10':'irr',
-        '1,2':'irr','1,6':'irr',
-        '2,1':'irr','2,3':'ren','2,6':'irr','2,9':'irr',
-        '3,1':'irr','3,6':'irr','3,8':'irr','3,9':'irr',
-        '4,6':'irr',
-        '5,1':'irr','5,3':'irr','5,6':'irr','5,7':'irr','5,9':'irr','5,10':'irr',
-        '6,6':'irr','6,8':'irr',
-        '7,1':'irr','7,3':'irr','7,4':'irr','7,6':'irr','7,7':'irr','7,9':'irr','7,10':'irr',
-        '8,6':'irr','8,8':'irr',
-        '9,1':'irr','9,3':'irr','9,4':'irr','9,6':'irr','9,7':'irr','9,9':'irr','9,10':'irr',
-        '10,3':'ren','10,9':'ren'
+        '0,1':'irr','0,2':'irr','0,3':'irr','0,4':'irr','0,7':'irr','0,8':'irr','0,10':'irr','0,12':'irr',
+        '1,1':'irr','1,2':'irr','1,8':'irr',
+        '2,1':'irr','2,3':'ren','2,8':'irr','2,10':'irr',
+        '3,1':'irr','3,2':'irr','3,6':'irr','3,8':'irr','3,9':'irr','3,10':'irr',
+        '4,1':'irr','4,8':'irr',
+        '5,1':'irr','5,3':'irr','5,7':'irr','5,8':'irr','5,10':'irr','5,12':'irr',
+        '6,1':'irr','6,6':'irr','6,8':'irr','6,9':'irr',
+        '7,1':'irr','7,3':'irr','7,4':'irr','7,7':'irr','7,8':'irr','7,10':'irr','7,12':'irr',
+        '8,1':'irr','8,6':'irr','8,8':'irr','8,9':'irr',
+        '9,1':'irr','9,3':'irr','9,4':'irr','9,7':'irr','9,8':'irr','9,10':'irr','9,12':'irr',
+        '10,3':'ren','10,10':'ren'
       };
       body.innerHTML = COUNTER_MATRIX_ROWS.map((row, rIdx) => `
         <tr data-mrow="${rIdx}" class="transition-colors">
@@ -15135,7 +15133,7 @@
       }
 
       const unitSuffixMap = {
-        '人': 'にん', '枚': 'まい', '台': 'だい', '日': 'にち', '度': 'ど',
+        '人': 'にん', '枚': 'まい', '台': 'だい', '日': 'にち', '度': 'ど', '秒': 'びょう',
         '年生': 'ねんせい', 'ドル': 'ドル', 'セント': 'セント', '万円': 'まんえん', '万ドル': 'まんドル'
       };
       return baseWithoutLast + ones[lastDigit] + (unitSuffixMap[counterUnit] || counterUnit);
@@ -15143,7 +15141,7 @@
 
     function matchDynamicNumberCounter(text, startIdx) {
       const sub = text.slice(startIdx).replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
-      const m = sub.match(/^(\d+)(時間半|時半|時間|週間|か月|年生|万円|万ドル|つ|人|本|冊|枚|台|時|分|回|月|日|年|課|度|円|ドル|セント)/);
+      const m = sub.match(/^(\d+)(時間半|時半|時間|週間|か月|年生|万円|万ドル|つ|人|本|冊|枚|台|時|分|秒|回|月|日|年|課|度|円|ドル|セント)/);
       if (!m) return null;
       const surface = text.slice(startIdx, startIdx + m[0].length);
       const num = parseInt(m[1], 10);
@@ -15163,6 +15161,7 @@
         'か月': [`${num} month${num > 1 ? 's' : ''} (duration)`, `${num}個月`, '8'],
         '時': [`${num} o’clock`, `${num}點鐘`, '9'],
         '分': [`${num} minute${num > 1 ? 's' : ''}`, `${num}分鐘`, '9'],
+        '秒': [`${num} second${num > 1 ? 's' : ''}`, `${num}秒`, '9'],
         '回': [`${num} time${num > 1 ? 's' : ''}`, `${num}次`, '9'],
         '月': [['January','February','March','April','May','June','July','August','September','October','November','December'][num - 1] || `Month ${num}`, `${num}月`, '8'],
         '日': [`${num}${num === 1 || num === 21 || num === 31 ? 'st' : num === 2 || num === 22 ? 'nd' : num === 3 || num === 23 ? 'rd' : 'th'} day / ${num} day${num > 1 ? 's' : ''}`, `${num}日／${num}號`, '8'],
@@ -16088,7 +16087,10 @@
 
     function normalizeJapaneseAnswer(str) {
       if (!str) return '';
-      const hira = str.replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+      const hira = str
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[Ａ-Ｚａ-ｚ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
       return hira
         .toLowerCase()
         .replace(/[\s\u3000。、．，！？!?,.'"`（）()・〜~「」：\-]/g, '')
@@ -16097,6 +16099,204 @@
         .replace(/ā/g, 'aa')
         .replace(/ē/g, 'ee')
         .replace(/ī/g, 'ii');
+    }
+
+    function parseKanjiNumberToken(kStr) {
+      if (!kStr) return null;
+      const digits = { '〇': 0, '零': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+      // Pure positional digits (e.g. 二〇〇八 -> 2008)
+      if (!/[十百千万]/.test(kStr)) {
+        let out = '';
+        for (let i = 0; i < kStr.length; i++) {
+          if (digits[kStr[i]] === undefined) return null;
+          out += String(digits[kStr[i]]);
+        }
+        return parseInt(out, 10);
+      }
+      let total = 0;
+      let section = 0;
+      let current = 0;
+      for (let i = 0; i < kStr.length; i++) {
+        const ch = kStr[i];
+        if (digits[ch] !== undefined) {
+          current = digits[ch];
+        } else if (ch === '十') {
+          section += (current === 0 ? 1 : current) * 10;
+          current = 0;
+        } else if (ch === '百') {
+          section += (current === 0 ? 1 : current) * 100;
+          current = 0;
+        } else if (ch === '千') {
+          section += (current === 0 ? 1 : current) * 1000;
+          current = 0;
+        } else if (ch === '万') {
+          section += current;
+          total += (section === 0 ? 1 : section) * 10000;
+          section = 0;
+          current = 0;
+        } else {
+          return null;
+        }
+      }
+      return total + section + current;
+    }
+
+    function kanjiNumbersToArabic(str) {
+      if (!str) return '';
+      let s = str.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+      // Convert Kanji numerals immediately before counters/units (without touching 一番, 一緒, 一年中, 八百屋, etc.)
+      s = s.replace(/([〇零一二三四五六七八九十百千万]+)(?=(?:年生|時間半|時半|時間|週間|か月|カ月|ヶ月|ヵ月|万円|万ドル|つ|人|本|冊|枚|台|時|分|秒|回|月|日|年(?!中)|課|度|円|ドル|セント))/g, (m, kNum) => {
+        const n = parseKanjiNumberToken(kNum);
+        return n !== null && !isNaN(n) ? String(n) : m;
+      });
+      // Handle 十 before 下さい/ください (e.g. 大きいのを十下さい -> 大きいのを10下さい)
+      s = s.replace(/十(?=(?:下さい|ください))/g, '10');
+      return s;
+    }
+
+    function normalizeJapaneseSurfaceVariants(str) {
+      if (!str) return '';
+      return kanjiNumbersToArabic(str)
+        .replace(/ヶ月|カ月|ヵ月/g, 'か月')
+        .replace(/御飯|ご飯/g, 'ごはん')
+        .replace(/出掛け/g, 'でかけ')
+        .replace(/出かけ/g, 'でかけ')
+        .replace(/下さい/g, 'ください')
+        .replace(/子ども/g, '子供')
+        .replace(/綺麗/g, 'きれい')
+        .replace(/賑やか/g, 'にぎやか')
+        .replace(/誰/g, 'だれ')
+        .replace(/私/g, 'わたし')
+        .replace(/明日/g, 'あした')
+        .replace(/明後日/g, 'あさって')
+        .replace(/一昨日/g, 'おととい')
+        .replace(/一昨年/g, 'おととし')
+        .replace(/じゃありません/g, 'ではありません')
+        .replace(/くありませんでした/g, 'くなかったです')
+        .replace(/くありません/g, 'くないです')
+        .replace(/くらい/g, 'ぐらい');
+    }
+
+    function foldJapaneseKana(str) {
+      let s = normalizeJapaneseAnswer(str);
+      if (!s) return '';
+      // Expand prolonged vowel mark ー to its preceding vowel row (e.g. ちょー -> ちょお, おー -> おお)
+      const vowelRows = [
+        [/([あかさたなはまやらわがざだばぱぁゃゎ])ー/g, '$1あ'],
+        [/([いきしちにひみりぎじぢびぴぃ])ー/g, '$1い'],
+        [/([うくすつぬふむゆるぐずづぶぷぅゅ])ー/g, '$1う'],
+        [/([えけせてねへめれげぜでべぺぇ])ー/g, '$1え'],
+        [/([おこそとのほもよろをごぞどぼぽぉょ])ー/g, '$1お']
+      ];
+      for (let pass = 0; pass < 3 && s.includes('ー'); pass++) {
+        vowelRows.forEach(([re, rep]) => { s = s.replace(re, rep); });
+      }
+      // Fold o-row + う -> o-row + お so チョー (ちょお) and ちょう match seamlessly
+      s = s.replace(/([おこそとのほもよろをごぞどぼぽぉょ])う/g, '$1お');
+      return s;
+    }
+
+    function toCanonicalComparableKana(raw) {
+      if (!raw) return '';
+      let surf = normalizeJapaneseSurfaceVariants(raw);
+      // 10 before ください in general counting is read とお
+      surf = surf.replace(/(^|[^\d])10(?=ください)/g, '$1とお');
+      const asKana = japaneseToKana(surf);
+      return foldJapaneseKana(asKana)
+        .replace(/(?:じゅう|じゅっ|じゅ|じっ|じ)ぷん/g, 'じゅっぷん')
+        .replace(/(?:じゅう|じゅっ|じゅ|じっ)ぽん/g, 'じゅっぽん')
+        .replace(/(?:じゅう|じゅっ|じっ)(さつ|かい|かげつ|しゅうかん|か)/g, 'じゅっ$1');
+    }
+
+    function normalizeRomajiForCompare(str) {
+      if (!str) return '';
+      return normalizeJapaneseAnswer(str)
+        .replace(/nn(?=[bcdfghjklmnpqrstvwxz]|$)/g, 'n')
+        .replace(/m(?=[bp])/g, 'n')
+        .replace(/jya|zya/g, 'ja')
+        .replace(/jyu|zyu/g, 'ju')
+        .replace(/jyo|zyo/g, 'jo')
+        .replace(/sya/g, 'sha')
+        .replace(/syu/g, 'shu')
+        .replace(/syo/g, 'sho')
+        .replace(/tya|cya/g, 'cha')
+        .replace(/tyu|cyu/g, 'chu')
+        .replace(/tyo|cyo/g, 'cho')
+        .replace(/tch/g, 'cch')
+        .replace(/oo|ou|oh/g, 'o')
+        .replace(/uu/g, 'u')
+        .replace(/aa/g, 'a')
+        .replace(/ee/g, 'e')
+        .replace(/ii/g, 'i')
+        .replace(/shi/g, 'si')
+        .replace(/chi/g, 'ti')
+        .replace(/tsu/g, 'tu')
+        .replace(/fu/g, 'hu')
+        .replace(/dzu/g, 'zu')
+        .replace(/dji|dzi|ji/g, 'zi')
+        .replace(/wo/g, 'o')
+        .replace(/(?:ju|zi)p?pun/g, 'juppun')
+        .replace(/(?:ju|zi)p?pon/g, 'juppon')
+        .replace(/(?:ju|zi)s?satu/g, 'jussatu')
+        .replace(/(?:ju|zi)k?kai/g, 'jukkai')
+        .replace(/(?:ju|zi)k?kagetu/g, 'jukkagetu')
+        .replace(/(?:ju|zi)s?shukan/g, 'jusshukan')
+        .replace(/(?:ju|zi)kka(?=$|[^a-z])/g, 'jukka');
+    }
+
+    function normalizeRomajiForCompare(str) {
+      if (!str) return '';
+      const base = normalizeJapaneseAnswer(str)
+        .replace(/oo|ou|oh/g, 'o')
+        .replace(/uu/g, 'u')
+        .replace(/aa/g, 'a')
+        .replace(/ee/g, 'e')
+        .replace(/ii/g, 'i')
+        .replace(/shi/g, 'si')
+        .replace(/chi/g, 'ti')
+        .replace(/tsu/g, 'tu')
+        .replace(/fu/g, 'hu')
+        .replace(/ji/g, 'zi')
+        .replace(/wo/g, 'o');
+      return base;
+    }
+
+    function matchesJapaneseTarget(userRaw, targetList) {
+      const uNorm = normalizeJapaneseAnswer(userRaw);
+      if (!uNorm) return false;
+      const uCanonKana = toCanonicalComparableKana(userRaw);
+      const uIsAscii = /^[a-z0-9\s.,'!?-]+$/i.test((userRaw || '').trim());
+      const uRom = uIsAscii ? normalizeRomajiForCompare(userRaw) : '';
+
+      const targets = (Array.isArray(targetList) ? targetList : [targetList]).filter(Boolean);
+      for (let i = 0; i < targets.length; i++) {
+        const t = String(targets[i]);
+        if (!t.trim()) continue;
+        if (normalizeJapaneseAnswer(t) === uNorm) return true;
+
+        const tCanonKana = toCanonicalComparableKana(t);
+        if (tCanonKana && uCanonKana && tCanonKana === uCanonKana) return true;
+
+        // Handle 1日 (ついたち vs いちにち) cleanly
+        if (tCanonKana && uCanonKana && (tCanonKana.includes('ついたち') || tCanonKana.includes('いちにち'))) {
+          if (tCanonKana.replace(/いちにち/g, 'ついたち') === uCanonKana.replace(/いちにち/g, 'ついたち')) {
+            return true;
+          }
+        }
+
+        if (uIsAscii && uRom) {
+          const tKana = japaneseToKana(normalizeJapaneseSurfaceVariants(t));
+          const romCandidates = [
+            t,
+            kanaToRomaji(tKana),
+            sentenceKanaToRomaji(t, tKana)
+          ];
+          if (romCandidates.some(rc => normalizeRomajiForCompare(rc) === uRom)) {
+            return true;
+          }
+        }
+      }
+      return false;
     }
 
     function buildKanjiRubyHtml(jp, kana) {
@@ -16762,7 +16962,7 @@
       if (/(大学|学生|生徒|先生|教師|専攻|学科|学部|年生|クラス|授業|試験|留学|地理|歴史|経済|翻訳|心理学|日本研究|日本語|英語|フランス語|中国語|北京語|教室|研究室|事務室|図書館|図書室|印刷室|会議室|学生会館|学生寮|女子寮|男子寮|キャンパス|宿題|勉強)/.test(jp)) return 'UNI';
       if (/(りんご|みかん|オレンジ|すいか|バナナ|ぶどう|いちご|桃|なし|かき|メロン|パイナップル|キウイ|パパイア|マンゴー|ドリアン|果物|食べ物|飲み物|ビール|ワイン|茅台酒|焼酎|お酒|酒|紅茶|中国茶|お茶|水|蜂蜜|卵|ケーキ|御飯|昼御飯|晩御飯|朝御飯|昼食|夕食|料理|飲茶)/.test(jp)) return 'FOOD';
       if (/(本|辞書|百科事典|新聞|雑誌|ノート|メモ用紙|鉛筆|ボールペン|万年筆|シャーペン|シャープペンシル|消しゴム|はさみ|のり|定規|ホッチキス|カッター|紙|机|いす|テーブル|ソファー|棚|本棚|ロッカー|箱|冷蔵庫|時計|電卓|コンピュータ|テレビ|ラジオ|かばん|傘|帽子|ハンカチ|ポスター|漫画|小説|手紙|灰皿|吸い殻|たばこ|マッチ|黒板|電話|植木鉢|プレゼント)/.test(jp)) return 'OBJECTS';
-      if (/(曜日|時|分|時間|週間|か月|月|日|年|朝|昼|夜|晩|夕方|今朝|毎朝|毎晩|毎日|毎週|毎月|毎年|昨日|今日|あした|明日|あさって|明後日|おととい|一昨日|去年|今年|来年|再来年|おととし|一昨年|先週|今週|来週|再来週|先月|今月|来月|再来月|春|夏|秋|冬|休み|誕生日|生年月日|正月|節句|中秋節|清明節|重陽節|クリスマス|イースター|記念日|成人の日|みどりの日|こどもの日|海の日|山の日|敬老の日|文化の日|勤労感謝の日|元日|昭和|西暦|旧暦|初め|今|昔|今度|予定|半)/.test(jp)) return 'TIME';
+      if (/(曜日|時|分|秒|時間|週間|か月|月|日|年|朝|昼|夜|晩|夕方|今朝|毎朝|毎晩|毎日|毎週|毎月|毎年|昨日|今日|あした|明日|あさって|明後日|おととい|一昨日|去年|今年|来年|再来年|おととし|一昨年|先週|今週|来週|再来週|先月|今月|来月|再来月|春|夏|秋|冬|休み|誕生日|生年月日|正月|節句|中秋節|清明節|重陽節|クリスマス|イースター|記念日|成人の日|みどりの日|こどもの日|海の日|山の日|敬老の日|文化の日|勤労感謝の日|元日|昭和|西暦|旧暦|初め|今|昔|今度|予定|半)/.test(jp)) return 'TIME';
       if (/(人|男|女|子供|友達|家族|彼女|お兄さん|お姉さん|店員|職員|通行人|ウエートレス|ウエーター|部長|課長|わたし|あなた|田中|山田|佐藤|中村|陳|王|李|張|黄|周|石|郭|馮|楊|呉|洪|スミス|ポール|中国|日本|韓国|北朝鮮|台湾|マカオ|シンガポール|マレーシア|フィリピン|インドネシア|インド|タイ|ロシア|オーストラリア|ニュージーランド|アメリカ|カナダ|イギリス|ポルトガル|ドイツ|スペイン|フランス|イタリア|アジア|ヨーロッパ|オセアニア)/.test(jp)) return 'PEOPLE';
       if (/(駅|郵便局|銀行|病院|美容院|床屋|公園|映画館|食堂|店|屋|デパート|ショッピングセンター|マンション|アパート|団地|建物|町|うち|台所|庭|門|窓|壁|池|木|お寺|教会|神社|売店|ホテル|駅ビル|香港|モンコク|沙田|大埔|新界|ランタオ|馬鞍山|京都|県|府|都|北海道|本州|四国|九州|沖縄|地方)/.test(jp)) return 'PLACES';
       return 'LINKERS';
@@ -18999,11 +19199,8 @@
     function isReviewBlankCorrect(userRaw, answers) {
       const u = normalizeJapaneseAnswer(userRaw);
       if (!u) return false;
-      const uNoWo = u.replace(/^wo$/, 'o');
+      if (matchesJapaneseTarget(userRaw, answers)) return true;
       return answers.some(ans => {
-        const normAns = normalizeJapaneseAnswer(ans);
-        const romAns = normalizeJapaneseAnswer(kanaToRomaji(ans));
-        if (u === normAns || u === romAns || uNoWo === romAns) return true;
         if (ans === 'は' && (u === 'wa' || u === 'ha')) return true;
         if (ans === 'へ' && (u === 'e' || u === 'he')) return true;
         if (ans === 'を' && (u === 'o' || u === 'wo')) return true;
